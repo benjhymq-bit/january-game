@@ -272,6 +272,48 @@ const obstacles = [
   { x: 555, y: 382, w: 48, h: 28 }
 ];
 
+// Itens colecionáveis do primeiro jogo. A bebida é um mocktail sem álcool.
+const pickups = [
+  { id: "drink", x: 155, y: 345, collected: false },
+  { id: "avocado", x: 345, y: 345, collected: false },
+  { id: "llama", x: 505, y: 342, collected: false }
+];
+const pickupNames = { drink: "BEBIDA DE LIMÃO", avocado: "PALTA", llama: "LHAMA" };
+
+function resetPickups() {
+  pickups.forEach(item => item.collected = false);
+}
+
+function drawPickup(item) {
+  if (item.collected) return;
+  const x = item.x, y = item.y;
+  ctx.save();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = "#17202b"; ctx.lineJoin = "round";
+  // brilho para destacar os itens colecionáveis
+  ctx.fillStyle = "rgba(255,231,150,.22)"; ctx.beginPath(); ctx.arc(x, y, 25 + Math.sin(animationFrame * .08) * 2, 0, Math.PI * 2); ctx.fill();
+  if (item.id === "drink") {
+    // Copo de bebida cítrica sem álcool, com gelo e rodela de limão.
+    ctx.fillStyle = "#f2d46d"; ctx.beginPath(); ctx.moveTo(x-13,y-13); ctx.lineTo(x+13,y-13); ctx.lineTo(x+9,y+17); ctx.lineTo(x-9,y+17); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#b7d96a"; ctx.beginPath(); ctx.arc(x+8,y-15,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x-5,y-5); ctx.lineTo(x-2,y+8); ctx.moveTo(x+3,y-7); ctx.lineTo(x+5,y+5); ctx.stroke();
+    ctx.strokeStyle = "#17202b"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x+2,y-14); ctx.lineTo(x+8,y-26); ctx.stroke();
+  } else if (item.id === "avocado") {
+    ctx.fillStyle = "#4e9b58"; ctx.beginPath(); ctx.ellipse(x,y,14,21,-.25,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#a9ce68"; ctx.beginPath(); ctx.ellipse(x,y,9,15,-.25,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#8a542e"; ctx.beginPath(); ctx.arc(x+1,y+6,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  } else {
+    // Lhama estilizada: corpo, pescoço alto, cabeça e orelhas.
+    ctx.fillStyle = "#eee0c5"; ctx.beginPath(); ctx.ellipse(x-2,y+7,15,10,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x+5,y-16,10,27,5); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x+12,y-19,9,8,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+7,y-24); ctx.lineTo(x+6,y-34); ctx.lineTo(x+12,y-25); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+15,y-24); ctx.lineTo(x+20,y-33); ctx.lineTo(x+19,y-21); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#252525"; ctx.beginPath(); ctx.arc(x+15,y-20,1.5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#17202b"; ctx.beginPath(); ctx.moveTo(x-9,y+14); ctx.lineTo(x-10,y+22); ctx.moveTo(x+5,y+14); ctx.lineTo(x+6,y+22); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // Sequência do desafio de samba.
 const danceSequence = [
   "left",
@@ -470,8 +512,8 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.lineWidth = 2.8;
   const stroke = "#171717";
   const ben = kind === "benjhy";
-  const skin = ben ? "#d99a76" : "#e7b39a";
-  const hair = ben ? "#242027" : "#38231f";
+  const skin = ben ? "#d99a76" : "#efb99b";
+  const hair = ben ? "#242027" : "#241613";
   const shirt = ben ? "#f8f8f4" : "#fffdfb";
   // sombra
   ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(22,79,19,3.5,0,0,Math.PI*2); ctx.fill();
@@ -501,15 +543,22 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(8,64,4,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(36,64,4,0,Math.PI*2); ctx.fill(); ctx.stroke();
   // cuello
   ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(17,39,10,10,3); ctx.fill(); ctx.stroke();
-  // cabello trasero y cabeza
-  ctx.fillStyle=hair; ctx.beginPath(); ctx.roundRect(6,5,32,42,12); ctx.fill(); ctx.stroke();
+  // cabelo comprido e coque alto da Amanda; Benjhy mantém o corte curto.
+  ctx.fillStyle=hair; ctx.beginPath();
+  if (ben) ctx.roundRect(6,5,32,42,12);
+  else {
+    ctx.roundRect(5,7,34,58,13);
+    ctx.moveTo(10,13); ctx.quadraticCurveTo(8,-2,21,1); ctx.quadraticCurveTo(34,-1,34,12);
+    ctx.ellipse(22,4,8,6,-0.15,0,Math.PI*2);
+  }
+  ctx.fill(); ctx.stroke();
   ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(9,12,26,33,10); ctx.fill(); ctx.stroke();
   // orejas
   ctx.beginPath(); ctx.arc(8,29,4,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(36,29,4,0,Math.PI*2); ctx.fill(); ctx.stroke();
   // flequillo/cabello superior
   ctx.fillStyle=hair; ctx.beginPath();
   if (ben) { ctx.moveTo(7,23); ctx.lineTo(7,12); ctx.quadraticCurveTo(9,2,19,5); ctx.quadraticCurveTo(27,-1,34,8); ctx.lineTo(39,17); ctx.lineTo(34,25); ctx.lineTo(29,17); ctx.lineTo(21,20); ctx.lineTo(15,16); ctx.lineTo(11,25); }
-  else { ctx.moveTo(7,28); ctx.lineTo(7,14); ctx.quadraticCurveTo(10,2,23,4); ctx.quadraticCurveTo(36,4,38,17); ctx.lineTo(37,52); ctx.lineTo(32,47); ctx.lineTo(33,23); ctx.lineTo(24,16); ctx.lineTo(14,21); ctx.lineTo(11,34); }
+  else { ctx.moveTo(6,31); ctx.lineTo(6,14); ctx.quadraticCurveTo(9,2,23,3); ctx.quadraticCurveTo(37,3,39,17); ctx.lineTo(39,61); ctx.quadraticCurveTo(37,69,31,66); ctx.lineTo(31,24); ctx.lineTo(25,18); ctx.lineTo(14,21); ctx.lineTo(12,65); ctx.quadraticCurveTo(5,69,5,60); }
   ctx.closePath(); ctx.fill(); ctx.stroke();
   // ojos, cejas, nariz
   ctx.strokeStyle=stroke; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(13,25); ctx.lineTo(19,24); ctx.moveTo(26,24); ctx.lineTo(32,25); ctx.stroke();
@@ -517,15 +566,16 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.fillStyle="#292c35"; ctx.beginPath(); ctx.arc(17,30,1.7,0,Math.PI*2); ctx.arc(28,30,1.7,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle="#9b5e4c"; ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(21,35); ctx.lineTo(24,35); ctx.stroke();
   if (ben) {
+    // Benjhy não usa óculos: apenas barba e olhos sem armação.
     ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(12,36); ctx.quadraticCurveTo(22,42,33,35); ctx.lineTo(31,43); ctx.quadraticCurveTo(22,49,14,42); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(22,39,4,0,Math.PI); ctx.fill();
   } else {
-    // lentes grandes, rasgo distintivo
-    ctx.strokeStyle="#17191e"; ctx.lineWidth=2.4; ctx.fillStyle="rgba(220,242,250,.30)";
-    ctx.beginPath(); ctx.roundRect(10,26,12,10,3); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.roundRect(24,26,12,10,3); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(24,30); ctx.moveTo(10,29); ctx.lineTo(6,27); ctx.moveTo(36,29); ctx.lineTo(40,27); ctx.stroke();
-    ctx.strokeStyle="#9c4e59"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(23,38,4,0.2,Math.PI-0.2); ctx.stroke();
+    // óculos grandes castanho-claros e translúcidos, como na nova referência.
+    ctx.strokeStyle="#8a604c"; ctx.lineWidth=2.1; ctx.fillStyle="rgba(224,190,163,.28)";
+    ctx.beginPath(); ctx.roundRect(9,25,14,12,4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(23,25,14,12,4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(24,30); ctx.moveTo(9,28); ctx.lineTo(5,26); ctx.moveTo(37,28); ctx.lineTo(41,26); ctx.stroke();
+    ctx.strokeStyle="#b96f69"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(23,38,4,0.2,Math.PI-0.2); ctx.stroke();
   }
   // emblema de camiseta
   ctx.fillStyle=ben ? "#1769a5" : "#c52d38"; ctx.fillRect(27,49,5,5); ctx.strokeStyle=stroke; ctx.strokeRect(27,49,5,5);
@@ -561,8 +611,8 @@ function vnGradient(x, y, w, h, a, b) {
 function drawPaperPortrait(x, y, scale, kind, mood = "smile") {
   ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
   const ben = kind === "benjhy";
-  const skin = ben ? "#d99a76" : "#e7b39a";
-  const hair = ben ? "#242027" : "#38231f";
+  const skin = ben ? "#d99a76" : "#efb99b";
+  const hair = ben ? "#242027" : "#241613";
   const outline = "#171717";
   // sombra
   ctx.fillStyle="rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(82,244,75,12,0,0,Math.PI*2); ctx.fill();
@@ -616,8 +666,70 @@ function drawVNBenjhy(x, y, scale = 1, mood = "smile") {
   drawPaperPortrait(x, y, scale, "benjhy", mood);
 }
 
+function drawAmandaPortrait(x, y, scale = 1, mood = "smile") {
+  // Amanda inspirada na nova foto: pele quente clara, cabelo castanho muito
+  // escuro e longo, coque alto e óculos grandes de acetato translúcido.
+  // Mantém o visual 2D recortado, contorno preto e camiseta do São Paulo.
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  const outline = "#171717";
+  const hair = "#241512";
+  const face = "#efb99b";
+  const glasses = "#986b55";
+  // sombra
+  ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.beginPath(); ctx.ellipse(83,244,76,12,0,0,Math.PI*2); ctx.fill();
+  // corpo e camiseta do São Paulo
+  ctx.fillStyle = "#101114"; ctx.strokeStyle = outline; ctx.lineWidth = 5; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(15,245); ctx.lineTo(19,190); ctx.quadraticCurveTo(25,158,54,151); ctx.lineTo(111,151); ctx.quadraticCurveTo(143,160,151,190); ctx.lineTo(153,245); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.fillRect(35,202,97,8); ctx.fillRect(35,224,97,8);
+  ctx.fillStyle = "#c92335"; ctx.fillRect(25,214,117,9);
+  // pescoço
+  ctx.fillStyle = face; ctx.beginPath(); ctx.roundRect(67,128,31,31,7); ctx.fill(); ctx.stroke();
+  // cabelo comprido atrás dos ombros e coque alto
+  ctx.fillStyle = hair; ctx.beginPath();
+  ctx.moveTo(34,102); ctx.lineTo(34,59); ctx.quadraticCurveTo(35,18,82,18);
+  ctx.quadraticCurveTo(130,18,133,61); ctx.lineTo(139,215);
+  ctx.quadraticCurveTo(136,233,119,222); ctx.lineTo(115,130);
+  ctx.lineTo(51,130); ctx.lineTo(47,222); ctx.quadraticCurveTo(30,233,27,214);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // coque alto visible sobre a cabeça
+  ctx.beginPath(); ctx.ellipse(83,18,22,14,-0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // rosto
+  ctx.fillStyle = face; ctx.beginPath(); ctx.roundRect(44,43,78,98,29); ctx.fill(); ctx.stroke();
+  // laterais do cabelo e topo com franja suave
+  ctx.fillStyle = hair; ctx.beginPath();
+  ctx.moveTo(39,91); ctx.lineTo(39,58); ctx.quadraticCurveTo(43,25,83,25);
+  ctx.quadraticCurveTo(123,25,128,59); ctx.lineTo(126,83);
+  ctx.quadraticCurveTo(115,70,105,68); ctx.quadraticCurveTo(83,76,61,68);
+  ctx.quadraticCurveTo(49,73,39,91); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // sobrancelhas e olhos expressivos
+  ctx.strokeStyle = "#38241f"; ctx.lineWidth = 4; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(52,82); ctx.quadraticCurveTo(64,76,76,82); ctx.moveTo(91,82); ctx.quadraticCurveTo(104,76,116,82); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(66,96,9,7,0,0,Math.PI*2); ctx.ellipse(103,96,9,7,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#49352e"; ctx.beginPath(); ctx.arc(68,96,4.5,0,Math.PI*2); ctx.arc(104,96,4.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#171717"; ctx.beginPath(); ctx.arc(69,96,2.3,0,Math.PI*2); ctx.arc(105,96,2.3,0,Math.PI*2); ctx.fill();
+  // cílios discretos
+  ctx.strokeStyle = "#38241f"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(58,89); ctx.lineTo(55,85); ctx.moveTo(72,89); ctx.lineTo(75,85); ctx.moveTo(96,89); ctx.lineTo(93,85); ctx.moveTo(110,89); ctx.lineTo(113,85); ctx.stroke();
+  // óculos grandes, arredondados e em tom tartaruga claro
+  ctx.fillStyle = "rgba(225,198,177,.20)"; ctx.strokeStyle = glasses; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.roundRect(45,83,39,30,10); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(89,83,39,30,10); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = glasses; ctx.lineWidth = 4; ctx.beginPath();
+  ctx.moveTo(84,96); ctx.quadraticCurveTo(86,93,89,96);
+  ctx.moveTo(45,90); ctx.lineTo(36,85); ctx.moveTo(128,90); ctx.lineTo(137,85); ctx.stroke();
+  // nariz e sorriso com lábios rosados
+  ctx.strokeStyle = "#b97868"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(84,108); ctx.lineTo(81,119); ctx.lineTo(88,121); ctx.stroke();
+  ctx.fillStyle = "#c97870"; ctx.beginPath(); ctx.ellipse(84,130,12,5,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#713f3b"; ctx.lineWidth = 2;
+  if (mood === "smile") { ctx.beginPath(); ctx.arc(84,126,12,.18,Math.PI-.18); ctx.stroke(); }
+  // distintivo SP
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = outline; ctx.lineWidth = 2; ctx.fillRect(113,174,23,20); ctx.strokeRect(113,174,23,20);
+  ctx.fillStyle = "#c92335"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.fillText("SP",124,188);
+  ctx.restore();
+}
+
 function drawVNAmanda(x, y, scale = 1, mood = "smile") {
-  drawPaperPortrait(x, y, scale, "amanda", mood);
+  drawAmandaPortrait(x, y, scale, mood);
 }
 
 // --------------------------------------------------
@@ -634,6 +746,11 @@ function drawPlatform() {
     rect(o.x + 7, o.y + 15, o.w - 14, 5, "#815632");
   });
 
+  pickups.forEach(drawPickup);
+  const found = pickups.filter(item => item.collected).length;
+  text(`ITENS: ${found}/3`, 690, 78, 15, "#ffe6a7");
+  text("BEBIDA · PALTA · LHAMA", 400, 78, 13, "#fff");
+
   drawWelcomeSign();
 
   // Benjhy espera al otro lado.
@@ -643,7 +760,7 @@ function drawPlatform() {
   drawAmanda(player.x, player.y);
 
   text("AMANDA, ENCONTRE BENJHY!", 400, 28, 19, "#fff");
-  text("CAMINHE E PULE OS OBSTÁCULOS", 400, 52, 13, "#f0d99e");
+  text("PULE OS OBSTÁCULOS E PEGUE OS 3 ITENS!", 400, 52, 13, "#f0d99e");
 }
 
 function drawAirportWelcome() {
@@ -950,6 +1067,7 @@ function startPlatform() {
   player.y = 335;
   player.vy = 0;
   player.grounded = true;
+  resetPickups();
 
   clearControls();
   platformControls.classList.remove("hidden");
@@ -1023,6 +1141,17 @@ function updatePlatform() {
 
     if (horizontal && vertical) {
       player.x = oldX;
+    }
+  }
+
+  // Recolher os três itens ao encostar neles.
+  for (const item of pickups) {
+    if (item.collected) continue;
+    const dx = (player.x + player.w / 2) - item.x;
+    const dy = (player.y + player.h / 2) - item.y;
+    if (Math.hypot(dx, dy) < 42) {
+      item.collected = true;
+      statusEl.textContent = `ITEM ENCONTRADO: ${pickupNames[item.id]} · ${pickups.filter(p => p.collected).length}/3`;
     }
   }
 
