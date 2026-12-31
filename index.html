@@ -456,160 +456,88 @@ function drawFlight() {
 // PERSONAGENS
 // --------------------------------------------------
 
-function drawBenjhy(x, y, dancing = false, sitting = false) {
+function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.save();
-  const bounce = dancing ? Math.sin(animationFrame * 0.12) * 4 : 0;
+  const bounce = dancing ? Math.sin(animationFrame * 0.12 + (kind === "amanda" ? 1 : 0)) * 4 : 0;
   if (dancing) {
     ctx.translate(x + 22, y + 40 + bounce);
-    ctx.rotate(Math.sin(animationFrame * 0.09) * 0.10);
+    ctx.rotate(Math.sin(animationFrame * 0.09 + (kind === "amanda" ? 1 : 0)) * 0.10);
     ctx.translate(-22, -40);
   } else y += bounce;
-
-  // Pixel art 32-bit: contornos sombreados, volumen y detalles de vestuario.
-  ctx.fillStyle = "rgba(12,20,30,0.35)";
-  ctx.beginPath(); ctx.ellipse(x + 22, y + 78, 20, 4, 0, 0, Math.PI * 2); ctx.fill();
-
-  // Pelo corto, con volumen y mechones definidos.
-  rect(x + 6, y + 7, 32, 27, "#171820");
-  rect(x + 9, y + 2, 26, 12, "#24212a");
-  rect(x + 15, y - 1, 17, 8, "#302631");
-  rect(x + 4, y + 15, 7, 17, "#171820");
-  rect(x + 34, y + 12, 7, 18, "#171820");
-  rect(x + 12, y + 5, 9, 4, "#51404a");
-  rect(x + 25, y + 3, 7, 3, "#51404a");
-  rect(x + 10, y + 11, 4, 5, "#39303a");
-
-  // Cara y orejas.
-  rect(x + 8, y + 15, 29, 31, "#b87555");
-  rect(x + 11, y + 12, 23, 34, "#e2aa83");
-  rect(x + 6, y + 25, 5, 9, "#d18d6b");
-  rect(x + 34, y + 25, 5, 9, "#d18d6b");
-  rect(x + 12, y + 19, 7, 3, "#34252a");
-  rect(x + 26, y + 19, 7, 3, "#34252a");
-  rect(x + 13, y + 23, 7, 7, "#fff0df");
-  rect(x + 26, y + 23, 7, 7, "#fff0df");
-  rect(x + 16, y + 24, 4, 6, "#4e7477");
-  rect(x + 27, y + 24, 4, 6, "#4e7477");
-  rect(x + 17, y + 25, 2, 4, "#17212b");
-  rect(x + 28, y + 25, 2, 4, "#17212b");
-  rect(x + 21, y + 29, 3, 5, "#bd805f");
-  // Barba corta.
-  rect(x + 13, y + 35, 20, 9, "#49363a");
-  rect(x + 16, y + 39, 14, 5, "#30272d");
-  rect(x + 19, y + 35, 8, 2, "#76504a");
-  rect(x + 18, y + 42, 10, 2, "#e2aa83");
-
-  // Pescoço e camisa azul e branca inspirada no Alianza Lima.
-  rect(x + 18, y + 44, 9, 7, "#bd805f");
-  rect(x + 10, y + 49, 25, 19, "#f5f3ed");
-  rect(x + 10, y + 49, 5, 19, "#1269a7");
-  rect(x + 19, y + 49, 6, 19, "#1269a7");
-  rect(x + 30, y + 49, 5, 19, "#1269a7");
-  rect(x + 15, y + 50, 4, 16, "#ffffff");
-  rect(x + 25, y + 50, 5, 16, "#ffffff");
-  rect(x + 27, y + 54, 5, 6, "#e6c36e");
-  rect(x + 28, y + 55, 3, 4, "#176aa5");
-  // Mangas, braços e mãos.
-  rect(x + 5, y + 50, 7, 13, "#176aa5");
-  rect(x + 33, y + 50, 7, 13, "#176aa5");
-  rect(x + 5, y + 61, 7, 5, "#e2aa83");
-  rect(x + 33, y + 61, 7, 5, "#e2aa83");
-  rect(x + 11, y + 48, 5, 3, "#ffffff");
-  rect(x + 29, y + 48, 5, 3, "#ffffff");
-
+  ctx.translate(x, y);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.lineWidth = 2.8;
+  const stroke = "#171717";
+  const ben = kind === "benjhy";
+  const skin = ben ? "#d99a76" : "#e7b39a";
+  const hair = ben ? "#242027" : "#38231f";
+  const shirt = ben ? "#f8f8f4" : "#fffdfb";
+  // sombra
+  ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(22,79,19,3.5,0,0,Math.PI*2); ctx.fill();
+  // piernas y zapatos
+  ctx.fillStyle = ben ? "#263c5a" : "#292a31"; ctx.strokeStyle=stroke;
   if (sitting) {
-    rect(x + 10, y + 67, 25, 7, "#26334d");
-    rect(x + 25, y + 70, 17, 5, "#26334d");
-    rect(x + 34, y + 72, 9, 4, "#f2f1ec");
+    ctx.beginPath(); ctx.moveTo(13,66); ctx.lineTo(34,66); ctx.lineTo(42,74); ctx.lineTo(23,75); ctx.closePath(); ctx.fill(); ctx.stroke();
   } else {
-    rect(x + 14, y + 67, 8, 7, "#26334d");
-    rect(x + 24, y + 67, 8, 7, "#26334d");
-    rect(x + 11, y + 73, 13, 5, "#f2f1ec");
-    rect(x + 23, y + 73, 14, 5, "#f2f1ec");
-    rect(x + 13, y + 75, 8, 2, "#b9c5d0");
-    rect(x + 25, y + 75, 8, 2, "#b9c5d0");
+    ctx.beginPath(); ctx.roundRect(14,65,8,11,2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(25,65,8,11,2); ctx.fill(); ctx.stroke();
   }
+  ctx.fillStyle="#f5f3ee"; ctx.beginPath(); ctx.roundRect(10,73,14,6,2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(23,73,14,6,2); ctx.fill(); ctx.stroke();
+  // torso and arms
+  ctx.fillStyle=shirt; ctx.beginPath(); ctx.roundRect(9,45,26,24,5); ctx.fill(); ctx.stroke();
+  if (ben) {
+    ctx.save(); ctx.beginPath(); ctx.roundRect(9,45,26,24,5); ctx.clip();
+    ctx.fillStyle="#1769a5"; ctx.fillRect(12,44,5,27); ctx.fillRect(23,44,5,27); ctx.fillRect(32,44,4,27); ctx.restore();
+    ctx.fillStyle="#1769a5";
+  } else {
+    ctx.save(); ctx.beginPath(); ctx.roundRect(9,45,26,24,5); ctx.clip();
+    ctx.fillStyle="#17191e"; ctx.fillRect(8,53,28,5); ctx.fillStyle="#c52d38"; ctx.fillRect(8,60,28,4); ctx.restore();
+    ctx.fillStyle="#17191e";
+  }
+  ctx.beginPath(); ctx.roundRect(4,48,8,15,3); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(32,48,8,15,3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(8,64,4,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(36,64,4,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // cuello
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(17,39,10,10,3); ctx.fill(); ctx.stroke();
+  // cabello trasero y cabeza
+  ctx.fillStyle=hair; ctx.beginPath(); ctx.roundRect(6,5,32,42,12); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(9,12,26,33,10); ctx.fill(); ctx.stroke();
+  // orejas
+  ctx.beginPath(); ctx.arc(8,29,4,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(36,29,4,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // flequillo/cabello superior
+  ctx.fillStyle=hair; ctx.beginPath();
+  if (ben) { ctx.moveTo(7,23); ctx.lineTo(7,12); ctx.quadraticCurveTo(9,2,19,5); ctx.quadraticCurveTo(27,-1,34,8); ctx.lineTo(39,17); ctx.lineTo(34,25); ctx.lineTo(29,17); ctx.lineTo(21,20); ctx.lineTo(15,16); ctx.lineTo(11,25); }
+  else { ctx.moveTo(7,28); ctx.lineTo(7,14); ctx.quadraticCurveTo(10,2,23,4); ctx.quadraticCurveTo(36,4,38,17); ctx.lineTo(37,52); ctx.lineTo(32,47); ctx.lineTo(33,23); ctx.lineTo(24,16); ctx.lineTo(14,21); ctx.lineTo(11,34); }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // ojos, cejas, nariz
+  ctx.strokeStyle=stroke; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(13,25); ctx.lineTo(19,24); ctx.moveTo(26,24); ctx.lineTo(32,25); ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(16,29,3.2,4,0,0,Math.PI*2); ctx.ellipse(29,29,3.2,4,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="#292c35"; ctx.beginPath(); ctx.arc(17,30,1.7,0,Math.PI*2); ctx.arc(28,30,1.7,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#9b5e4c"; ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(21,35); ctx.lineTo(24,35); ctx.stroke();
+  if (ben) {
+    ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(12,36); ctx.quadraticCurveTo(22,42,33,35); ctx.lineTo(31,43); ctx.quadraticCurveTo(22,49,14,42); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(22,39,4,0,Math.PI); ctx.fill();
+  } else {
+    // lentes grandes, rasgo distintivo
+    ctx.strokeStyle="#17191e"; ctx.lineWidth=2.4; ctx.fillStyle="rgba(220,242,250,.30)";
+    ctx.beginPath(); ctx.roundRect(10,26,12,10,3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(24,26,12,10,3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(24,30); ctx.moveTo(10,29); ctx.lineTo(6,27); ctx.moveTo(36,29); ctx.lineTo(40,27); ctx.stroke();
+    ctx.strokeStyle="#9c4e59"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(23,38,4,0.2,Math.PI-0.2); ctx.stroke();
+  }
+  // emblema de camiseta
+  ctx.fillStyle=ben ? "#1769a5" : "#c52d38"; ctx.fillRect(27,49,5,5); ctx.strokeStyle=stroke; ctx.strokeRect(27,49,5,5);
   ctx.restore();
 }
 
+function drawBenjhy(x, y, dancing = false, sitting = false) {
+  drawPaperAvatar(x, y, "benjhy", dancing, sitting);
+}
+
 function drawAmanda(x, y, dancing = false, sitting = false) {
-  ctx.save();
-  const bounce = dancing ? Math.sin(animationFrame * 0.12 + 1) * 4 : 0;
-  if (dancing) {
-    ctx.translate(x + 22, y + 40 + bounce);
-    ctx.rotate(Math.sin(animationFrame * 0.09 + 1) * 0.11);
-    ctx.translate(-22, -40);
-  } else y += bounce;
-
-  // Pixel art 32-bit: cabelo em camadas, rosto expressivo e roupa detalhada.
-  ctx.fillStyle = "rgba(12,20,30,0.35)";
-  ctx.beginPath(); ctx.ellipse(x + 22, y + 78, 20, 4, 0, 0, Math.PI * 2); ctx.fill();
-
-  // Cabelo castanho-escuro comprido.
-  rect(x + 5, y + 8, 35, 48, "#2c1b1a");
-  rect(x + 8, y + 2, 29, 17, "#382321");
-  rect(x + 15, y - 1, 17, 8, "#4b3029");
-  rect(x + 2, y + 19, 8, 39, "#2c1b1a");
-  rect(x + 35, y + 17, 8, 42, "#2c1b1a");
-  rect(x + 10, y + 5, 8, 5, "#694337");
-  rect(x + 25, y + 3, 8, 4, "#694337");
-  rect(x + 7, y + 35, 3, 14, "#513027");
-  rect(x + 37, y + 34, 3, 15, "#513027");
-
-  // Rosto e detalhes.
-  rect(x + 9, y + 15, 28, 31, "#c98d70");
-  rect(x + 12, y + 12, 22, 34, "#e8b69a");
-  rect(x + 6, y + 25, 5, 9, "#d69b7d");
-  rect(x + 34, y + 25, 5, 9, "#d69b7d");
-  rect(x + 13, y + 20, 7, 2, "#38231f");
-  rect(x + 26, y + 20, 7, 2, "#38231f");
-  rect(x + 15, y + 25, 4, 5, "#51443d");
-  rect(x + 27, y + 25, 4, 5, "#51443d");
-  // Óculos grandes, com ponte e reflexos.
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "#17191e";
-  ctx.fillStyle = "rgba(180,220,235,0.22)";
-  ctx.beginPath(); ctx.roundRect(x + 8, y + 24, 14, 13, 3); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(x + 23, y + 24, 14, 13, 3); ctx.fill(); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x + 22, y + 30); ctx.lineTo(x + 23, y + 30);
-  ctx.moveTo(x + 8, y + 27); ctx.lineTo(x + 4, y + 25);
-  ctx.moveTo(x + 37, y + 27); ctx.lineTo(x + 41, y + 25);
-  ctx.stroke();
-  rect(x + 11, y + 26, 3, 2, "#e8fbff");
-  rect(x + 27, y + 26, 3, 2, "#e8fbff");
-  rect(x + 21, y + 34, 3, 5, "#c4876d");
-  rect(x + 18, y + 41, 9, 2, "#a34f59");
-
-  // Camisa branca com faixas pretas e vermelhas inspirada no São Paulo FC.
-  rect(x + 18, y + 45, 9, 6, "#d69b7d");
-  rect(x + 10, y + 50, 25, 18, "#f5f2ed");
-  rect(x + 10, y + 55, 25, 4, "#17191e");
-  rect(x + 10, y + 61, 25, 3, "#c52d38");
-  rect(x + 10, y + 65, 25, 3, "#17191e");
-  rect(x + 27, y + 51, 5, 4, "#ffffff");
-  rect(x + 28, y + 52, 3, 2, "#c52d38");
-  // Mangas e mãos.
-  rect(x + 5, y + 50, 7, 13, "#17191e");
-  rect(x + 33, y + 50, 7, 13, "#17191e");
-  rect(x + 5, y + 61, 7, 5, "#e8b69a");
-  rect(x + 33, y + 61, 7, 5, "#e8b69a");
-  rect(x + 11, y + 49, 5, 3, "#ffffff");
-  rect(x + 29, y + 49, 5, 3, "#ffffff");
-
-  if (sitting) {
-    rect(x + 10, y + 67, 25, 7, "#252631");
-    rect(x + 25, y + 70, 17, 5, "#252631");
-    rect(x + 34, y + 72, 9, 4, "#f2f0eb");
-  } else {
-    rect(x + 14, y + 67, 8, 7, "#252631");
-    rect(x + 24, y + 67, 8, 7, "#252631");
-    rect(x + 11, y + 73, 13, 5, "#f2f0eb");
-    rect(x + 23, y + 73, 14, 5, "#f2f0eb");
-    rect(x + 13, y + 75, 8, 2, "#b9b9bd");
-    rect(x + 25, y + 75, 8, 2, "#b9b9bd");
-  }
-  ctx.restore();
+  drawPaperAvatar(x, y, "amanda", dancing, sitting);
 }
 
 // --------------------------------------------------
@@ -630,79 +558,66 @@ function vnGradient(x, y, w, h, a, b) {
   return g;
 }
 
-function drawVNBenjhy(x, y, scale = 1, mood = "smile") {
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-  // Sombra e corpo
-  ctx.fillStyle = "rgba(10,18,30,.24)";
-  ctx.beginPath(); ctx.ellipse(82, 244, 75, 12, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = vnGradient(15, 135, 135, 115, "#f7f8fb", "#b9d3e9");
-  ctx.beginPath(); ctx.moveTo(20,245); ctx.quadraticCurveTo(22,166,55,151); ctx.lineTo(110,151); ctx.quadraticCurveTo(145,170,150,245); ctx.closePath(); ctx.fill();
-  // Mangas e listras blanquiazules
-  vnRound(18,174,36,62,15,"#1769a5"); vnRound(111,174,36,62,15,"#1769a5");
-  ctx.save(); ctx.beginPath(); ctx.moveTo(42,157); ctx.quadraticCurveTo(82,143,123,157); ctx.lineTo(145,245); ctx.lineTo(18,245); ctx.closePath(); ctx.clip();
-  ctx.fillStyle="#f8fafc"; ctx.fillRect(20,155,125,95);
-  ctx.fillStyle="#1670ad"; [42,72,102,132].forEach(xx=>ctx.fillRect(xx,155,13,95));
+function drawPaperPortrait(x, y, scale, kind, mood = "smile") {
+  ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
+  const ben = kind === "benjhy";
+  const skin = ben ? "#d99a76" : "#e7b39a";
+  const hair = ben ? "#242027" : "#38231f";
+  const outline = "#171717";
+  // sombra
+  ctx.fillStyle="rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(82,244,75,12,0,0,Math.PI*2); ctx.fill();
+  // cuerpo recortado
+  ctx.fillStyle=ben?"#f8f8f4":"#fffdfb"; ctx.strokeStyle=outline; ctx.lineWidth=5; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(17,245); ctx.lineTo(22,183); ctx.quadraticCurveTo(27,151,57,145); ctx.lineTo(108,145); ctx.quadraticCurveTo(139,154,147,185); ctx.lineTo(151,245); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=ben?"#1769a5":"#17191e";
+  ctx.beginPath(); ctx.roundRect(10,169,40,68,14); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(112,169,40,68,14); ctx.fill(); ctx.stroke();
+  // diseño de camiseta
+  ctx.save(); ctx.beginPath(); ctx.rect(20,150,125,95); ctx.clip();
+  if (ben) { ctx.fillStyle="#1769a5"; [35,68,101,134].forEach(a=>ctx.fillRect(a,145,14,105)); }
+  else { ctx.fillStyle="#17191e"; ctx.fillRect(15,184,135,15); ctx.fillStyle="#c52d38"; ctx.fillRect(15,202,135,11); ctx.fillStyle="#17191e"; ctx.fillRect(15,216,135,14); }
   ctx.restore();
-  // Pescoço e orelhas
-  vnRound(66,126,32,39,10,"#c98768");
-  ctx.fillStyle="#c98768"; ctx.beginPath(); ctx.ellipse(45,91,12,18,0,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(119,91,12,18,0,0,Math.PI*2); ctx.fill();
-  // Cabelo atrás da cabeça
-  ctx.fillStyle="#211c22"; ctx.beginPath(); ctx.moveTo(37,93); ctx.quadraticCurveTo(27,25,81,22); ctx.quadraticCurveTo(137,22,130,91); ctx.lineTo(119,130); ctx.lineTo(43,130); ctx.closePath(); ctx.fill();
-  // Rosto
-  ctx.fillStyle=vnGradient(45,48,78,95,"#f0bd98","#c98263");
-  ctx.beginPath(); ctx.moveTo(43,67); ctx.quadraticCurveTo(43,39,81,39); ctx.quadraticCurveTo(120,39,121,70); ctx.lineTo(115,112); ctx.quadraticCurveTo(108,139,82,141); ctx.quadraticCurveTo(54,138,48,111); ctx.closePath(); ctx.fill();
-  // Topo do cabelo com volume e mechas
-  ctx.fillStyle="#211c22"; ctx.beginPath(); ctx.moveTo(39,78); ctx.quadraticCurveTo(29,35,58,29); ctx.quadraticCurveTo(73,8,91,25); ctx.quadraticCurveTo(116,15,130,48); ctx.quadraticCurveTo(133,63,122,80); ctx.lineTo(112,62); ctx.quadraticCurveTo(88,54,66,65); ctx.lineTo(48,83); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle="#51404a"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(55,42); ctx.quadraticCurveTo(73,24,88,34); ctx.moveTo(83,32); ctx.quadraticCurveTo(104,25,116,45); ctx.stroke();
-  // Sobrancelhas, olhos e nariz
-  ctx.strokeStyle="#49302d"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(56,82); ctx.quadraticCurveTo(67,76,76,82); ctx.moveTo(91,82); ctx.quadraticCurveTo(102,76,112,82); ctx.stroke();
-  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(67,92,10,7,0,0,Math.PI*2); ctx.ellipse(101,92,10,7,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#526f78"; ctx.beginPath(); ctx.arc(69,92,4.5,0,Math.PI*2); ctx.arc(99,92,4.5,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#20242b"; ctx.beginPath(); ctx.arc(70,92,2.3,0,Math.PI*2); ctx.arc(100,92,2.3,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle="#b87559"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(84,94); ctx.lineTo(81,108); ctx.quadraticCurveTo(85,112,90,108); ctx.stroke();
-  // Barba curta
-  ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(52,111); ctx.quadraticCurveTo(61,124,80,121); ctx.quadraticCurveTo(103,126,114,109); ctx.quadraticCurveTo(115,137,83,143); ctx.quadraticCurveTo(55,139,52,111); ctx.fill();
-  ctx.fillStyle="#d99576"; ctx.beginPath(); ctx.ellipse(83,126,12,4,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle="#8d4f4b"; ctx.lineWidth=2.5; ctx.beginPath();
-  if(mood==="smile") ctx.arc(83,116,10,.2,Math.PI-.2); else ctx.moveTo(76,119),ctx.lineTo(91,119);
+  // cuello y cabeza
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(66,124,32,36,8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=hair; ctx.beginPath(); ctx.roundRect(34,22,96,124,38); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(43,42,78,100,30); ctx.fill(); ctx.stroke();
+  // orejas
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(43,94,12,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(121,94,12,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // cabello
+  ctx.fillStyle=hair; ctx.beginPath();
+  if (ben) { ctx.moveTo(37,91); ctx.lineTo(34,61); ctx.quadraticCurveTo(37,18,73,26); ctx.quadraticCurveTo(101,8,127,43); ctx.lineTo(132,82); ctx.lineTo(116,70); ctx.lineTo(103,56); ctx.lineTo(82,65); ctx.lineTo(62,57); ctx.lineTo(45,87); }
+  else { ctx.moveTo(36,101); ctx.lineTo(34,60); ctx.quadraticCurveTo(38,17,82,21); ctx.quadraticCurveTo(127,18,132,62); ctx.lineTo(137,207); ctx.quadraticCurveTo(123,223,112,194); ctx.lineTo(48,194); ctx.quadraticCurveTo(35,222,27,197); ctx.closePath(); }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // ojos y cejas
+  ctx.strokeStyle=outline; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(54,81); ctx.lineTo(75,79); ctx.moveTo(91,79); ctx.lineTo(111,81); ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(66,94,10,8,0,0,Math.PI*2); ctx.ellipse(100,94,10,8,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=ben?"#526f78":"#59463e"; ctx.beginPath(); ctx.arc(68,95,4.5,0,Math.PI*2); ctx.arc(99,95,4.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#20242b"; ctx.beginPath(); ctx.arc(69,95,2.3,0,Math.PI*2); ctx.arc(100,95,2.3,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#9b5e4c"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(83,97); ctx.lineTo(80,109); ctx.lineTo(87,110); ctx.stroke();
+  if (ben) {
+    ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(51,111); ctx.quadraticCurveTo(82,132,115,109); ctx.lineTo(111,133); ctx.quadraticCurveTo(82,151,55,132); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=skin; ctx.beginPath(); ctx.ellipse(83,128,13,4,0,0,Math.PI*2); ctx.fill();
+  } else {
+    ctx.strokeStyle=outline; ctx.lineWidth=5; ctx.fillStyle="rgba(220,242,250,.28)";
+    ctx.beginPath(); ctx.roundRect(48,84,32,24,7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(86,84,32,24,7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(80,96); ctx.lineTo(86,96); ctx.moveTo(48,91); ctx.lineTo(40,87); ctx.moveTo(118,91); ctx.lineTo(126,87); ctx.stroke();
+  }
+  ctx.strokeStyle=outline; ctx.lineWidth=3; ctx.beginPath();
+  if (mood === "smile") ctx.arc(83,117,11,.15,Math.PI-.15); else ctx.moveTo(75,119),ctx.lineTo(92,119);
   ctx.stroke();
-  // Escudo estilizado na camisa
-  vnRound(112,177,19,18,3,"#fff","#d6b65e",1.5); text("A",121.5,191,12,"#1769a5");
+  // pequeno escudo
+  ctx.fillStyle="#fff"; ctx.strokeStyle=outline; ctx.lineWidth=2; ctx.fillRect(111,177,20,18); ctx.strokeRect(111,177,20,18);
+  ctx.fillStyle=ben?"#1769a5":"#c52d38"; ctx.font="bold 10px Arial"; ctx.textAlign="center"; ctx.fillText(ben?"A":"SP",121,190);
   ctx.restore();
 }
 
+function drawVNBenjhy(x, y, scale = 1, mood = "smile") {
+  drawPaperPortrait(x, y, scale, "benjhy", mood);
+}
+
 function drawVNAmanda(x, y, scale = 1, mood = "smile") {
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-  ctx.fillStyle="rgba(10,18,30,.24)"; ctx.beginPath(); ctx.ellipse(82,244,75,12,0,0,Math.PI*2); ctx.fill();
-  // Corpo
-  ctx.fillStyle=vnGradient(15,140,135,110,"#fffdfb","#d7dce4");
-  ctx.beginPath(); ctx.moveTo(18,245); ctx.quadraticCurveTo(20,169,53,153); ctx.lineTo(111,153); ctx.quadraticCurveTo(145,171,149,245); ctx.closePath(); ctx.fill();
-  vnRound(17,174,36,62,15,"#17191e"); vnRound(112,174,36,62,15,"#17191e");
-  ctx.save(); ctx.beginPath(); ctx.moveTo(42,157); ctx.quadraticCurveTo(82,143,123,157); ctx.lineTo(145,245); ctx.lineTo(18,245); ctx.closePath(); ctx.clip();
-  ctx.fillStyle="#fff"; ctx.fillRect(18,155,130,95); ctx.fillStyle="#17191e"; ctx.fillRect(18,184,130,15); ctx.fillStyle="#c52d38"; ctx.fillRect(18,202,130,10); ctx.fillStyle="#17191e"; ctx.fillRect(18,216,130,12); ctx.restore();
-  vnRound(66,126,32,39,10,"#d49a7c");
-  // Cabelo longo atrás do rosto
-  ctx.fillStyle="#34201e"; ctx.beginPath(); ctx.moveTo(36,92); ctx.quadraticCurveTo(28,25,82,22); ctx.quadraticCurveTo(137,24,130,91); ctx.lineTo(137,203); ctx.quadraticCurveTo(123,226,113,194); ctx.lineTo(48,194); ctx.quadraticCurveTo(35,222,27,197); ctx.closePath(); ctx.fill();
-  ctx.fillStyle="#d49a7c"; ctx.beginPath(); ctx.ellipse(45,93,11,17,0,0,Math.PI*2); ctx.ellipse(119,93,11,17,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle=vnGradient(44,48,78,95,"#f2c5aa","#cf9075"); ctx.beginPath(); ctx.moveTo(43,68); ctx.quadraticCurveTo(43,39,82,39); ctx.quadraticCurveTo(121,39,121,70); ctx.lineTo(115,112); ctx.quadraticCurveTo(107,140,82,141); ctx.quadraticCurveTo(55,138,48,111); ctx.closePath(); ctx.fill();
-  // Franja e mechas
-  ctx.fillStyle="#34201e"; ctx.beginPath(); ctx.moveTo(39,82); ctx.quadraticCurveTo(30,29,79,24); ctx.quadraticCurveTo(123,19,132,61); ctx.lineTo(119,88); ctx.quadraticCurveTo(108,61,92,58); ctx.quadraticCurveTo(70,52,48,85); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle="#684237"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(52,44); ctx.quadraticCurveTo(74,24,93,34); ctx.moveTo(97,34); ctx.quadraticCurveTo(116,40,121,57); ctx.stroke();
-  // Olhos e sobrancelhas
-  ctx.strokeStyle="#4a2d29"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(55,82); ctx.lineTo(75,81); ctx.moveTo(91,81); ctx.lineTo(111,82); ctx.stroke();
-  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(66,94,9,7,0,0,Math.PI*2); ctx.ellipse(100,94,9,7,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#59463e"; ctx.beginPath(); ctx.arc(67,94,4,0,Math.PI*2); ctx.arc(99,94,4,0,Math.PI*2); ctx.fill();
-  // Óculos bem visíveis
-  ctx.strokeStyle="#17191e"; ctx.lineWidth=4; ctx.fillStyle="rgba(210,238,247,.18)";
-  ctx.beginPath(); ctx.roundRect(49,84,31,23,7); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(86,84,31,23,7); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(80,94); ctx.lineTo(86,94); ctx.moveTo(49,91); ctx.lineTo(42,87); ctx.moveTo(117,91); ctx.lineTo(124,87); ctx.stroke();
-  ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(55,89); ctx.lineTo(63,89); ctx.moveTo(92,89); ctx.lineTo(100,89); ctx.stroke();
-  ctx.strokeStyle="#bd7e69"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(83,98); ctx.lineTo(80,110); ctx.lineTo(87,111); ctx.stroke();
-  ctx.strokeStyle="#a65360"; ctx.lineWidth=2.5; ctx.beginPath(); if(mood==="smile") ctx.arc(83,116,10,.2,Math.PI-.2); else ctx.moveTo(76,119),ctx.lineTo(91,119); ctx.stroke();
-  // Escudo estilizado do São Paulo
-  vnRound(111,177,20,18,3,"#fff","#17191e",1.5); text("SP",121,190,8,"#c52d38");
-  ctx.restore();
+  drawPaperPortrait(x, y, scale, "amanda", mood);
 }
 
 // --------------------------------------------------
