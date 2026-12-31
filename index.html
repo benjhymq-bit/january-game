@@ -1,4 +1,311 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+
+<title>JANUARY.exe</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f5f1e8;
+  background:
+    radial-gradient(circle at 50% 35%, #172544 0%, transparent 48%),
+    linear-gradient(145deg, #080d1c, #10182b 55%, #080d1c);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 0 5px;
+  color: #aab6cb;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.logo {
+  color: #e9c77c;
+  font-weight: bold;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #77d6a0;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #77d6a0;
+}
+
+.card {
+  background: rgba(14, 22, 41, .94);
+  border: 1px solid rgba(218, 187, 119, .35);
+  border-radius: 20px;
+  padding: 30px 24px 26px;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .4);
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: #d7b66e;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.art {
+  min-height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 76px;
+  margin-bottom: 18px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+  color: #f3dfb0;
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 13px;
+  letter-spacing: .3px;
+}
+
+.description {
+  color: #b7c1d2;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 76px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.separator {
+  width: 55px;
+  height: 1px;
+  background: #b89b5e;
+  margin: 22px auto;
+  opacity: .7;
+}
+
+button {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #d8b96f;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e8cc8b, #c4a45e);
+  color: #10182a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  padding: 14px;
+  transition: transform .2s, filter .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.options button {
+  color: #e8d9b7;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(216,185,111,.45);
+  font-size: 13px;
+  letter-spacing: .2px;
+  font-weight: 500;
+}
+
+.options button:hover {
+  background: rgba(216,185,111,.13);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #71809a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.progress span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #39465d;
+  transition: background .3s;
+}
+
+.progress span.active {
+  background: #d8b96f;
+  box-shadow: 0 0 7px #d8b96f;
+}
+
+.fade {
+  animation: appear .45s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 25px 18px;
+  }
+
+  .art {
+    font-size: 65px;
+    min-height: 105px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="topbar">
+    <span class="logo">JANUARY.exe</span>
+    <span class="status">
+      <span class="dot"></span>
+      SYSTEM ONLINE
+    </span>
+  </header>
+
+  <section class="card">
+
+    <div class="eyebrow" id="eyebrow">
+      A NEW ADVENTURE IS LOADING...
+    </div>
+
+    <div class="art" id="art">✈️</div>
+
+    <h1 id="title">JANUARY.exe</h1>
+
+    <p class="description" id="description">
+      Uma pequena surpresa está esperando por você.
+    </p>
+
+    <div class="separator"></div>
+
+    <button id="next" type="button">
+      COMEÇAR
+    </button>
+
+    <div id="options" class="options hidden"></div>
+
+    <div class="progress" id="progress">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    MADE FOR A LITTLE JANUARY ADVENTURE · 2027
+  </footer>
+
+</main>
+
+<script>
 const scenes = [
   {
     art: "✈️",
@@ -32,14 +339,39 @@ const scenes = [
 
 let current = -1;
 
+const art = document.getElementById("art");
+const title = document.getElementById("title");
+const description = document.getElementById("description");
+const next = document.getElementById("next");
+const options = document.getElementById("options");
+const eyebrow = document.getElementById("eyebrow");
+
+function updateProgress(index) {
+  document.querySelectorAll("#progress span").forEach((dot, i) => {
+    dot.classList.toggle("active", i <= index);
+  });
+}
+
+function animateCard() {
+  const card = document.querySelector(".card");
+  card.classList.remove("fade");
+  void card.offsetWidth;
+  card.classList.add("fade");
+}
+
 function showScene(scene) {
-  document.getElementById("art").textContent = scene.art;
-  document.getElementById("title").textContent = scene.title;
-  document.getElementById("description").textContent =
-    scene.description;
-  document.getElementById("next").textContent = scene.button;
-  document.getElementById("options").classList.add("hidden");
-  document.getElementById("next").classList.remove("hidden");
+  art.textContent = scene.art;
+  title.textContent = scene.title;
+  description.textContent = scene.description;
+  next.textContent = scene.button;
+
+  eyebrow.textContent = "MISSION IN PROGRESS";
+
+  options.classList.add("hidden");
+  next.classList.remove("hidden");
+
+  updateProgress(current);
+  animateCard();
 }
 
 function advance() {
@@ -53,16 +385,18 @@ function advance() {
 }
 
 function showChoices() {
-  document.getElementById("art").textContent = "🇧🇷";
-  document.getElementById("title").textContent = "E agora?";
-  document.getElementById("description").textContent =
+  art.textContent = "🇧🇷";
+  title.textContent = "E agora?";
+  description.textContent =
     "Qual vai ser a próxima aventura desses dois?";
 
-  document.getElementById("next").classList.add("hidden");
+  eyebrow.textContent = "CHOOSE YOUR NEXT ADVENTURE";
 
-  const options = document.getElementById("options");
+  next.classList.add("hidden");
   options.classList.remove("hidden");
   options.innerHTML = "";
+
+  updateProgress(4);
 
   [
     ["☕", "Conversar um pouco"],
@@ -70,29 +404,64 @@ function showChoices() {
     ["🌆", "Explorar a cidade"]
   ].forEach(([emoji, label]) => {
     const button = document.createElement("button");
-    button.textContent = emoji + " " + label;
-    button.onclick = () => finish(label);
+
+    button.type = "button";
+    button.textContent = emoji + "  " + label;
+
+    button.addEventListener("click", () => finish(label));
+
     options.appendChild(button);
   });
+
+  animateCard();
 }
 
 function finish(choice) {
-  document.getElementById("art").textContent = "✨";
-  document.getElementById("title").textContent =
-    "Conquista desbloqueada!";
-  document.getElementById("description").textContent =
+  art.textContent = "✨";
+
+  title.textContent = "Conquista desbloqueada!";
+
+  description.textContent =
     "Finalmente cheguei ao Brasil! " +
     "Próximo capítulo: janeiro de 2027. " +
     "Aventura escolhida: " + choice + ".";
 
-  document.getElementById("options").classList.add("hidden");
+  eyebrow.textContent = "MISSION COMPLETED";
 
-  const button = document.getElementById("next");
-  button.classList.remove("hidden");
-  button.textContent = "JOGAR NOVAMENTE";
-  button.onclick = () => {
-    current = -1;
-    button.onclick = advance;
-    advance();
-  };
+  options.classList.add("hidden");
+  next.classList.remove("hidden");
+
+  next.textContent = "JOGAR NOVAMENTE";
+
+  updateProgress(4);
+  animateCard();
+
+  next.onclick = restart;
 }
+
+function restart() {
+  current = -1;
+
+  next.onclick = advance;
+
+  art.textContent = "✈️";
+  title.textContent = "JANUARY.exe";
+  description.textContent =
+    "Uma pequena surpresa está esperando por você.";
+
+  eyebrow.textContent = "A NEW ADVENTURE IS LOADING...";
+
+  options.classList.add("hidden");
+  next.classList.remove("hidden");
+  next.textContent = "COMEÇAR";
+
+  updateProgress(-1);
+  animateCard();
+}
+
+next.addEventListener("click", advance);
+
+</script>
+
+</body>
+</html>
