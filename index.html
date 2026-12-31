@@ -51,7 +51,7 @@ header {
   overflow: hidden;
   border: 3px solid #dcb96e;
   border-radius: 9px;
-  background: #25364d;
+  background: #29364a;
   box-shadow: 0 0 0 2px #827653, 0 0 24px #dcb96e44;
 }
 
@@ -60,7 +60,7 @@ canvas {
   width: 100%;
   height: auto;
   aspect-ratio: 800 / 450;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 
 .panel {
@@ -613,6 +613,99 @@ function drawAmanda(x, y, dancing = false, sitting = false) {
 }
 
 // --------------------------------------------------
+// PERSONAGENS EM ESTILO VISUAL NOVEL
+// Ilustração vetorial suave, com retratos maiores e expressivos.
+// --------------------------------------------------
+function vnRound(x, y, w, h, r, fill, stroke = null, line = 1) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = line; ctx.stroke(); }
+}
+
+function vnGradient(x, y, w, h, a, b) {
+  const g = ctx.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, a); g.addColorStop(1, b);
+  return g;
+}
+
+function drawVNBenjhy(x, y, scale = 1, mood = "smile") {
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  // Sombra e corpo
+  ctx.fillStyle = "rgba(10,18,30,.24)";
+  ctx.beginPath(); ctx.ellipse(82, 244, 75, 12, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = vnGradient(15, 135, 135, 115, "#f7f8fb", "#b9d3e9");
+  ctx.beginPath(); ctx.moveTo(20,245); ctx.quadraticCurveTo(22,166,55,151); ctx.lineTo(110,151); ctx.quadraticCurveTo(145,170,150,245); ctx.closePath(); ctx.fill();
+  // Mangas e listras blanquiazules
+  vnRound(18,174,36,62,15,"#1769a5"); vnRound(111,174,36,62,15,"#1769a5");
+  ctx.save(); ctx.beginPath(); ctx.moveTo(42,157); ctx.quadraticCurveTo(82,143,123,157); ctx.lineTo(145,245); ctx.lineTo(18,245); ctx.closePath(); ctx.clip();
+  ctx.fillStyle="#f8fafc"; ctx.fillRect(20,155,125,95);
+  ctx.fillStyle="#1670ad"; [42,72,102,132].forEach(xx=>ctx.fillRect(xx,155,13,95));
+  ctx.restore();
+  // Pescoço e orelhas
+  vnRound(66,126,32,39,10,"#c98768");
+  ctx.fillStyle="#c98768"; ctx.beginPath(); ctx.ellipse(45,91,12,18,0,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(119,91,12,18,0,0,Math.PI*2); ctx.fill();
+  // Cabelo atrás da cabeça
+  ctx.fillStyle="#211c22"; ctx.beginPath(); ctx.moveTo(37,93); ctx.quadraticCurveTo(27,25,81,22); ctx.quadraticCurveTo(137,22,130,91); ctx.lineTo(119,130); ctx.lineTo(43,130); ctx.closePath(); ctx.fill();
+  // Rosto
+  ctx.fillStyle=vnGradient(45,48,78,95,"#f0bd98","#c98263");
+  ctx.beginPath(); ctx.moveTo(43,67); ctx.quadraticCurveTo(43,39,81,39); ctx.quadraticCurveTo(120,39,121,70); ctx.lineTo(115,112); ctx.quadraticCurveTo(108,139,82,141); ctx.quadraticCurveTo(54,138,48,111); ctx.closePath(); ctx.fill();
+  // Topo do cabelo com volume e mechas
+  ctx.fillStyle="#211c22"; ctx.beginPath(); ctx.moveTo(39,78); ctx.quadraticCurveTo(29,35,58,29); ctx.quadraticCurveTo(73,8,91,25); ctx.quadraticCurveTo(116,15,130,48); ctx.quadraticCurveTo(133,63,122,80); ctx.lineTo(112,62); ctx.quadraticCurveTo(88,54,66,65); ctx.lineTo(48,83); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#51404a"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(55,42); ctx.quadraticCurveTo(73,24,88,34); ctx.moveTo(83,32); ctx.quadraticCurveTo(104,25,116,45); ctx.stroke();
+  // Sobrancelhas, olhos e nariz
+  ctx.strokeStyle="#49302d"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(56,82); ctx.quadraticCurveTo(67,76,76,82); ctx.moveTo(91,82); ctx.quadraticCurveTo(102,76,112,82); ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(67,92,10,7,0,0,Math.PI*2); ctx.ellipse(101,92,10,7,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#526f78"; ctx.beginPath(); ctx.arc(69,92,4.5,0,Math.PI*2); ctx.arc(99,92,4.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#20242b"; ctx.beginPath(); ctx.arc(70,92,2.3,0,Math.PI*2); ctx.arc(100,92,2.3,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#b87559"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(84,94); ctx.lineTo(81,108); ctx.quadraticCurveTo(85,112,90,108); ctx.stroke();
+  // Barba curta
+  ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(52,111); ctx.quadraticCurveTo(61,124,80,121); ctx.quadraticCurveTo(103,126,114,109); ctx.quadraticCurveTo(115,137,83,143); ctx.quadraticCurveTo(55,139,52,111); ctx.fill();
+  ctx.fillStyle="#d99576"; ctx.beginPath(); ctx.ellipse(83,126,12,4,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#8d4f4b"; ctx.lineWidth=2.5; ctx.beginPath();
+  if(mood==="smile") ctx.arc(83,116,10,.2,Math.PI-.2); else ctx.moveTo(76,119),ctx.lineTo(91,119);
+  ctx.stroke();
+  // Escudo estilizado na camisa
+  vnRound(112,177,19,18,3,"#fff","#d6b65e",1.5); text("A",121.5,191,12,"#1769a5");
+  ctx.restore();
+}
+
+function drawVNAmanda(x, y, scale = 1, mood = "smile") {
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.fillStyle="rgba(10,18,30,.24)"; ctx.beginPath(); ctx.ellipse(82,244,75,12,0,0,Math.PI*2); ctx.fill();
+  // Corpo
+  ctx.fillStyle=vnGradient(15,140,135,110,"#fffdfb","#d7dce4");
+  ctx.beginPath(); ctx.moveTo(18,245); ctx.quadraticCurveTo(20,169,53,153); ctx.lineTo(111,153); ctx.quadraticCurveTo(145,171,149,245); ctx.closePath(); ctx.fill();
+  vnRound(17,174,36,62,15,"#17191e"); vnRound(112,174,36,62,15,"#17191e");
+  ctx.save(); ctx.beginPath(); ctx.moveTo(42,157); ctx.quadraticCurveTo(82,143,123,157); ctx.lineTo(145,245); ctx.lineTo(18,245); ctx.closePath(); ctx.clip();
+  ctx.fillStyle="#fff"; ctx.fillRect(18,155,130,95); ctx.fillStyle="#17191e"; ctx.fillRect(18,184,130,15); ctx.fillStyle="#c52d38"; ctx.fillRect(18,202,130,10); ctx.fillStyle="#17191e"; ctx.fillRect(18,216,130,12); ctx.restore();
+  vnRound(66,126,32,39,10,"#d49a7c");
+  // Cabelo longo atrás do rosto
+  ctx.fillStyle="#34201e"; ctx.beginPath(); ctx.moveTo(36,92); ctx.quadraticCurveTo(28,25,82,22); ctx.quadraticCurveTo(137,24,130,91); ctx.lineTo(137,203); ctx.quadraticCurveTo(123,226,113,194); ctx.lineTo(48,194); ctx.quadraticCurveTo(35,222,27,197); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#d49a7c"; ctx.beginPath(); ctx.ellipse(45,93,11,17,0,0,Math.PI*2); ctx.ellipse(119,93,11,17,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=vnGradient(44,48,78,95,"#f2c5aa","#cf9075"); ctx.beginPath(); ctx.moveTo(43,68); ctx.quadraticCurveTo(43,39,82,39); ctx.quadraticCurveTo(121,39,121,70); ctx.lineTo(115,112); ctx.quadraticCurveTo(107,140,82,141); ctx.quadraticCurveTo(55,138,48,111); ctx.closePath(); ctx.fill();
+  // Franja e mechas
+  ctx.fillStyle="#34201e"; ctx.beginPath(); ctx.moveTo(39,82); ctx.quadraticCurveTo(30,29,79,24); ctx.quadraticCurveTo(123,19,132,61); ctx.lineTo(119,88); ctx.quadraticCurveTo(108,61,92,58); ctx.quadraticCurveTo(70,52,48,85); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#684237"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(52,44); ctx.quadraticCurveTo(74,24,93,34); ctx.moveTo(97,34); ctx.quadraticCurveTo(116,40,121,57); ctx.stroke();
+  // Olhos e sobrancelhas
+  ctx.strokeStyle="#4a2d29"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(55,82); ctx.lineTo(75,81); ctx.moveTo(91,81); ctx.lineTo(111,82); ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(66,94,9,7,0,0,Math.PI*2); ctx.ellipse(100,94,9,7,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#59463e"; ctx.beginPath(); ctx.arc(67,94,4,0,Math.PI*2); ctx.arc(99,94,4,0,Math.PI*2); ctx.fill();
+  // Óculos bem visíveis
+  ctx.strokeStyle="#17191e"; ctx.lineWidth=4; ctx.fillStyle="rgba(210,238,247,.18)";
+  ctx.beginPath(); ctx.roundRect(49,84,31,23,7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(86,84,31,23,7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(80,94); ctx.lineTo(86,94); ctx.moveTo(49,91); ctx.lineTo(42,87); ctx.moveTo(117,91); ctx.lineTo(124,87); ctx.stroke();
+  ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(55,89); ctx.lineTo(63,89); ctx.moveTo(92,89); ctx.lineTo(100,89); ctx.stroke();
+  ctx.strokeStyle="#bd7e69"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(83,98); ctx.lineTo(80,110); ctx.lineTo(87,111); ctx.stroke();
+  ctx.strokeStyle="#a65360"; ctx.lineWidth=2.5; ctx.beginPath(); if(mood==="smile") ctx.arc(83,116,10,.2,Math.PI-.2); else ctx.moveTo(76,119),ctx.lineTo(91,119); ctx.stroke();
+  // Escudo estilizado do São Paulo
+  vnRound(111,177,20,18,3,"#fff","#17191e",1.5); text("SP",121,190,8,"#c52d38");
+  ctx.restore();
+}
+
+// --------------------------------------------------
 // NIVEL DEL AEROPUERTO
 // --------------------------------------------------
 
@@ -643,10 +736,12 @@ function drawAirportWelcome() {
   drawFloor();
   drawWelcomeSign();
 
-  drawBenjhy(315, 330);
-  drawAmanda(455, 330);
+  // Retratos em destaque, como uma cena de visual novel.
+  drawVNBenjhy(205, 145, 1.05, "smile");
+  drawVNAmanda(445, 145, 1.05, "smile");
 
-  text("FINALMENTE!", 400, 110, 28, "#fff");
+  vnRound(245, 105, 310, 42, 12, "rgba(28,35,53,.82)", "#f0d99e", 2);
+  text("FINALMENTE!", 400, 133, 25, "#fff");
 }
 
 // --------------------------------------------------
@@ -707,8 +802,9 @@ function drawConversation() {
   rect(465, 255, 90, 75, "#b77b76");
 
   // Personajes sentados, visibles a ambos lados de la mesa.
-  drawBenjhy(280, 240, false, true);
-  drawAmanda(480, 240, false, true);
+  // Retratos grandes para o diálogo, mantendo a composição lado a lado.
+  drawVNBenjhy(205, 135, 0.92, "smile");
+  drawVNAmanda(465, 135, 0.92, "smile");
 
   // Mesa entre ambos.
   rect(330, 315, 140, 13, "#c18a5d");
@@ -826,11 +922,13 @@ function drawFinal() {
   rect(60, 70, 680, 300, "#4b5368");
   rect(70, 80, 660, 280, "#303e56");
 
-  drawBenjhy(315, 190, true);
-  drawAmanda(450, 190, true);
+  drawVNBenjhy(235, 125, 1.0, "smile");
+  drawVNAmanda(430, 125, 1.0, "smile");
 
-  text("FIM?", 400, 120, 34, "#f0d99e");
-  text("ESSA HISTÓRIA ESTÁ SÓ COMEÇANDO!", 400, 335, 18, "#fff");
+  vnRound(225, 72, 350, 48, 12, "rgba(35,43,63,.9)", "#f0d99e", 2);
+  text("FIM?", 400, 104, 30, "#f0d99e");
+  vnRound(125, 375, 550, 48, 10, "rgba(35,43,63,.92)", "#e8c77e", 2);
+  text("ESSA HISTÓRIA ESTÁ SÓ COMEÇANDO!", 400, 406, 17, "#fff");
 }
 
 // --------------------------------------------------
@@ -887,7 +985,7 @@ function drawIntro() {
   rect(83, 333, 634, 4, "#e8c77e");
 
   text("JANUARY.exe", 400, 175, 45, "#f0d99e");
-  text("A PIXEL ADVENTURE", 400, 215, 18, "#fff");
+  text("A VISUAL NOVEL ADVENTURE", 400, 215, 18, "#fff");
   text("LIMA  →  RIO DE JANEIRO", 400, 270, 22, "#f0d99e");
   text("24 JAN 2027 · 23:10", 400, 310, 17, "#fff");
 
