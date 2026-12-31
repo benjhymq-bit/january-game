@@ -1,45 +1,64 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1c">
 <title>JANUARY.exe | The Rio Mission</title>
 
 <style>
 * { box-sizing: border-box; }
 
-body {
+html, body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
-  min-height: 100vh;
   background: #080d1c;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
   color: #f4dfad;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 16px;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
 }
 
 .game {
   width: 100%;
-  max-width: 850px;
+  max-width: 900px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
+  gap: 10px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
-  font-size: 12px;
-  letter-spacing: 2px;
+  flex: 0 0 auto;
+  min-height: 30px;
+  font-size: clamp(13px, 3.5vw, 16px);
+  letter-spacing: 1.5px;
+  gap: 8px;
 }
 
 .logo { color: #e8c77e; font-weight: bold; }
-.status { color: #79d6a2; }
+.status { color: #79d6a2; white-space: nowrap; }
 
 .panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #776b50;
   background: #101a30;
   border-radius: 16px;
@@ -51,19 +70,23 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: 0 0 auto;
   padding: 5px 3px 12px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #c5c9d4;
+  font-size: clamp(12px, 3.3vw, 16px);
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: #d7dce6;
 }
 
-#counter { color: #e8c77e; font-weight: bold; }
+#counter { color: #e8c77e; font-weight: bold; white-space: nowrap; }
 
 .canvas-wrap {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 180px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #16213b;
   border: 1px solid #34425c;
 }
@@ -71,68 +94,70 @@ body {
 canvas {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   image-rendering: pixelated;
 }
 
 .message {
-  min-height: 42px;
+  min-height: 58px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 13px 4px 3px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #c2cada;
+  padding: 8px 5px;
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #e0e5ee;
 }
 
 .controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 4px 3px;
+  flex: 0 0 auto;
+  padding: 8px 4px 3px;
   gap: 12px;
   touch-action: none;
   user-select: none;
 }
 
-.direction {
-  display: flex;
-  gap: 10px;
-}
+.direction { display: flex; gap: 12px; }
 
 .control {
-  width: 62px;
-  height: 56px;
+  width: clamp(58px, 16vw, 72px);
+  height: clamp(56px, 15vw, 68px);
   border-radius: 12px;
   border: 1px solid #a78c56;
   background: #202e48;
   color: #f3d99e;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: bold;
   touch-action: none;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .control.jump {
-  width: 90px;
+  width: clamp(94px, 25vw, 120px);
   background: #d9b96e;
   color: #10182a;
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: clamp(14px, 3.8vw, 17px);
+  letter-spacing: .7px;
 }
 
-.control:active {
-  transform: scale(.95);
-  background: #354968;
-}
-
+.control:active { transform: scale(.95); background: #354968; }
 .control.jump:active { background: #f0d38d; }
 
 .footer {
+  flex: 0 0 auto;
   text-align: center;
-  color: #65748c;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 15px;
+  color: #8995aa;
+  font-size: clamp(10px, 2.8vw, 13px);
+  letter-spacing: 1px;
+  line-height: 1.4;
+  padding: 0 3px;
 }
 
 .overlay {
@@ -143,15 +168,15 @@ canvas {
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: #050a16dd;
+  background: #050a16eF;
 }
 
 .overlay.hidden { display: none; }
 
 .dialog {
   width: 100%;
-  max-width: 390px;
-  padding: 28px 22px;
+  max-width: 420px;
+  padding: 30px 24px;
   text-align: center;
   border: 1px solid #b99b5e;
   border-radius: 17px;
@@ -159,51 +184,60 @@ canvas {
   box-shadow: 0 20px 80px #0009;
 }
 
-.dialog .big { font-size: 55px; margin-bottom: 15px; }
+.dialog .big { font-size: 58px; margin-bottom: 15px; }
 
 .dialog h1 {
-  font-size: 22px;
+  font-size: clamp(23px, 6vw, 28px);
   color: #efd69c;
+  margin: 8px 0;
 }
 
 .dialog p {
-  color: #bdc8d8;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 18px 0 22px;
+  color: #d0d8e5;
+  font-size: clamp(16px, 4.2vw, 18px);
+  line-height: 1.65;
+  margin: 18px 0 24px;
 }
 
 .dialog button {
   width: 100%;
+  min-height: 54px;
   padding: 15px;
   background: #dfbf77;
   border: 0;
   border-radius: 9px;
   color: #11192a;
+  font-size: 15px;
   font-weight: bold;
   letter-spacing: 1px;
 }
 
-@media (max-width: 420px) {
-  body { padding: 10px; }
-  .control { width: 56px; height: 54px; }
-  .control.jump { width: 82px; }
-  .panel { padding: 9px; }
+@media (max-height: 650px) {
+  .game { gap: 6px; padding-top: 7px; padding-bottom: 7px; }
+  .panel { padding: 8px; }
+  .hud { padding-bottom: 6px; }
+  .message { min-height: 44px; }
+  .controls { padding-top: 4px; }
+  .control { height: 50px; }
+  .footer { font-size: 10px; }
+}
+
+@media (min-width: 700px) {
+  .game { padding: 22px; gap: 14px; }
+  .panel { padding: 16px; }
+  .canvas-wrap { min-height: 300px; }
 }
 </style>
 </head>
 
 <body>
-
 <main class="game">
-
   <header class="header">
     <span class="logo">JANUARY.exe</span>
     <span class="status">● SYSTEM ONLINE</span>
   </header>
 
   <section class="panel">
-
     <div class="hud">
       <span>MISSION: FIND AMANDA</span>
       <span id="counter">MEMÓRIAS: 0 / 3</span>
@@ -222,16 +256,13 @@ canvas {
         <button class="control" id="left" aria-label="Esquerda">◀</button>
         <button class="control" id="right" aria-label="Direita">▶</button>
       </div>
-
       <button class="control jump" id="jump">PULAR ↑</button>
     </div>
-
   </section>
 
   <footer class="footer">
     PLAYER 01: BENJHY · DESTINATION: RIO DE JANEIRO
   </footer>
-
 </main>
 
 <div class="overlay" id="startScreen">
@@ -274,15 +305,12 @@ const GROUND = 345;
 
 let player;
 let camera = 0;
-let collected;
+let collected = 0;
 let running = false;
 let completed = false;
 let lastTime = 0;
 
-const keys = {
-  left: false,
-  right: false
-};
+const keys = { left: false, right: false };
 
 const items = [
   { x: 390, y: 290, icon: "⭐", found: false },
@@ -292,23 +320,17 @@ const items = [
 
 function resetGame() {
   player = {
-    x: 65,
-    y: GROUND - 54,
-    w: 30,
-    h: 54,
-    vy: 0,
-    speed: 245,
-    grounded: true,
-    direction: 1
+    x: 65, y: GROUND - 54, w: 30, h: 54,
+    vy: 0, speed: 245, grounded: true, direction: 1
   };
-
   camera = 0;
   collected = 0;
   completed = false;
-
+  keys.left = false;
+  keys.right = false;
   items.forEach(item => item.found = false);
-
   updateHUD();
+  say("Encontre as três lembranças pelo caminho!");
   draw();
 }
 
@@ -317,8 +339,8 @@ function updateHUD() {
     "MEMÓRIAS: " + collected + " / 3";
 }
 
-function say(text) {
-  document.getElementById("message").textContent = text;
+function say(message) {
+  document.getElementById("message").textContent = message;
 }
 
 function startGame() {
@@ -338,26 +360,20 @@ function jump() {
 
 function loop(time) {
   if (!running) return;
-
   const dt = Math.min((time - lastTime) / 1000, 0.035);
   lastTime = time;
-
   update(dt);
   draw();
-
   if (running) requestAnimationFrame(loop);
 }
 
 function update(dt) {
   let movement = 0;
-
   if (keys.left) movement -= 1;
   if (keys.right) movement += 1;
 
   player.x += movement * player.speed * dt;
-
   if (movement !== 0) player.direction = movement;
-
   player.x = Math.max(0, Math.min(WORLD - player.w, player.x));
 
   player.vy += 1500 * dt;
@@ -373,7 +389,6 @@ function update(dt) {
 
   items.forEach(item => {
     if (item.found) return;
-
     const dx = (player.x + player.w / 2) - item.x;
     const dy = (player.y + player.h / 2) - item.y;
 
@@ -387,7 +402,6 @@ function update(dt) {
         "Mais uma! Continue explorando!",
         "Última lembrança encontrada! Amanda está esperando!"
       ];
-
       say(messages[collected - 1]);
     }
   });
@@ -398,9 +412,7 @@ function update(dt) {
     player.x = 1680;
   }
 
-  if (player.x > 1730 && collected === 3 && !completed) {
-    win();
-  }
+  if (player.x > 1730 && collected === 3 && !completed) win();
 }
 
 function rect(x, y, w, h, color) {
@@ -409,9 +421,10 @@ function rect(x, y, w, h, color) {
 }
 
 function text(value, x, y, size, color) {
-  ctx.font = size + "px Arial";
+  ctx.font = "bold " + size + "px Arial";
   ctx.fillStyle = color;
   ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
   ctx.fillText(value, x, y);
 }
 
@@ -419,27 +432,20 @@ function drawSky() {
   const gradient = ctx.createLinearGradient(0, 0, 0, H);
   gradient.addColorStop(0, "#172644");
   gradient.addColorStop(1, "#526d83");
-
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, W, H);
 
-  // Estrelas
   for (let i = 0; i < 55; i++) {
     const x = ((i * 137) % WORLD) - camera * 0.25;
     const y = 25 + (i * 47) % 145;
-
-    if (x > -5 && x < W + 5) {
-      rect(x, y, 2, 2, "#dce2e9");
-    }
+    if (x > -5 && x < W + 5) rect(x, y, 3, 3, "#dce2e9");
   }
 
-  // Sol
   ctx.fillStyle = "#eacb8a";
   ctx.beginPath();
   ctx.arc(650 - camera * 0.1, 100, 36, 0, Math.PI * 2);
   ctx.fill();
 
-  // Montanhas
   ctx.fillStyle = "#293d50";
   ctx.beginPath();
   ctx.moveTo(0, 300);
@@ -450,9 +456,7 @@ function drawSky() {
   ctx.lineTo(0, 345);
   ctx.fill();
 
-  // Mar
   rect(0, 305, W, 40, "#35677c");
-
   for (let i = 0; i < 20; i++) {
     let x = (i * 91 - camera * 0.5) % W;
     if (x < 0) x += W;
@@ -461,7 +465,6 @@ function drawSky() {
 }
 
 function drawCity() {
-  // Prédios ao fundo
   for (let i = 0; i < 28; i++) {
     const wx = 40 + i * 72;
     const sx = wx - camera * 0.65;
@@ -469,16 +472,13 @@ function drawCity() {
 
     if (sx > -70 && sx < W + 70) {
       rect(sx, 345 - height, 45, height, "#27344a");
-
       for (let j = 0; j < 4; j++) {
         rect(sx + 8 + (j % 2) * 18,
-          265 - height + j * 19,
-          6, 8, "#d9bd7b");
+          265 - height + j * 19, 6, 8, "#d9bd7b");
       }
     }
   }
 
-  // Chão
   rect(0, GROUND, W, H - GROUND, "#263348");
   rect(0, GROUND, W, 8, "#d4b36e");
   rect(0, GROUND + 8, W, 4, "#8e7953");
@@ -491,16 +491,14 @@ function drawCity() {
 
 function drawItem(item) {
   if (item.found) return;
-
   const x = item.x - camera;
   const bob = Math.sin(performance.now() / 260 + item.x) * 5;
-
   if (x < -30 || x > W + 30) return;
 
   ctx.save();
   ctx.shadowColor = "#f5d17b";
   ctx.shadowBlur = 14;
-  text(item.icon, x, item.y + bob, 27, "#ffffff");
+  text(item.icon, x, item.y + bob, 30, "#ffffff");
   ctx.restore();
 }
 
@@ -512,74 +510,51 @@ function drawBenjhy() {
   ctx.translate(x + player.w / 2, y);
   ctx.scale(player.direction, 1);
 
-  // Cabelo
   rect(-13, 2, 26, 15, "#20202b");
   rect(-11, -2, 22, 8, "#20202b");
-
-  // Rosto
   rect(-11, 10, 22, 20, "#e7b88f");
   rect(-8, 18, 3, 3, "#29202a");
   rect(5, 18, 3, 3, "#29202a");
-
-  // Camisa
   rect(-14, 30, 28, 17, "#d8b66d");
   rect(-16, 34, 5, 13, "#d8b66d");
   rect(11, 34, 5, 13, "#d8b66d");
-
-  // Calça e pernas
   rect(-12, 47, 10, 7, "#253653");
   rect(2, 47, 10, 7, "#253653");
-
-  // Sapatos
   rect(-14, 52, 12, 5, "#1a1b27");
   rect(2, 52, 12, 5, "#1a1b27");
 
   ctx.restore();
-
-  text("BENJHY", x + 15, y - 10, 11, "#f5dfad");
+  text("BENJHY", x + 15, y - 13, 23, "#fff0c5");
 }
 
 function drawAmanda() {
   const x = 1780 - camera;
   const y = GROUND - 56;
-
-  if (x < -50 || x > W + 50) return;
+  if (x < -60 || x > W + 60) return;
 
   ctx.save();
   ctx.translate(x, y);
 
-  // Cabelo
   rect(-15, 2, 30, 31, "#29212a");
-
-  // Rosto
   rect(-11, 8, 22, 24, "#e8b992");
   rect(-7, 17, 3, 3, "#38252a");
   rect(5, 17, 3, 3, "#38252a");
-
-  // Sorriso
   rect(-4, 26, 8, 2, "#9a4d4d");
-
-  // Roupa
   rect(-13, 32, 26, 17, "#b66d86");
   rect(-10, 49, 8, 7, "#27344a");
   rect(2, 49, 8, 7, "#27344a");
 
   ctx.restore();
 
-  text("AMANDA", x, y - 10, 11, "#f5dfad");
-
-  if (collected < 3) {
-    text("???", x, y - 30, 17, "#f5dfad");
-  }
+  text("AMANDA", x, y - 13, 23, "#fff0c5");
+  if (collected < 3) text("???", x, y - 35, 20, "#f5dfad");
 }
 
 function draw() {
   ctx.clearRect(0, 0, W, H);
-
   drawSky();
   drawCity();
 
-  // Pequenos elementos de cenário
   for (let i = 0; i < 8; i++) {
     const x = 180 + i * 250 - camera;
     if (x > -20 && x < W + 20) {
@@ -593,19 +568,15 @@ function draw() {
   drawAmanda();
   drawBenjhy();
 
-  // Indicador de destino
   if (collected === 3) {
     const x = 1730 - camera;
-    if (x > 0 && x < W) {
-      text("DESTINO →", x, 265, 13, "#f5dfad");
-    }
+    if (x > 0 && x < W) text("DESTINO →", x, 265, 19, "#fff0c5");
   }
 }
 
 function win() {
   completed = true;
   running = false;
-
   document.getElementById("endScreen").classList.remove("hidden");
 }
 
@@ -643,12 +614,10 @@ document.addEventListener("keydown", event => {
     keys.left = true;
     event.preventDefault();
   }
-
   if (event.key === "ArrowRight" || event.key === "d") {
     keys.right = true;
     event.preventDefault();
   }
-
   if (event.key === " " || event.key === "ArrowUp") {
     jump();
     event.preventDefault();
@@ -672,6 +641,5 @@ document.getElementById("restartButton").addEventListener("click", () => {
 
 resetGame();
 </script>
-
 </body>
 </html>
