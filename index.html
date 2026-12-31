@@ -1,235 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d1c">
 <title>JANUARY.exe | The Rio Mission</title>
-
 <style>
-* { box-sizing: border-box; }
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  background: #080d1c;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100svh;
-  color: #f4dfad;
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  padding: 0;
-  overflow: hidden;
-}
-
-.game {
-  width: 100%;
-  max-width: 900px;
-  height: 100vh;
-  height: 100svh;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: max(12px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
-  gap: 10px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex: 0 0 auto;
-  min-height: 30px;
-  font-size: clamp(13px, 3.5vw, 16px);
-  letter-spacing: 1.5px;
-  gap: 8px;
-}
-
-.logo { color: #e8c77e; font-weight: bold; }
-.status { color: #79d6a2; white-space: nowrap; }
-
-.panel {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #776b50;
-  background: #101a30;
-  border-radius: 16px;
-  padding: 12px;
-  box-shadow: 0 15px 50px #0008;
-}
-
-.hud {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  padding: 5px 3px 12px;
-  font-size: clamp(12px, 3.3vw, 16px);
-  font-weight: 600;
-  letter-spacing: .5px;
-  color: #d7dce6;
-}
-
-#counter { color: #e8c77e; font-weight: bold; white-space: nowrap; }
-
-.canvas-wrap {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 180px;
-  overflow: hidden;
-  border-radius: 9px;
-  background: #16213b;
-  border: 1px solid #34425c;
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-
-.message {
-  min-height: 58px;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 8px 5px;
-  font-size: clamp(15px, 4vw, 19px);
-  font-weight: 500;
-  line-height: 1.45;
-  color: #e0e5ee;
-}
-
-.controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex: 0 0 auto;
-  padding: 8px 4px 3px;
-  gap: 12px;
-  touch-action: none;
-  user-select: none;
-}
-
-.direction { display: flex; gap: 12px; }
-
-.control {
-  width: clamp(58px, 16vw, 72px);
-  height: clamp(56px, 15vw, 68px);
-  border-radius: 12px;
-  border: 1px solid #a78c56;
-  background: #202e48;
-  color: #f3d99e;
-  font-size: 28px;
-  font-weight: bold;
-  touch-action: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.control.jump {
-  width: clamp(94px, 25vw, 120px);
-  background: #d9b96e;
-  color: #10182a;
-  font-size: clamp(14px, 3.8vw, 17px);
-  letter-spacing: .7px;
-}
-
-.control:active { transform: scale(.95); background: #354968; }
-.control.jump:active { background: #f0d38d; }
-
-.footer {
-  flex: 0 0 auto;
-  text-align: center;
-  color: #8995aa;
-  font-size: clamp(10px, 2.8vw, 13px);
-  letter-spacing: 1px;
-  line-height: 1.4;
-  padding: 0 3px;
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  background: #050a16eF;
-}
-
-.overlay.hidden { display: none; }
-
-.dialog {
-  width: 100%;
-  max-width: 420px;
-  padding: 30px 24px;
-  text-align: center;
-  border: 1px solid #b99b5e;
-  border-radius: 17px;
-  background: #111c32;
-  box-shadow: 0 20px 80px #0009;
-}
-
-.dialog .big { font-size: 58px; margin-bottom: 15px; }
-
-.dialog h1 {
-  font-size: clamp(23px, 6vw, 28px);
-  color: #efd69c;
-  margin: 8px 0;
-}
-
-.dialog p {
-  color: #d0d8e5;
-  font-size: clamp(16px, 4.2vw, 18px);
-  line-height: 1.65;
-  margin: 18px 0 24px;
-}
-
-.dialog button {
-  width: 100%;
-  min-height: 54px;
-  padding: 15px;
-  background: #dfbf77;
-  border: 0;
-  border-radius: 9px;
-  color: #11192a;
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-@media (max-height: 650px) {
-  .game { gap: 6px; padding-top: 7px; padding-bottom: 7px; }
-  .panel { padding: 8px; }
-  .hud { padding-bottom: 6px; }
-  .message { min-height: 44px; }
-  .controls { padding-top: 4px; }
-  .control { height: 50px; }
-  .footer { font-size: 10px; }
-}
-
-@media (min-width: 700px) {
-  .game { padding: 22px; gap: 14px; }
-  .panel { padding: 16px; }
-  .canvas-wrap { min-height: 300px; }
-}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#080d1c}
+body{min-height:100vh;min-height:100svh;color:#f4dfad;font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center}
+.game{width:100%;max-width:900px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));gap:10px}
+.header{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;min-height:30px;font-size:clamp(13px,3.5vw,16px);letter-spacing:1.5px;gap:8px}
+.logo{color:#e8c77e;font-weight:bold}.status{color:#79d6a2;white-space:nowrap}
+.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:1px solid #776b50;background:#101a30;border-radius:16px;padding:12px;box-shadow:0 15px 50px #0008}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto;padding:5px 3px;font-size:clamp(12px,3.3vw,16px);font-weight:600;letter-spacing:.5px;color:#d7dce6}
+#counter{color:#e8c77e;font-weight:bold;white-space:nowrap}
+.canvas-wrap{position:relative;flex:0 0 auto;width:100%;aspect-ratio:800/420;overflow:hidden;border-radius:9px;background:#16213b;border:1px solid #34425c}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
+.message{min-height:54px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 5px;font-size:clamp(15px,4vw,19px);font-weight:500;line-height:1.45;color:#e0e5ee}
+.controls{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;padding:5px 4px;gap:12px;touch-action:none;user-select:none}
+.direction{display:flex;gap:12px}
+.control{width:clamp(58px,16vw,72px);height:clamp(56px,15vw,68px);border-radius:12px;border:1px solid #a78c56;background:#202e48;color:#f3d99e;font-size:28px;font-weight:bold;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.control.jump{width:clamp(94px,25vw,120px);background:#d9b96e;color:#10182a;font-size:clamp(14px,3.8vw,17px);letter-spacing:.7px}
+.control:active{transform:scale(.95);background:#354968}.control.jump:active{background:#f0d38d}
+.footer{flex:0 0 auto;text-align:center;color:#8995aa;font-size:clamp(10px,2.8vw,13px);letter-spacing:1px;line-height:1.4;padding:0 3px}
+.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:#050a16ef}
+.overlay.hidden{display:none}
+.dialog{width:100%;max-width:420px;padding:30px 24px;text-align:center;border:1px solid #b99b5e;border-radius:17px;background:#111c32;box-shadow:0 20px 80px #0009}
+.dialog .big{font-size:58px;margin-bottom:15px}.dialog h1{font-size:clamp(23px,6vw,28px);color:#efd69c;margin:8px 0}
+.dialog p{color:#d0d8e5;font-size:clamp(16px,4.2vw,18px);line-height:1.6;margin:18px 0 24px}
+.dialog button{width:100%;min-height:54px;padding:15px;background:#dfbf77;border:0;border-radius:9px;color:#11192a;font-size:15px;font-weight:bold;letter-spacing:1px}
+@media(max-height:650px){.game{gap:6px;padding-top:7px;padding-bottom:7px}.panel{padding:8px;gap:6px}.hud{padding:3px}.message{min-height:42px;font-size:14px}.controls{padding:2px}.control{height:48px}.footer{font-size:10px}}
+@media(min-width:700px){.game{padding:22px;gap:14px}.panel{padding:16px}.canvas-wrap{max-width:100%}}
 </style>
 </head>
-
 <body>
 <main class="game">
   <header class="header">
@@ -244,11 +49,11 @@ canvas {
     </div>
 
     <div class="canvas-wrap">
-      <canvas id="game" width="800" height="420"></canvas>
+      <canvas id="game" width="800" height="420" aria-label="Jogo de plataforma"></canvas>
     </div>
 
     <div class="message" id="message">
-      Encontre as três lembranças pelo caminho!
+      Encontre as três lembranças e desvie dos obstáculos!
     </div>
 
     <div class="controls">
@@ -273,7 +78,7 @@ canvas {
       Benjhy acabou de chegar ao Rio de Janeiro.
       Mas ainda falta uma coisa: encontrar Amanda!
       <br><br>
-      Colete as três lembranças e complete sua missão.
+      Recolha as três lembranças, pule os obstáculos e complete a missão.
     </p>
     <button id="startButton">INICIAR MISSÃO</button>
   </div>
@@ -286,7 +91,7 @@ canvas {
     <p>
       Benjhy encontrou Amanda!
       <br><br>
-      Amanda: "Até que enfim! Achei que você não vinha!"
+      Amanda: “Até que enfim! Achei que você não vinha!”
       <br><br>
       Próxima fase: viver essa aventura de verdade. 🇧🇷
     </p>
@@ -294,350 +99,482 @@ canvas {
   </div>
 </div>
 
+<div class="overlay hidden" id="gameOverScreen">
+  <div class="dialog">
+    <div class="big">💫</div>
+    <h1>OPS! TENTE DE NOVO</h1>
+    <p>
+      Um pequeno tropeço no caminho.
+      As lembranças continuam por aqui.
+      Bora tentar mais uma vez?
+    </p>
+    <button id="retryButton">TENTAR NOVAMENTE</button>
+  </div>
+</div>
+
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
 
-const W = 800;
-const H = 420;
-const WORLD = 1900;
-const GROUND = 345;
+const W=800,H=420,WORLD=1900,GROUND=345;
 
-let player;
-let camera = 0;
-let collected = 0;
-let running = false;
-let completed = false;
-let lastTime = 0;
+let player,camera=0,collected=0;
+let running=false,completed=false,lastTime=0;
 
-const keys = { left: false, right: false };
+const keys={left:false,right:false};
 
-const items = [
-  { x: 390, y: 290, icon: "⭐", found: false },
-  { x: 900, y: 290, icon: "💌", found: false },
-  { x: 1370, y: 290, icon: "🌴", found: false }
+const items=[
+ {x:390,y:286,icon:"⭐",found:false},
+ {x:900,y:286,icon:"💌",found:false},
+ {x:1370,y:286,icon:"🌴",found:false}
 ];
 
-function resetGame() {
-  player = {
-    x: 65, y: GROUND - 54, w: 30, h: 54,
-    vy: 0, speed: 245, grounded: true, direction: 1
-  };
-  camera = 0;
-  collected = 0;
-  completed = false;
-  keys.left = false;
-  keys.right = false;
-  items.forEach(item => item.found = false);
-  updateHUD();
-  say("Encontre as três lembranças pelo caminho!");
-  draw();
+// Obstáculos que Benjhy precisa saltar.
+const hazards=[
+ {x:590,w:48,h:25,type:"barrier"},
+ {x:1080,w:58,h:28,type:"barrier"},
+ {x:1515,w:52,h:24,type:"barrier"}
+];
+
+function resetGame(){
+ player={
+  x:65,y:GROUND-54,w:30,h:54,
+  vy:0,speed:245,grounded:true,
+  direction:1,invulnerable:0
+ };
+
+ camera=0;
+ collected=0;
+ completed=false;
+ keys.left=false;
+ keys.right=false;
+
+ items.forEach(i=>i.found=false);
+
+ updateHUD();
+ say("Encontre as três lembranças e desvie dos obstáculos!");
+ draw();
 }
 
-function updateHUD() {
-  document.getElementById("counter").textContent =
-    "MEMÓRIAS: " + collected + " / 3";
+function updateHUD(){
+ document.getElementById("counter").textContent=
+  "MEMÓRIAS: "+collected+" / 3";
 }
 
-function say(message) {
-  document.getElementById("message").textContent = message;
+function say(message){
+ document.getElementById("message").textContent=message;
 }
 
-function startGame() {
-  document.getElementById("startScreen").classList.add("hidden");
-  resetGame();
-  running = true;
-  lastTime = performance.now();
-  requestAnimationFrame(loop);
+function startGame(){
+ document.getElementById("startScreen").classList.add("hidden");
+ document.getElementById("gameOverScreen").classList.add("hidden");
+
+ resetGame();
+
+ running=true;
+ lastTime=performance.now();
+ requestAnimationFrame(loop);
 }
 
-function jump() {
-  if (running && player.grounded) {
-    player.vy = -570;
-    player.grounded = false;
+function jump(){
+ if(running&&player.grounded){
+  player.vy=-590;
+  player.grounded=false;
+ }
+}
+
+function loop(time){
+ if(!running)return;
+
+ const dt=Math.min((time-lastTime)/1000,.035);
+ lastTime=time;
+
+ update(dt);
+ draw();
+
+ if(running)requestAnimationFrame(loop);
+}
+
+function hitHazard(h){
+ const px=player.x+4;
+ const pr=player.x+player.w-4;
+ const py=player.y+player.h-3;
+
+ return pr>h.x&&px<h.x+h.w&&py>GROUND-h.h;
+}
+
+function update(dt){
+ let movement=0;
+
+ if(keys.left)movement-=1;
+ if(keys.right)movement+=1;
+
+ player.x+=movement*player.speed*dt;
+
+ if(movement!==0)player.direction=movement;
+
+ player.x=Math.max(0,Math.min(WORLD-player.w,player.x));
+
+ player.vy+=1550*dt;
+ player.y+=player.vy*dt;
+
+ if(player.y+player.h>=GROUND){
+  player.y=GROUND-player.h;
+  player.vy=0;
+  player.grounded=true;
+ }
+
+ if(player.invulnerable>0){
+  player.invulnerable-=dt;
+ }
+
+ camera=Math.max(0,Math.min(WORLD-W,player.x-W*.35));
+
+ // Recolher as três lembranças.
+ items.forEach(item=>{
+  if(item.found)return;
+
+  const dx=player.x+player.w/2-item.x;
+  const dy=player.y+player.h/2-item.y;
+
+  if(Math.hypot(dx,dy)<48){
+   item.found=true;
+   collected++;
+
+   updateHUD();
+
+   const messages=[
+    "Boa! Uma lembrança encontrada!",
+    "Mais uma! Fique de olho nos obstáculos!",
+    "Última lembrança! Amanda está esperando!"
+   ];
+
+   say(messages[collected-1]);
   }
-}
+ });
 
-function loop(time) {
-  if (!running) return;
-  const dt = Math.min((time - lastTime) / 1000, 0.035);
-  lastTime = time;
-  update(dt);
-  draw();
-  if (running) requestAnimationFrame(loop);
-}
+ // Colisão com obstáculos.
+ for(const h of hazards){
+  if(player.invulnerable<=0&&hitHazard(h)){
 
-function update(dt) {
-  let movement = 0;
-  if (keys.left) movement -= 1;
-  if (keys.right) movement += 1;
+   // O jogador recua, mas não perde as lembranças.
+   player.x=Math.max(35,player.x-75);
+   player.vy=-260;
+   player.grounded=false;
+   player.invulnerable=1.1;
 
-  player.x += movement * player.speed * dt;
-  if (movement !== 0) player.direction = movement;
-  player.x = Math.max(0, Math.min(WORLD - player.w, player.x));
-
-  player.vy += 1500 * dt;
-  player.y += player.vy * dt;
-
-  if (player.y + player.h >= GROUND) {
-    player.y = GROUND - player.h;
-    player.vy = 0;
-    player.grounded = true;
+   say("Ops! Cuidado com os obstáculos. Tente pular por cima!");
+   break;
   }
+ }
 
-  camera = Math.max(0, Math.min(WORLD - W, player.x - W * 0.35));
+ // Amanda só pode ser alcançada com as três lembranças.
+ if(player.x>1690&&collected<3){
+  say("Amanda está por perto! Ainda faltam "+
+      (3-collected)+" lembrança(s).");
 
-  items.forEach(item => {
-    if (item.found) return;
-    const dx = (player.x + player.w / 2) - item.x;
-    const dy = (player.y + player.h / 2) - item.y;
+  player.x=1680;
+ }
 
-    if (Math.hypot(dx, dy) < 48) {
-      item.found = true;
-      collected++;
-      updateHUD();
+ if(player.x>1730&&collected===3&&!completed){
+  win();
+ }
+}
 
-      const messages = [
-        "Boa! Uma lembrança encontrada!",
-        "Mais uma! Continue explorando!",
-        "Última lembrança encontrada! Amanda está esperando!"
-      ];
-      say(messages[collected - 1]);
-    }
-  });
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(Math.round(x),Math.round(y),w,h);
+}
 
-  if (player.x > 1690 && collected < 3) {
-    say("Amanda está por perto! Ainda faltam " +
-      (3 - collected) + " lembrança(s).");
-    player.x = 1680;
+function text(value,x,y,size,color){
+ ctx.font="bold "+size+"px Arial";
+ ctx.fillStyle=color;
+ ctx.textAlign="center";
+ ctx.textBaseline="alphabetic";
+ ctx.fillText(value,x,y);
+}
+
+function drawSky(){
+ const gradient=ctx.createLinearGradient(0,0,0,H);
+
+ gradient.addColorStop(0,"#172644");
+ gradient.addColorStop(1,"#526d83");
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,W,H);
+
+ for(let i=0;i<55;i++){
+  const x=((i*137)%WORLD)-camera*.25;
+  const y=25+(i*47)%145;
+
+  if(x>-5&&x<W+5){
+   rect(x,y,3,3,"#dce2e9");
   }
+ }
 
-  if (player.x > 1730 && collected === 3 && !completed) win();
+ ctx.fillStyle="#eacb8a";
+ ctx.beginPath();
+ ctx.arc(650-camera*.1,100,36,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#293d50";
+ ctx.beginPath();
+ ctx.moveTo(0,300);
+
+ for(let x=0;x<=W;x+=80){
+  ctx.lineTo(
+   x,
+   220+Math.sin((x+camera*.2)*.012)*45
+  );
+ }
+
+ ctx.lineTo(W,345);
+ ctx.lineTo(0,345);
+ ctx.fill();
+
+ rect(0,305,W,40,"#35677c");
+
+ for(let i=0;i<20;i++){
+  let x=(i*91-camera*.5)%W;
+
+  if(x<0)x+=W;
+
+  rect(x,320+(i%3)*6,27,2,"#9cc3c2");
+ }
 }
 
-function rect(x, y, w, h, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x), Math.round(y), w, h);
-}
+function drawCity(){
+ for(let i=0;i<28;i++){
+  const wx=40+i*72;
+  const sx=wx-camera*.65;
+  const height=55+(i*31%85);
 
-function text(value, x, y, size, color) {
-  ctx.font = "bold " + size + "px Arial";
-  ctx.fillStyle = color;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText(value, x, y);
-}
+  if(sx>-70&&sx<W+70){
+   rect(sx,345-height,45,height,"#27344a");
 
-function drawSky() {
-  const gradient = ctx.createLinearGradient(0, 0, 0, H);
-  gradient.addColorStop(0, "#172644");
-  gradient.addColorStop(1, "#526d83");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, W, H);
-
-  for (let i = 0; i < 55; i++) {
-    const x = ((i * 137) % WORLD) - camera * 0.25;
-    const y = 25 + (i * 47) % 145;
-    if (x > -5 && x < W + 5) rect(x, y, 3, 3, "#dce2e9");
+   for(let j=0;j<4;j++){
+    rect(
+     sx+8+(j%2)*18,
+     265-height+j*19,
+     6,8,"#d9bd7b"
+    );
+   }
   }
+ }
 
-  ctx.fillStyle = "#eacb8a";
-  ctx.beginPath();
-  ctx.arc(650 - camera * 0.1, 100, 36, 0, Math.PI * 2);
-  ctx.fill();
+ rect(0,GROUND,W,H-GROUND,"#263348");
+ rect(0,GROUND,W,8,"#d4b36e");
+ rect(0,GROUND+8,W,4,"#8e7953");
 
-  ctx.fillStyle = "#293d50";
-  ctx.beginPath();
-  ctx.moveTo(0, 300);
-  for (let x = 0; x <= W; x += 80) {
-    ctx.lineTo(x, 220 + Math.sin((x + camera * 0.2) * 0.012) * 45);
+ for(let i=0;i<24;i++){
+  const sx=i*100-camera%100;
+  rect(sx,380,42,3,"#43536b");
+ }
+}
+
+function drawItem(item){
+ if(item.found)return;
+
+ const x=item.x-camera;
+ const bob=Math.sin(performance.now()/260+item.x)*5;
+
+ if(x<-30||x>W+30)return;
+
+ ctx.save();
+ ctx.shadowColor="#f5d17b";
+ ctx.shadowBlur=14;
+
+ text(item.icon,x,item.y+bob,30,"#ffffff");
+
+ ctx.restore();
+}
+
+function drawHazard(h){
+ const x=h.x-camera;
+
+ if(x<-70||x>W+70)return;
+
+ // Barricada em pixel art.
+ rect(x,GROUND-h.h,h.w,h.h,"#b95f58");
+ rect(x+5,GROUND-h.h+5,h.w-10,5,"#f0d18a");
+
+ for(let k=0;k<3;k++){
+  rect(x+8+k*14,GROUND-h.h+13,7,7,"#263348");
+ }
+
+ rect(x-4,GROUND-5,h.w+8,5,"#1a2234");
+}
+
+function drawBenjhy(){
+ const x=player.x-camera;
+ const y=player.y;
+
+ if(
+  player.invulnerable>0&&
+  Math.floor(performance.now()/90)%2===0
+ )return;
+
+ ctx.save();
+
+ ctx.translate(x+player.w/2,y);
+ ctx.scale(player.direction,1);
+
+ rect(-13,2,26,15,"#20202b");
+ rect(-11,-2,22,8,"#20202b");
+
+ rect(-11,10,22,20,"#e7b88f");
+ rect(-8,18,3,3,"#29202a");
+ rect(5,18,3,3,"#29202a");
+
+ rect(-14,30,28,17,"#d8b66d");
+ rect(-16,34,5,13,"#d8b66d");
+ rect(11,34,5,13,"#d8b66d");
+
+ rect(-12,47,10,7,"#253653");
+ rect(2,47,10,7,"#253653");
+
+ rect(-14,52,12,5,"#1a1b27");
+ rect(2,52,12,5,"#1a1b27");
+
+ ctx.restore();
+
+ text("BENJHY",x+15,y-13,19,"#fff0c5");
+}
+
+function drawAmanda(){
+ const x=1780-camera;
+ const y=GROUND-56;
+
+ if(x<-60||x>W+60)return;
+
+ ctx.save();
+ ctx.translate(x,y);
+
+ rect(-15,2,30,31,"#29212a");
+ rect(-11,8,22,24,"#e8b992");
+
+ rect(-7,17,3,3,"#38252a");
+ rect(5,17,3,3,"#38252a");
+ rect(-4,26,8,2,"#9a4d4d");
+
+ rect(-13,32,26,17,"#b66d86");
+ rect(-10,49,8,7,"#27344a");
+ rect(2,49,8,7,"#27344a");
+
+ ctx.restore();
+
+ text("AMANDA",x,y-13,19,"#fff0c5");
+
+ if(collected<3){
+  text("???",x,y-35,17,"#f5dfad");
+ }
+}
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+
+ drawSky();
+ drawCity();
+
+ for(let i=0;i<8;i++){
+  const x=180+i*250-camera;
+
+  if(x>-20&&x<W+20){
+   rect(x,320,5,25,"#4a594d");
+   rect(x-12,313,29,7,"#587b62");
+   rect(x-8,304,20,8,"#587b62");
   }
-  ctx.lineTo(W, 345);
-  ctx.lineTo(0, 345);
-  ctx.fill();
+ }
 
-  rect(0, 305, W, 40, "#35677c");
-  for (let i = 0; i < 20; i++) {
-    let x = (i * 91 - camera * 0.5) % W;
-    if (x < 0) x += W;
-    rect(x, 320 + (i % 3) * 6, 27, 2, "#9cc3c2");
+ hazards.forEach(drawHazard);
+ items.forEach(drawItem);
+
+ drawAmanda();
+ drawBenjhy();
+
+ if(collected===3){
+  const x=1730-camera;
+
+  if(x>0&&x<W){
+   text("DESTINO →",x,265,19,"#fff0c5");
   }
+ }
 }
 
-function drawCity() {
-  for (let i = 0; i < 28; i++) {
-    const wx = 40 + i * 72;
-    const sx = wx - camera * 0.65;
-    const height = 55 + (i * 31 % 85);
+function win(){
+ completed=true;
+ running=false;
 
-    if (sx > -70 && sx < W + 70) {
-      rect(sx, 345 - height, 45, height, "#27344a");
-      for (let j = 0; j < 4; j++) {
-        rect(sx + 8 + (j % 2) * 18,
-          265 - height + j * 19, 6, 8, "#d9bd7b");
-      }
-    }
-  }
-
-  rect(0, GROUND, W, H - GROUND, "#263348");
-  rect(0, GROUND, W, 8, "#d4b36e");
-  rect(0, GROUND + 8, W, 4, "#8e7953");
-
-  for (let i = 0; i < 24; i++) {
-    const sx = i * 100 - camera % 100;
-    rect(sx, 380, 42, 3, "#43536b");
-  }
+ document.getElementById("endScreen").classList.remove("hidden");
 }
 
-function drawItem(item) {
-  if (item.found) return;
-  const x = item.x - camera;
-  const bob = Math.sin(performance.now() / 260 + item.x) * 5;
-  if (x < -30 || x > W + 30) return;
+function bindHold(id,key){
+ const button=document.getElementById(id);
 
-  ctx.save();
-  ctx.shadowColor = "#f5d17b";
-  ctx.shadowBlur = 14;
-  text(item.icon, x, item.y + bob, 30, "#ffffff");
-  ctx.restore();
-}
-
-function drawBenjhy() {
-  const x = player.x - camera;
-  const y = player.y;
-
-  ctx.save();
-  ctx.translate(x + player.w / 2, y);
-  ctx.scale(player.direction, 1);
-
-  rect(-13, 2, 26, 15, "#20202b");
-  rect(-11, -2, 22, 8, "#20202b");
-  rect(-11, 10, 22, 20, "#e7b88f");
-  rect(-8, 18, 3, 3, "#29202a");
-  rect(5, 18, 3, 3, "#29202a");
-  rect(-14, 30, 28, 17, "#d8b66d");
-  rect(-16, 34, 5, 13, "#d8b66d");
-  rect(11, 34, 5, 13, "#d8b66d");
-  rect(-12, 47, 10, 7, "#253653");
-  rect(2, 47, 10, 7, "#253653");
-  rect(-14, 52, 12, 5, "#1a1b27");
-  rect(2, 52, 12, 5, "#1a1b27");
-
-  ctx.restore();
-  text("BENJHY", x + 15, y - 13, 23, "#fff0c5");
-}
-
-function drawAmanda() {
-  const x = 1780 - camera;
-  const y = GROUND - 56;
-  if (x < -60 || x > W + 60) return;
-
-  ctx.save();
-  ctx.translate(x, y);
-
-  rect(-15, 2, 30, 31, "#29212a");
-  rect(-11, 8, 22, 24, "#e8b992");
-  rect(-7, 17, 3, 3, "#38252a");
-  rect(5, 17, 3, 3, "#38252a");
-  rect(-4, 26, 8, 2, "#9a4d4d");
-  rect(-13, 32, 26, 17, "#b66d86");
-  rect(-10, 49, 8, 7, "#27344a");
-  rect(2, 49, 8, 7, "#27344a");
-
-  ctx.restore();
-
-  text("AMANDA", x, y - 13, 23, "#fff0c5");
-  if (collected < 3) text("???", x, y - 35, 20, "#f5dfad");
-}
-
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  drawSky();
-  drawCity();
-
-  for (let i = 0; i < 8; i++) {
-    const x = 180 + i * 250 - camera;
-    if (x > -20 && x < W + 20) {
-      rect(x, 320, 5, 25, "#4a594d");
-      rect(x - 12, 313, 29, 7, "#587b62");
-      rect(x - 8, 304, 20, 8, "#587b62");
-    }
-  }
-
-  items.forEach(drawItem);
-  drawAmanda();
-  drawBenjhy();
-
-  if (collected === 3) {
-    const x = 1730 - camera;
-    if (x > 0 && x < W) text("DESTINO →", x, 265, 19, "#fff0c5");
-  }
-}
-
-function win() {
-  completed = true;
-  running = false;
-  document.getElementById("endScreen").classList.remove("hidden");
-}
-
-function bindHold(id, key) {
-  const button = document.getElementById(id);
-
-  button.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    keys[key] = true;
-    button.setPointerCapture(event.pointerId);
-  });
-
-  const release = event => {
-    event.preventDefault();
-    keys[key] = false;
-  };
-
-  button.addEventListener("pointerup", release);
-  button.addEventListener("pointercancel", release);
-  button.addEventListener("lostpointercapture", () => {
-    keys[key] = false;
-  });
-}
-
-bindHold("left", "left");
-bindHold("right", "right");
-
-document.getElementById("jump").addEventListener("pointerdown", event => {
+ button.addEventListener("pointerdown",event=>{
   event.preventDefault();
+  keys[key]=true;
+  button.setPointerCapture(event.pointerId);
+ });
+
+ const release=event=>{
+  event.preventDefault();
+  keys[key]=false;
+ };
+
+ button.addEventListener("pointerup",release);
+ button.addEventListener("pointercancel",release);
+
+ button.addEventListener("lostpointercapture",()=>{
+  keys[key]=false;
+ });
+}
+
+bindHold("left","left");
+bindHold("right","right");
+
+document.getElementById("jump").addEventListener("pointerdown",event=>{
+ event.preventDefault();
+ jump();
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft"||event.key.toLowerCase()==="a"){
+  keys.left=true;
+  event.preventDefault();
+ }
+
+ if(event.key==="ArrowRight"||event.key.toLowerCase()==="d"){
+  keys.right=true;
+  event.preventDefault();
+ }
+
+ if(event.key===" "||event.key==="ArrowUp"){
   jump();
+  event.preventDefault();
+ }
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "ArrowLeft" || event.key === "a") {
-    keys.left = true;
-    event.preventDefault();
-  }
-  if (event.key === "ArrowRight" || event.key === "d") {
-    keys.right = true;
-    event.preventDefault();
-  }
-  if (event.key === " " || event.key === "ArrowUp") {
-    jump();
-    event.preventDefault();
-  }
+document.addEventListener("keyup",event=>{
+ if(event.key==="ArrowLeft"||event.key.toLowerCase()==="a"){
+  keys.left=false;
+ }
+
+ if(event.key==="ArrowRight"||event.key.toLowerCase()==="d"){
+  keys.right=false;
+ }
 });
 
-document.addEventListener("keyup", event => {
-  if (event.key === "ArrowLeft" || event.key === "a") keys.left = false;
-  if (event.key === "ArrowRight" || event.key === "d") keys.right = false;
-});
+document.getElementById("startButton").addEventListener("click",startGame);
 
-document.getElementById("startButton").addEventListener("click", startGame);
+function retry(){
+ document.getElementById("endScreen").classList.add("hidden");
+ document.getElementById("gameOverScreen").classList.add("hidden");
+ startGame();
+}
 
-document.getElementById("restartButton").addEventListener("click", () => {
-  document.getElementById("endScreen").classList.add("hidden");
-  resetGame();
-  running = true;
-  lastTime = performance.now();
-  requestAnimationFrame(loop);
-});
+document.getElementById("restartButton").addEventListener("click",retry);
+document.getElementById("retryButton").addEventListener("click",retry);
 
 resetGame();
 </script>
