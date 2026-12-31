@@ -33,6 +33,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 12px;
   color: #e8c77e;
   font-size: 12px;
@@ -52,9 +53,7 @@ header {
   border: 3px solid #dcb96e;
   border-radius: 9px;
   background: #25364d;
-  box-shadow:
-    0 0 0 2px #827653,
-    0 0 24px #dcb96e44;
+  box-shadow: 0 0 0 2px #827653, 0 0 24px #dcb96e44;
 }
 
 canvas {
@@ -165,8 +164,13 @@ button:disabled {
 }
 
 @media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
   header {
     font-size: 9px;
+    letter-spacing: 1px;
   }
 
   .logo {
@@ -193,38 +197,35 @@ button:disabled {
 
 <div class="game">
 
-<header>
-  <div class="logo">JANUARY.exe</div>
-  <div>RIO DE JANEIRO · 2027</div>
-</header>
+  <header>
+    <div class="logo">JANUARY.exe</div>
+    <div>RIO DE JANEIRO · 2027</div>
+  </header>
 
-<div class="screen">
-  <canvas id="gameCanvas" width="800" height="450"></canvas>
-</div>
-
-<div class="panel">
-  <h1 id="title">JANUARY.exe</h1>
-  <p id="description">Uma aventura está prestes a começar...</p>
-  <div id="buttons"></div>
-  <div id="status" class="status"></div>
-</div>
-
-<div id="platformControls" class="controls hidden">
-
-  <div class="movement-group">
-    <button class="dark" id="leftBtn">◀</button>
-    <button class="dark" id="rightBtn">▶</button>
+  <div class="screen">
+    <canvas id="gameCanvas" width="800" height="450"></canvas>
   </div>
 
-  <button class="dark jump-button" id="jumpBtn">▲</button>
+  <div class="panel">
+    <h1 id="title">JANUARY.exe</h1>
+    <p id="description">Uma aventura está prestes a começar...</p>
+    <div id="buttons"></div>
+    <div id="status" class="status"></div>
+  </div>
 
-</div>
+  <div id="platformControls" class="controls hidden">
+    <div class="movement-group">
+      <button class="dark" id="leftBtn">◀</button>
+      <button class="dark" id="rightBtn">▶</button>
+    </div>
+    <button class="dark jump-button" id="jumpBtn">▲</button>
+  </div>
 
-<div id="danceControls" class="controls hidden">
-  <button class="dark" id="danceLeft">←</button>
-  <button class="dark" id="danceJump">↑</button>
-  <button class="dark" id="danceRight">→</button>
-</div>
+  <div id="danceControls" class="controls hidden">
+    <button class="dark" id="danceLeft">←</button>
+    <button class="dark" id="danceJump">↑</button>
+    <button class="dark" id="danceRight">→</button>
+  </div>
 
 </div>
 
@@ -237,11 +238,8 @@ const descEl = document.getElementById("description");
 const buttonsEl = document.getElementById("buttons");
 const statusEl = document.getElementById("status");
 
-const platformControls =
-  document.getElementById("platformControls");
-
-const danceControls =
-  document.getElementById("danceControls");
+const platformControls = document.getElementById("platformControls");
+const danceControls = document.getElementById("danceControls");
 
 const W = 800;
 const H = 450;
@@ -251,14 +249,13 @@ let animationFrame = 0;
 let lastTime = 0;
 let planeX = -160;
 let danceIndex = 0;
-let danceTimer = 0;
 
 const keys = {
   left: false,
   right: false
 };
 
-// Amanda is the player in the airport level.
+// Amanda é a personagem controlada no aeroporto.
 const player = {
   x: 65,
   y: 335,
@@ -276,6 +273,7 @@ const obstacles = [
   { x: 555, y: 382, w: 48, h: 28 }
 ];
 
+// Sequência do desafio de samba.
 const danceSequence = [
   "left",
   "right",
@@ -284,6 +282,13 @@ const danceSequence = [
   "right",
   "left"
 ];
+
+const danceArrows = ["←", "→", "←", "↑", "→", "←"];
+const danceLabels = ["ESQ", "DIR", "ESQ", "PULAR", "DIR", "ESQ"];
+
+// --------------------------------------------------
+// INTERFACE
+// --------------------------------------------------
 
 function setPanel(title, description, buttons = [], status = "") {
   titleEl.textContent = title;
@@ -307,7 +312,14 @@ function setPanel(title, description, buttons = [], status = "") {
 function clearControls() {
   platformControls.classList.add("hidden");
   danceControls.classList.add("hidden");
+
+  keys.left = false;
+  keys.right = false;
 }
+
+// --------------------------------------------------
+// DESENHO: FERRAMENTAS
+// --------------------------------------------------
 
 function rect(x, y, w, h, color) {
   ctx.fillStyle = color;
@@ -353,10 +365,14 @@ function drawFloor() {
   }
 }
 
+// --------------------------------------------------
+// AEROPUERTO
+// --------------------------------------------------
+
 function drawAirport() {
   backgroundGradient("#6b91aa", "#b6c7ca");
 
-  // Terminal windows
+  // Ventanales de la terminal.
   rect(0, 70, W, 230, "#536e84");
 
   for (let i = 0; i < 8; i++) {
@@ -371,46 +387,44 @@ function drawAirport() {
   text("AEROPORTO INTERNACIONAL", 400, 62, 13, "#f7e8bd");
 }
 
-function drawIntro() {
-  backgroundGradient("#354b66", "#1c2940");
-  drawStars();
+function drawWelcomeSign() {
+  rect(515, 155, 225, 78, "#f8e8bd");
+  rect(525, 165, 205, 58, "#a62f43");
 
-  rect(75, 85, 650, 260, "#354762");
-  rect(83, 93, 634, 244, "#263a53");
+  text("BEM-VINDO", 627, 190, 19, "#fff");
+  text("BENZINHO!", 627, 213, 20, "#fff");
 
-  // Gold border details
-  rect(83, 93, 634, 4, "#e8c77e");
-  rect(83, 333, 634, 4, "#e8c77e");
-
-  text("JANUARY.exe", 400, 175, 45, "#f0d99e");
-  text("A PIXEL ADVENTURE", 400, 215, 18, "#fff");
-  text("LIMA  →  RIO DE JANEIRO", 400, 270, 22, "#f0d99e");
-  text("24 JAN 2027 · 23:10", 400, 310, 17, "#fff");
-
-  drawPlane(planeX, 370, 0.65);
+  // Bandeira do Peru.
+  rect(750, 168, 15, 55, "#fff");
+  rect(735, 168, 15, 55, "#d62839");
+  rect(765, 168, 15, 55, "#d62839");
 }
+
+// --------------------------------------------------
+// AVIÃO
+// --------------------------------------------------
 
 function drawPlane(x, y, scale = 1) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
 
-  // Fuselage
+  // Fuselagem.
   rect(0, 15, 150, 24, "#f5f5f0");
   rect(15, 10, 110, 8, "#d9e0e4");
 
-  // Nose
+  // Nariz.
   rect(150, 20, 18, 14, "#f5f5f0");
 
-  // Wings
+  // Asas.
   rect(48, 0, 55, 18, "#d3dce2");
   rect(55, 39, 50, 15, "#c3cdd4");
 
-  // Tail
+  // Cauda.
   rect(10, 3, 20, 20, "#dcb96e");
   rect(10, 0, 15, 18, "#e8c77e");
 
-  // Windows
+  // Janelas.
   for (let i = 0; i < 7; i++) {
     rect(45 + i * 13, 21, 6, 6, "#6ca2c2");
   }
@@ -421,11 +435,11 @@ function drawPlane(x, y, scale = 1) {
 function drawFlight() {
   backgroundGradient("#527d9c", "#c0d4d7");
 
-  // Sky clouds move subtly
+  // Nuvens em movimento.
   drawCloud(100 + (animationFrame * 0.25) % 900, 125, 1.4);
   drawCloud(500 + (animationFrame * 0.15) % 900, 260, 1.1);
 
-  // Window
+  // Janela do avião.
   ctx.strokeStyle = "#e8c77e";
   ctx.lineWidth = 10;
   ctx.beginPath();
@@ -439,52 +453,43 @@ function drawFlight() {
   text("EM ALGUM LUGAR SOBRE O BRASIL...", 400, 115, 19, "#fff");
 }
 
-function drawWelcomeSign() {
-  rect(515, 155, 225, 78, "#f8e8bd");
-  rect(525, 165, 205, 58, "#a62f43");
+// --------------------------------------------------
+// PERSONAGENS
+// --------------------------------------------------
 
-  text("BEM-VINDO", 627, 190, 19, "#fff");
-  text("BENZINHO!", 627, 213, 20, "#fff");
-
-  // Peruvian flag
-  rect(750, 168, 15, 55, "#fff");
-  rect(735, 168, 15, 55, "#d62839");
-  rect(765, 168, 15, 55, "#d62839");
-}
-
-// Benjhy sprite
 function drawBenjhy(x, y, dancing = false, sitting = false) {
   ctx.save();
 
   if (dancing) {
-    ctx.translate(x + 18, y + 35);
+    const bounce = Math.sin(animationFrame * 0.16) * 5;
+    ctx.translate(x + 18, y + 35 + bounce);
     ctx.rotate(Math.sin(animationFrame * 0.09) * 0.13);
     ctx.translate(-18, -35);
   }
 
-  // Hair
+  // Cabelo.
   rect(x + 7, y, 25, 10, "#211b26");
   rect(x + 3, y + 8, 32, 10, "#211b26");
 
-  // Face
+  // Rosto.
   rect(x + 7, y + 12, 25, 25, "#c98d65");
 
-  // Hair details
+  // Detalhes do cabelo.
   rect(x + 10, y + 3, 10, 4, "#35273a");
   rect(x + 24, y + 5, 8, 4, "#35273a");
 
-  // Eyes
+  // Olhos.
   rect(x + 12, y + 21, 3, 3, "#171522");
   rect(x + 24, y + 21, 3, 3, "#171522");
 
-  // Smile
+  // Sorriso.
   rect(x + 17, y + 30, 8, 2, "#743c3b");
 
-  // Shirt
+  // Camisa.
   rect(x + 5, y + 38, 30, 24, "#2587c8");
   rect(x + 14, y + 38, 12, 5, "#d5efff");
 
-  // Arms
+  // Braços.
   rect(x - 1, y + 41, 7, 19, "#c98d65");
   rect(x + 34, y + 41, 7, 19, "#c98d65");
 
@@ -501,47 +506,77 @@ function drawBenjhy(x, y, dancing = false, sitting = false) {
   ctx.restore();
 }
 
-// Amanda sprite with her glasses
 function drawAmanda(x, y, dancing = false, sitting = false) {
   ctx.save();
 
   if (dancing) {
-    ctx.translate(x + 18, y + 35);
+    const bounce = Math.sin(animationFrame * 0.16 + 1) * 5;
+    ctx.translate(x + 18, y + 35 + bounce);
     ctx.rotate(Math.sin(animationFrame * 0.09 + 1) * 0.13);
     ctx.translate(-18, -35);
   }
 
-  // Hair
+  // Cabelo.
   rect(x + 4, y + 5, 30, 32, "#38213a");
   rect(x, y + 17, 7, 30, "#38213a");
   rect(x + 30, y + 16, 7, 31, "#38213a");
 
-  // Face
+  // Rosto.
   rect(x + 7, y + 12, 25, 25, "#e5ad8d");
 
-  // Hair top
+  // Parte superior do cabelo.
   rect(x + 4, y + 2, 29, 11, "#38213a");
   rect(x + 9, y, 20, 5, "#38213a");
 
-  // Eyes
+  // Olhos.
   rect(x + 12, y + 21, 3, 3, "#251c27");
   rect(x + 24, y + 21, 3, 3, "#251c27");
 
-  // Glasses
-  ctx.strokeStyle = "#1c2432";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(x + 8, y + 18, 11, 9);
-  ctx.strokeRect(x + 21, y + 18, 11, 9);
-  rect(x + 19, y + 21, 3, 2, "#1c2432");
+  // Óculos: armação maior e mais visível.
+  ctx.save();
 
-  // Smile
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = "#24212b";
+  ctx.fillStyle = "rgba(180, 220, 235, 0.28)";
+
+  ctx.beginPath();
+  ctx.roundRect(x + 7, y + 17, 13, 12, 3);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.roundRect(x + 21, y + 17, 13, 12, 3);
+  ctx.fill();
+  ctx.stroke();
+
+  // Ponte dos óculos.
+  ctx.beginPath();
+  ctx.moveTo(x + 20, y + 22);
+  ctx.lineTo(x + 21, y + 22);
+  ctx.stroke();
+
+  // Hastes.
+  ctx.beginPath();
+  ctx.moveTo(x + 7, y + 21);
+  ctx.lineTo(x + 3, y + 19);
+  ctx.moveTo(x + 34, y + 21);
+  ctx.lineTo(x + 37, y + 19);
+  ctx.stroke();
+
+  // Pequenos reflexos nas lentes.
+  rect(x + 10, y + 19, 3, 2, "#d9f4ff");
+  rect(x + 24, y + 19, 3, 2, "#d9f4ff");
+
+  ctx.restore();
+
+  // Sorriso.
   rect(x + 17, y + 31, 8, 2, "#a94e57");
 
-  // Shirt
+  // Camisa.
   rect(x + 5, y + 38, 30, 24, "#d95e8c");
   rect(x + 13, y + 38, 14, 5, "#ffd4e4");
 
-  // Arms
+  // Braços.
   rect(x - 1, y + 41, 7, 19, "#e5ad8d");
   rect(x + 34, y + 41, 7, 19, "#e5ad8d");
 
@@ -558,6 +593,10 @@ function drawAmanda(x, y, dancing = false, sitting = false) {
   ctx.restore();
 }
 
+// --------------------------------------------------
+// NIVEL DEL AEROPUERTO
+// --------------------------------------------------
+
 function drawPlatform() {
   drawAirport();
   drawFloor();
@@ -570,10 +609,10 @@ function drawPlatform() {
 
   drawWelcomeSign();
 
-  // Benjhy waits at the other end of the airport
+  // Benjhy espera al otro lado.
   drawBenjhy(710, 330);
 
-  // Amanda is the controlled character
+  // Amanda es el personaje controlado.
   drawAmanda(player.x, player.y);
 
   text("AMANDA, ENCONTRE BENJHY!", 400, 28, 19, "#fff");
@@ -591,22 +630,26 @@ function drawAirportWelcome() {
   text("FINALMENTE!", 400, 110, 28, "#fff");
 }
 
+// --------------------------------------------------
+// ESCENA NOCTURNA
+// --------------------------------------------------
+
 function drawNight() {
-  backgroundGradient("#263c57", "#5c5265");
+  backgroundGradient("#263c57", "#756078");
   drawStars();
 
-  // Moon
+  // Luna.
   ctx.fillStyle = "#f5e5b3";
   ctx.beginPath();
   ctx.arc(680, 90, 40, 0, Math.PI * 2);
   ctx.fill();
 
-  // Distant skyline
+  // Skyline.
   for (let i = 0; i < 10; i++) {
     const x = i * 85;
     const h = 65 + ((i * 31) % 80);
 
-    rect(x, 340 - h, 65, h, "#35435a");
+    rect(x, 340 - h, 65, h, "#4a5062");
 
     for (let j = 0; j < 3; j++) {
       rect(x + 12 + j * 16, 340 - h + 15, 6, 7, "#f5d88d");
@@ -614,40 +657,74 @@ function drawNight() {
     }
   }
 
-  rect(0, 340, W, 110, "#3b3c4b");
+  rect(0, 340, W, 110, "#514653");
+
+  // Luces cálidas de la terraza.
+  for (let i = 0; i < 7; i++) {
+    const x = 100 + i * 100;
+    ctx.fillStyle = "#f7d78e";
+    ctx.beginPath();
+    ctx.arc(x, 125 + Math.sin(animationFrame * 0.03 + i) * 3, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
+
+// --------------------------------------------------
+// CITA: AMBOS SENTADOS Y CONVERSANDO
+// --------------------------------------------------
 
 function drawConversation() {
   drawNight();
 
-  // Ground
-  rect(0, 340, W, 110, "#3b3c4b");
+  // Terraza.
+  rect(0, 340, W, 110, "#514653");
+  rect(0, 340, W, 5, "#dcb96e");
 
-  // Table
-  rect(260, 315, 280, 15, "#b47b50");
-  rect(280, 330, 12, 45, "#785039");
-  rect(508, 330, 12, 45, "#785039");
+  // Sillas, detrás de los personajes.
+  rect(235, 245, 110, 100, "#8b5c63");
+  rect(455, 245, 110, 100, "#8b5c63");
 
-  // Small centerpiece
-  rect(388, 290, 24, 25, "#e8c77e");
-  rect(393, 283, 14, 7, "#fff0c4");
+  rect(245, 255, 90, 75, "#b77b76");
+  rect(465, 255, 90, 75, "#b77b76");
 
-  // Chairs
-  rect(265, 245, 95, 90, "#7b5260");
-  rect(440, 245, 95, 90, "#7b5260");
+  // Personajes sentados, visibles a ambos lados de la mesa.
+  drawBenjhy(280, 240, false, true);
+  drawAmanda(480, 240, false, true);
 
-  // Sitting characters
-  drawBenjhy(295, 245, false, true);
-  drawAmanda(465, 245, false, true);
+  // Mesa entre ambos.
+  rect(330, 315, 140, 13, "#c18a5d");
+  rect(340, 328, 12, 45, "#81563f");
+  rect(448, 328, 12, 45, "#81563f");
 
-  text("RIO DE JANEIRO · À NOITE", 400, 48, 22, "#f0d99e");
-  text("UM ENCONTRO ESPECIAL", 400, 76, 16, "#fff");
+  // Centro de mesa.
+  rect(393, 290, 14, 25, "#e8c77e");
+  rect(388, 285, 24, 7, "#fff0c4");
+  rect(398, 276, 4, 10, "#5c9b70");
+
+  // Globos de diálogo.
+  rect(185, 150, 175, 48, "#fff1d1");
+  rect(195, 160, 155, 28, "#fff1d1");
+  text("Oi, bonita!", 272, 180, 17, "#473447");
+
+  rect(440, 150, 185, 48, "#fff1d1");
+  rect(450, 160, 165, 28, "#fff1d1");
+  text("Oi, Benzinho!", 532, 180, 17, "#473447");
+
+  // Pequeños detalles decorativos.
+  text("♥", 400, 245 + Math.sin(animationFrame * 0.06) * 4, 19, "#f1a6ad");
+
+  text("RIO DE JANEIRO · À NOITE", 400, 42, 22, "#f0d99e");
+  text("UM ENCONTRO ESPECIAL", 400, 70, 16, "#fff");
 }
 
-function drawDance() {
-  backgroundGradient("#5c3c62", "#28354e");
+// --------------------------------------------------
+// MINIJUEGO DE SAMBA
+// --------------------------------------------------
 
-  // Warm party lights
+function drawDance() {
+  backgroundGradient("#6a4566", "#343b55");
+
+  // Luces de fiesta.
   for (let i = 0; i < 8; i++) {
     const x = i * 110;
     const colors = ["#e8c77e", "#e99bb7", "#8bd1d5"];
@@ -656,25 +733,79 @@ function drawDance() {
     rect(x - 12, 145, 28, 8, colors[i % 3]);
   }
 
+  // Suelo.
   rect(0, 360, W, 90, "#303d55");
   rect(0, 355, W, 5, "#e8c77e");
 
+  // Título.
+  text("MOSTRE SEU SAMBA!", 400, 42, 29, "#ffe6a7");
+  text("SIGA A SEQUÊNCIA DE SETAS", 400, 72, 15, "#fff");
+
+  // Secuencia de seis movimientos.
+  const boxWidth = 62;
+  const gap = 12;
+  const totalWidth = danceArrows.length * boxWidth +
+    (danceArrows.length - 1) * gap;
+  const startX = (W - totalWidth) / 2;
+
+  danceArrows.forEach((arrow, i) => {
+    const x = startX + i * (boxWidth + gap);
+    const y = 100;
+
+    let fill = "#354762";
+    let border = "#e8c77e";
+    let arrowColor = "#fff";
+
+    if (i < danceIndex) {
+      // Movimiento completado.
+      fill = "#4c966f";
+      border = "#a9f1b9";
+      arrowColor = "#fff";
+    } else if (i === danceIndex && danceIndex < danceSequence.length) {
+      // Movimiento actual.
+      fill = "#f0d99e";
+      border = "#fff";
+      arrowColor = "#202b3b";
+    }
+
+    rect(x, y, boxWidth, 65, fill);
+
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, boxWidth, 65);
+
+    text(arrow, x + boxWidth / 2, y + 44, 36, arrowColor);
+    text(danceLabels[i], x + boxWidth / 2, y + 83, 10, "#fff");
+  });
+
+  // Contador visual.
+  text(
+    `PASSOS: ${danceIndex} / ${danceSequence.length}`,
+    400,
+    215,
+    17,
+    "#ffe6a7"
+  );
+
+  // Personajes bailando.
   drawBenjhy(300, 270, true);
   drawAmanda(455, 270, true);
 
-  text("MOSTRE SEU SAMBA!", 400, 65, 29, "#ffe6a7");
-  text("BENJHY + AMANDA", 400, 100, 17, "#fff");
-
-  text("♫", 230, 220 + Math.sin(animationFrame * .1) * 10, 38, "#f3c2d5");
-  text("♪", 565, 210 + Math.cos(animationFrame * .1) * 10, 38, "#b7e8ed");
+  // Notas musicales.
+  text("♫", 230, 265 + Math.sin(animationFrame * .1) * 10, 38, "#f3c2d5");
+  text("♪", 565, 255 + Math.cos(animationFrame * .1) * 10, 38, "#b7e8ed");
 }
 
+// --------------------------------------------------
+// FINAL
+// --------------------------------------------------
+
 function drawFinal() {
-  backgroundGradient("#46536a", "#26334b");
+  backgroundGradient("#596579", "#3d4058");
   drawStars();
 
-  rect(60, 70, 680, 300, "#354762");
-  rect(70, 80, 660, 280, "#263a53");
+  rect(60, 70, 680, 300, "#4b5368");
+  rect(70, 80, 660, 280, "#303e56");
 
   drawBenjhy(315, 190, true);
   drawAmanda(450, 190, true);
@@ -682,6 +813,10 @@ function drawFinal() {
   text("FIM?", 400, 120, 34, "#f0d99e");
   text("ESSA HISTÓRIA ESTÁ SÓ COMEÇANDO!", 400, 335, 18, "#fff");
 }
+
+// --------------------------------------------------
+// RENDERIZADO
+// --------------------------------------------------
 
 function render() {
   ctx.clearRect(0, 0, W, H);
@@ -721,6 +856,28 @@ function render() {
       break;
   }
 }
+
+function drawIntro() {
+  backgroundGradient("#4d6077", "#28364e");
+  drawStars();
+
+  rect(75, 85, 650, 260, "#354762");
+  rect(83, 93, 634, 244, "#263a53");
+
+  rect(83, 93, 634, 4, "#e8c77e");
+  rect(83, 333, 634, 4, "#e8c77e");
+
+  text("JANUARY.exe", 400, 175, 45, "#f0d99e");
+  text("A PIXEL ADVENTURE", 400, 215, 18, "#fff");
+  text("LIMA  →  RIO DE JANEIRO", 400, 270, 22, "#f0d99e");
+  text("24 JAN 2027 · 23:10", 400, 310, 17, "#fff");
+
+  drawPlane(planeX, 370, 0.65);
+}
+
+// --------------------------------------------------
+// CAMBIOS DE ESCENA
+// --------------------------------------------------
 
 function showIntro() {
   scene = "intro";
@@ -792,6 +949,10 @@ function finishPlatform() {
   render();
 }
 
+// --------------------------------------------------
+// MOVIMIENTO EN EL AEROPUERTO
+// --------------------------------------------------
+
 function updatePlatform() {
   if (scene !== "platform") return;
 
@@ -818,7 +979,7 @@ function updatePlatform() {
     player.grounded = true;
   }
 
-  // Obstacle collision
+  // Colisión con obstáculos.
   for (const o of obstacles) {
     const horizontal =
       player.x + player.w > o.x &&
@@ -837,6 +998,10 @@ function updatePlatform() {
     finishPlatform();
   }
 }
+
+// --------------------------------------------------
+// PREGUNTA
+// --------------------------------------------------
 
 function showQuiz() {
   scene = "quiz";
@@ -893,6 +1058,10 @@ function correctAnswer() {
   );
 }
 
+// --------------------------------------------------
+// CITA NOCTURNA
+// --------------------------------------------------
+
 function showNight() {
   scene = "night";
   clearControls();
@@ -930,6 +1099,10 @@ function showDate() {
   render();
 }
 
+// --------------------------------------------------
+// MINIJUEGO DE SAMBA
+// --------------------------------------------------
+
 function startDance() {
   scene = "dance";
   danceIndex = 0;
@@ -949,8 +1122,12 @@ function startDance() {
 }
 
 function updateDanceStatus() {
-  statusEl.textContent =
-    `PASSOS: ${danceIndex} / ${danceSequence.length}`;
+  if (danceIndex >= danceSequence.length) {
+    statusEl.textContent = "SEQUÊNCIA COMPLETA!";
+  } else {
+    statusEl.textContent =
+      `PASSOS: ${danceIndex} / ${danceSequence.length} · SIGA AS SETAS`;
+  }
 }
 
 function danceInput(direction) {
@@ -959,6 +1136,8 @@ function danceInput(direction) {
   if (direction === danceSequence[danceIndex]) {
     danceIndex++;
     updateDanceStatus();
+
+    render();
 
     if (danceIndex >= danceSequence.length) {
       finishDance();
@@ -970,16 +1149,15 @@ function danceInput(direction) {
 
 function finishDance() {
   scene = "dance";
-  danceTimer = 0;
 
   clearControls();
 
   setPanel(
     "VOCÊ CONSEGUIU! 🎉",
-    "Amanda adorou seus passos! Agora é hora de dançar juntos...",
+    "Amanda adorou seus passos! Agora os dois podem dançar juntos...",
     [
       {
-        text: "VER FINAL",
+        text: "CONTINUAR",
         action: showFinal
       }
     ],
@@ -988,6 +1166,10 @@ function finishDance() {
 
   render();
 }
+
+// --------------------------------------------------
+// FINAL DE LA HISTORIA
+// --------------------------------------------------
 
 function showFinal() {
   scene = "final";
@@ -1008,7 +1190,10 @@ function showFinal() {
   render();
 }
 
-// Keyboard
+// --------------------------------------------------
+// CONTROLES DE TECLADO
+// --------------------------------------------------
+
 document.addEventListener("keydown", e => {
   if (
     ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "]
@@ -1052,7 +1237,10 @@ document.addEventListener("keyup", e => {
   }
 });
 
-// Mobile movement buttons
+// --------------------------------------------------
+// CONTROLES TÁCTILES DEL AEROPUERTO
+// --------------------------------------------------
+
 function holdButton(id, key) {
   const btn = document.getElementById(id);
 
@@ -1062,7 +1250,10 @@ function holdButton(id, key) {
     if (scene !== "platform") return;
 
     keys[key] = true;
-    btn.setPointerCapture(e.pointerId);
+
+    if (btn.setPointerCapture) {
+      btn.setPointerCapture(e.pointerId);
+    }
   });
 
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(event => {
@@ -1084,7 +1275,10 @@ document.getElementById("jumpBtn").addEventListener("pointerdown", e => {
   }
 });
 
-// Dance controls
+// --------------------------------------------------
+// CONTROLES TÁCTILES DEL SAMBA
+// --------------------------------------------------
+
 document.getElementById("danceLeft").onclick =
   () => danceInput("left");
 
@@ -1094,7 +1288,10 @@ document.getElementById("danceRight").onclick =
 document.getElementById("danceJump").onclick =
   () => danceInput("jump");
 
-// Animation loop
+// --------------------------------------------------
+// ANIMACIÓN
+// --------------------------------------------------
+
 function animate(timestamp) {
   if (timestamp - lastTime > 16) {
     lastTime = timestamp;
@@ -1128,6 +1325,7 @@ function animate(timestamp) {
     if (
       scene === "dance" ||
       scene === "date" ||
+      scene === "night" ||
       scene === "final"
     ) {
       render();
@@ -1136,6 +1334,10 @@ function animate(timestamp) {
 
   requestAnimationFrame(animate);
 }
+
+// --------------------------------------------------
+// INICIO
+// --------------------------------------------------
 
 showIntro();
 requestAnimationFrame(animate);
