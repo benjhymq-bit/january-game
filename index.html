@@ -181,7 +181,7 @@ button:disabled {
   display: none !important;
 }
 
-/* Botones del minijuego de samba en tono lila claro */
+/* Botones del minijuego de dança en tono lila claro */
 .dance-key {
   background: linear-gradient(180deg, #e7dcff, #cbb4ff) !important;
   border: 2px solid #f6f1ff !important;
@@ -334,7 +334,7 @@ const pickups = [
   { id: "avocado", x: 345, y: 345, collected: false },
   { id: "feijoada", x: 505, y: 342, collected: false }
 ];
-const pickupNames = { drink: "BEBIDA CÍTRICA", avocado: "PALTA", feijoada: "FEIJOADA" };
+const pickupNames = { drink: "CAIPIRINHA", avocado: "PALTA", feijoada: "FEIJOADA" };
 
 function resetPickups() {
   pickups.forEach(item => item.collected = false);
@@ -394,7 +394,7 @@ function drawPickup(item) {
   ctx.restore();
 }
 
-// Sequência do desafio de samba.
+// Sequência do desafio de dança.
 const danceSequence = [
   "left",
   "right",
@@ -615,7 +615,7 @@ function drawAirport() {
   if (scene === "platform") { // en la bienvenida queda tapado, así que se omite
     vnRound(300, 112, 200, 50, 8, "rgba(255,250,238,.88)");
     text("RIOGALEÃO · GIG", 400, 132, 18, "#26394b");
-    text("BEM-VINDA AO RIO!", 400, 155, 11, "#344e5c");
+    text("BEM-VINDA AO BRASIL!", 400, 155, 11, "#344e5c");
   }
 }
 
@@ -1383,7 +1383,7 @@ function drawConversation() {
 }
 
 // --------------------------------------------------
-// MINIJUEGO DE SAMBA (FLECHAS EN LILA CLARO)
+// MINIJUEGO DE DANÇA (FLECHAS EN LILA CLARO)
 // --------------------------------------------------
 
 // Fiesta: discoteca, pista de luces y los dos bailando juntos.
@@ -1499,7 +1499,7 @@ function drawDance() {
     return;
   }
 
-  text("MOSTRE SEU SAMBA!", 400, 38, 25, "#ffe6a7");
+  text("MOSTRE SEU DANÇA!", 400, 38, 25, "#ffe6a7");
   text("SIGA A SEQUÊNCIA", 400, 64, 11, "#fff");
   text(`PASSOS: ${danceIndex} / ${danceSequence.length}`, 400, 267, 13, "#ffe6a7");
   drawBenjhy(300, 175); drawAmanda(455, 175);
@@ -1617,7 +1617,7 @@ function drawWalk() {
     drawSpeechBubble(ax + 12, 165, 150, 42, ax + 46, "Que delícia!", t - 320);
   }
 
-  text("DEPOIS DO SAMBA...", 400, 43, 24, "#ffe6a7");
+  text("DEPOIS DO DANÇA...", 400, 43, 24, "#ffe6a7");
   text("UM PASSEIO JUNTOS E CAIPIRINHAS EM COPACABANA", 400, 70, 12, "#fff");
 }
 
@@ -1948,7 +1948,7 @@ function showIntro() {
 
   setPanel(
     "",
-    "24 de janeiro de 2027 · 23:10. Uma nova aventura está prestes a começar.",
+    "Uma nova aventura está prestes a começar.",
     [
       { text: "INICIAR VIAGEM ✈", action: showFlight }
     ]
@@ -1988,7 +1988,7 @@ function startPlatform() {
 
   setPanel(
     "25 DE JANEIRO · 06:25",
-    "Benjhy já chegou ao RIOgaleão! Ajude Amanda a encontrá-lo pelos corredores do aeroporto!",
+    "Benjhy já chegou ao Rio! Ajude Amanda a encontrá-lo pelos corredores do aeroporto!",
     [],
     "◀ ▶ PARA CAMINHAR · ▲ PARA PULAR"
   );
@@ -2186,7 +2186,7 @@ function showDate() {
 }
 
 // --------------------------------------------------
-// MINIJUEGO DE SAMBA
+// MINIJUEGO DE DANçA
 // --------------------------------------------------
 
 function startDance() {
@@ -2198,8 +2198,8 @@ function startDance() {
   danceControls.classList.remove("hidden");
 
   setPanel(
-    "MOSTRE SEU SAMBA!",
-    "Amanda lembra da promessa de Benjhy. Agora chegou a hora de mostrar seus passos! Acerte a sequência de movimentos.",
+    "ME MOSTRA SUA DANÇA!",
+    "Amanda lembra que o Benjhy adora dançar. Agora chegou a hora de mostrar os seus passos! Acerte a sequência de movimentos.",
     [],
     "PREPARE-SE!"
   );
@@ -2249,14 +2249,14 @@ function finishDance() {
         action: showWalk
       }
     ],
-    "SAMBA DESBLOQUEADO!"
+    "DANÇA DESBLOQUEADO!"
   );
 
   render();
 }
 
 // --------------------------------------------------
-// PASEO DESPUÉS DEL SAMBA
+// PASEO DESPUÉS DEL DANÇA
 // --------------------------------------------------
 
 function showWalk() {
@@ -2289,7 +2289,7 @@ function showFinal() {
 
   setPanel(
     "MISSÃO CONCLUÍDA!",
-    "Benjhy cumpriu sua promessa: conhecer o Rio e mostrar seu samba. E Amanda decidiu embarcar nessa aventura com ele. Essa história está só começando!",
+    "Benjhy cumpriu sua promessa: conhecer o Rio e mostrar seu dança. E Amanda decidiu embarcar nessa aventura com ele. Essa história está só começando!",
     [
       {
         text: "CONTINUAR",
@@ -2411,7 +2411,7 @@ document.getElementById("jumpBtn").addEventListener("pointerdown", e => {
 });
 
 // --------------------------------------------------
-// CONTROLES TÁCTILES DEL SAMBA
+// CONTROLES TÁCTILES DEL DANÇA
 // --------------------------------------------------
 
 document.getElementById("danceLeft").onclick =
