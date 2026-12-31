@@ -100,7 +100,8 @@ body::before {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 76px;
+  font-size: clamp(36px, 9vw, 52px);
+  white-space: nowrap;
   margin-bottom: 18px;
   animation: float 3s ease-in-out infinite;
 }
