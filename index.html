@@ -1,0 +1,98 @@
+
+const scenes = [
+  {
+    art: "✈️",
+    title: "Modo de voo",
+    description:
+      "Em algum lugar sobre o Brasil... uma nova aventura está prestes a começar.",
+    button: "POUSAR AVIÃO"
+  },
+  {
+    art: "🛬",
+    title: "Chegamos!",
+    description:
+      "Rio de Janeiro! Uma cidade nova, novas experiências... e finalmente, ele chegou.",
+    button: "CONTINUAR"
+  },
+  {
+    art: "🧳",
+    title: "A chegada",
+    description:
+      "Um cara, uma mala e nenhuma ideia do que vem pela frente.",
+    button: "VER QUEM ESTÁ AQUI"
+  },
+  {
+    art: "👦🏻 🤝 👩🏻",
+    title: "Encontro inesperado",
+    description:
+      "— Então... você finalmente chegou!",
+    button: "E AGORA?"
+  }
+];
+
+let current = -1;
+
+function showScene(scene) {
+  document.getElementById("art").textContent = scene.art;
+  document.getElementById("title").textContent = scene.title;
+  document.getElementById("description").textContent =
+    scene.description;
+  document.getElementById("next").textContent = scene.button;
+  document.getElementById("options").classList.add("hidden");
+  document.getElementById("next").classList.remove("hidden");
+}
+
+function advance() {
+  current++;
+
+  if (current < scenes.length) {
+    showScene(scenes[current]);
+  } else {
+    showChoices();
+  }
+}
+
+function showChoices() {
+  document.getElementById("art").textContent = "🇧🇷";
+  document.getElementById("title").textContent = "E agora?";
+  document.getElementById("description").textContent =
+    "Qual vai ser a próxima aventura desses dois?";
+
+  document.getElementById("next").classList.add("hidden");
+
+  const options = document.getElementById("options");
+  options.classList.remove("hidden");
+  options.innerHTML = "";
+
+  [
+    ["☕", "Conversar um pouco"],
+    ["🎶", "Dançar um pouquinho"],
+    ["🌆", "Explorar a cidade"]
+  ].forEach(([emoji, label]) => {
+    const button = document.createElement("button");
+    button.textContent = emoji + " " + label;
+    button.onclick = () => finish(label);
+    options.appendChild(button);
+  });
+}
+
+function finish(choice) {
+  document.getElementById("art").textContent = "✨";
+  document.getElementById("title").textContent =
+    "Conquista desbloqueada!";
+  document.getElementById("description").textContent =
+    "Finalmente cheguei ao Brasil! " +
+    "Próximo capítulo: janeiro de 2027. " +
+    "Aventura escolhida: " + choice + ".";
+
+  document.getElementById("options").classList.add("hidden");
+
+  const button = document.getElementById("next");
+  button.classList.remove("hidden");
+  button.textContent = "JOGAR NOVAMENTE";
+  button.onclick = () => {
+    current = -1;
+    button.onclick = advance;
+    advance();
+  };
+}
