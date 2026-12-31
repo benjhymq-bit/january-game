@@ -5,578 +5,719 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d1c">
-<title>JANUARY.exe | The Rio Mission</title>
+<title>JANUARY.exe | Rio Mission</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:#080d1c}
-body{min-height:100vh;min-height:100svh;color:#f4dfad;font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center}
-.game{width:100%;max-width:900px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));gap:10px}
-.header{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;min-height:30px;font-size:clamp(13px,3.5vw,16px);letter-spacing:1.5px;gap:8px}
-.logo{color:#e8c77e;font-weight:bold}.status{color:#79d6a2;white-space:nowrap}
-.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:1px solid #776b50;background:#101a30;border-radius:16px;padding:12px;box-shadow:0 15px 50px #0008}
-.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto;padding:5px 3px;font-size:clamp(12px,3.3vw,16px);font-weight:600;letter-spacing:.5px;color:#d7dce6}
-#counter{color:#e8c77e;font-weight:bold;white-space:nowrap}
-.canvas-wrap{position:relative;flex:0 0 auto;width:100%;aspect-ratio:800/420;overflow:hidden;border-radius:9px;background:#16213b;border:1px solid #34425c}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
-.message{min-height:54px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 5px;font-size:clamp(15px,4vw,19px);font-weight:500;line-height:1.45;color:#e0e5ee}
-.controls{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;padding:5px 4px;gap:12px;touch-action:none;user-select:none}
-.direction{display:flex;gap:12px}
-.control{width:clamp(58px,16vw,72px);height:clamp(56px,15vw,68px);border-radius:12px;border:1px solid #a78c56;background:#202e48;color:#f3d99e;font-size:28px;font-weight:bold;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.control.jump{width:clamp(94px,25vw,120px);background:#d9b96e;color:#10182a;font-size:clamp(14px,3.8vw,17px);letter-spacing:.7px}
-.control:active{transform:scale(.95);background:#354968}.control.jump:active{background:#f0d38d}
-.footer{flex:0 0 auto;text-align:center;color:#8995aa;font-size:clamp(10px,2.8vw,13px);letter-spacing:1px;line-height:1.4;padding:0 3px}
-.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:#050a16ef}
-.overlay.hidden{display:none}
-.dialog{width:100%;max-width:420px;padding:30px 24px;text-align:center;border:1px solid #b99b5e;border-radius:17px;background:#111c32;box-shadow:0 20px 80px #0009}
-.dialog .big{font-size:58px;margin-bottom:15px}.dialog h1{font-size:clamp(23px,6vw,28px);color:#efd69c;margin:8px 0}
-.dialog p{color:#d0d8e5;font-size:clamp(16px,4.2vw,18px);line-height:1.6;margin:18px 0 24px}
-.dialog button{width:100%;min-height:54px;padding:15px;background:#dfbf77;border:0;border-radius:9px;color:#11192a;font-size:15px;font-weight:bold;letter-spacing:1px}
-@media(max-height:650px){.game{gap:6px;padding-top:7px;padding-bottom:7px}.panel{padding:8px;gap:6px}.hud{padding:3px}.message{min-height:42px;font-size:14px}.controls{padding:2px}.control{height:48px}.footer{font-size:10px}}
-@media(min-width:700px){.game{padding:22px;gap:14px}.panel{padding:16px}.canvas-wrap{max-width:100%}}
+
+html,body{
+ margin:0;
+ min-height:100%;
+ background:#080d1c;
+ color:#f3e1b5;
+ font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+ min-height:100vh;
+ min-height:100svh;
+ display:flex;
+ justify-content:center;
+}
+
+.app{
+ width:100%;
+ max-width:850px;
+ min-height:100vh;
+ min-height:100svh;
+ display:flex;
+ flex-direction:column;
+ padding:
+ max(12px,env(safe-area-inset-top))
+ 13px
+ max(12px,env(safe-area-inset-bottom));
+ gap:12px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ min-height:34px;
+ font-size:clamp(13px,3.7vw,17px);
+ letter-spacing:1.5px;
+}
+
+.logo{font-weight:bold;color:#e8c77e}
+.status{color:#75d6a4;white-space:nowrap}
+
+.panel{
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:12px;
+ border:1px solid #827653;
+ border-radius:17px;
+ background:#101b31;
+ box-shadow:0 15px 50px #0008;
+}
+
+.topline{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ font-size:clamp(12px,3.5vw,16px);
+ color:#dce2ed;
+ font-weight:bold;
+}
+
+#chapter{color:#e8c77e}
+
+.scene{
+ width:100%;
+ aspect-ratio:800/450;
+ overflow:hidden;
+ border:1px solid #354762;
+ border-radius:10px;
+ background:#172744;
+}
+
+canvas{
+ width:100%;
+ height:100%;
+ display:block;
+ image-rendering:pixelated;
+}
+
+.story{
+ min-height:100px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ gap:8px;
+ padding:8px 5px;
+ color:#e3e8f0;
+ font-size:clamp(16px,4.3vw,20px);
+ line-height:1.5;
+}
+
+.speaker{
+ color:#e8c77e;
+ font-size:.78em;
+ font-weight:bold;
+ letter-spacing:1.5px;
+}
+
+.actions{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:9px;
+}
+
+button{
+ min-height:53px;
+ border:1px solid #a48c5b;
+ border-radius:11px;
+ background:#dcb96e;
+ color:#111a2b;
+ font-size:clamp(14px,3.8vw,17px);
+ font-weight:bold;
+ letter-spacing:.5px;
+ padding:12px;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+
+button:active{transform:scale(.98)}
+
+button.secondary{
+ background:#202f49;
+ color:#f2dca5;
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:default;
+}
+
+.choice{
+ background:#202f49;
+ color:#f1dca8;
+ text-align:left;
+ padding-left:18px;
+}
+
+footer{
+ text-align:center;
+ color:#8995aa;
+ font-size:clamp(10px,2.8vw,13px);
+ letter-spacing:1px;
+ line-height:1.5;
+ padding:2px;
+}
+
+.hidden{display:none!important}
+
+.rhythm{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:9px;
+ margin:4px 0;
+}
+
+.rhythm button{
+ width:62px;
+ min-height:62px;
+ padding:5px;
+ font-size:27px;
+}
+
+.rhythm button.active{
+ background:#f3d58e;
+ box-shadow:0 0 18px #e8c77e;
+}
+
+#rhythmStatus{
+ font-size:14px;
+ color:#e8c77e;
+ text-align:center;
+}
+
+@media(min-width:600px){
+ .app{padding:22px;gap:16px}
+ .panel{padding:17px;gap:15px}
+ .story{min-height:110px}
+}
+
+@media(max-height:680px){
+ .app{gap:7px;padding-top:7px;padding-bottom:7px}
+ .panel{gap:7px;padding:8px}
+ .story{min-height:65px;font-size:15px}
+ button{min-height:44px}
+}
 </style>
 </head>
+
 <body>
-<main class="game">
-  <header class="header">
-    <span class="logo">JANUARY.exe</span>
-    <span class="status">● SYSTEM ONLINE</span>
-  </header>
+<main class="app">
 
-  <section class="panel">
-    <div class="hud">
-      <span>MISSION: FIND AMANDA</span>
-      <span id="counter">MEMÓRIAS: 0 / 3</span>
-    </div>
+<header>
+ <span class="logo">JANUARY.exe</span>
+ <span class="status">● SYSTEM ONLINE</span>
+</header>
 
-    <div class="canvas-wrap">
-      <canvas id="game" width="800" height="420" aria-label="Jogo de plataforma"></canvas>
-    </div>
+<section class="panel">
 
-    <div class="message" id="message">
-      Encontre as três lembranças e desvie dos obstáculos!
-    </div>
+ <div class="topline">
+  <span id="chapter">MISSION: RIO DE JANEIRO</span>
+  <span id="progress">01 / 05</span>
+ </div>
 
-    <div class="controls">
-      <div class="direction">
-        <button class="control" id="left" aria-label="Esquerda">◀</button>
-        <button class="control" id="right" aria-label="Direita">▶</button>
-      </div>
-      <button class="control jump" id="jump">PULAR ↑</button>
-    </div>
-  </section>
+ <div class="scene">
+  <canvas id="screen" width="800" height="450"></canvas>
+ </div>
 
-  <footer class="footer">
-    PLAYER 01: BENJHY · DESTINATION: RIO DE JANEIRO
-  </footer>
+ <div class="story">
+  <div class="speaker" id="speaker"></div>
+  <div id="message"></div>
+ </div>
+
+ <div class="actions" id="actions"></div>
+
+</section>
+
+<footer>
+ PLAYER 01: BENJHY · DESTINATION: RIO DE JANEIRO
+</footer>
+
 </main>
 
-<div class="overlay" id="startScreen">
-  <div class="dialog">
-    <div class="big">✈️</div>
-    <h1>THE RIO MISSION</h1>
-    <p>
-      Benjhy acabou de chegar ao Rio de Janeiro.
-      Mas ainda falta uma coisa: encontrar Amanda!
-      <br><br>
-      Recolha as três lembranças, pule os obstáculos e complete a missão.
-    </p>
-    <button id="startButton">INICIAR MISSÃO</button>
-  </div>
-</div>
-
-<div class="overlay hidden" id="endScreen">
-  <div class="dialog">
-    <div class="big">🎉</div>
-    <h1>MISSÃO CONCLUÍDA!</h1>
-    <p>
-      Benjhy encontrou Amanda!
-      <br><br>
-      Amanda: “Até que enfim! Achei que você não vinha!”
-      <br><br>
-      Próxima fase: viver essa aventura de verdade. 🇧🇷
-    </p>
-    <button id="restartButton">JOGAR NOVAMENTE</button>
-  </div>
-</div>
-
-<div class="overlay hidden" id="gameOverScreen">
-  <div class="dialog">
-    <div class="big">💫</div>
-    <h1>OPS! TENTE DE NOVO</h1>
-    <p>
-      Um pequeno tropeço no caminho.
-      As lembranças continuam por aqui.
-      Bora tentar mais uma vez?
-    </p>
-    <button id="retryButton">TENTAR NOVAMENTE</button>
-  </div>
-</div>
-
 <script>
-const canvas=document.getElementById("game");
+const canvas=document.getElementById("screen");
 const ctx=canvas.getContext("2d");
 
-const W=800,H=420,WORLD=1900,GROUND=345;
+const W=800,H=450;
 
-let player,camera=0,collected=0;
-let running=false,completed=false,lastTime=0;
+let scene="intro";
+let rhythmIndex=0;
+let rhythmMistakes=0;
+let rhythmSequence=["left","right","left","jump","right","left"];
+let rhythmFinished=false;
+let animationFrame=0;
 
-const keys={left:false,right:false};
-
-const items=[
- {x:390,y:286,icon:"⭐",found:false},
- {x:900,y:286,icon:"💌",found:false},
- {x:1370,y:286,icon:"🌴",found:false}
-];
-
-// Obstáculos que Benjhy precisa saltar.
-const hazards=[
- {x:590,w:48,h:25,type:"barrier"},
- {x:1080,w:58,h:28,type:"barrier"},
- {x:1515,w:52,h:24,type:"barrier"}
-];
-
-function resetGame(){
- player={
-  x:65,y:GROUND-54,w:30,h:54,
-  vy:0,speed:245,grounded:true,
-  direction:1,invulnerable:0
- };
-
- camera=0;
- collected=0;
- completed=false;
- keys.left=false;
- keys.right=false;
-
- items.forEach(i=>i.found=false);
-
- updateHUD();
- say("Encontre as três lembranças e desvie dos obstáculos!");
- draw();
-}
-
-function updateHUD(){
- document.getElementById("counter").textContent=
-  "MEMÓRIAS: "+collected+" / 3";
-}
-
-function say(message){
- document.getElementById("message").textContent=message;
-}
-
-function startGame(){
- document.getElementById("startScreen").classList.add("hidden");
- document.getElementById("gameOverScreen").classList.add("hidden");
-
- resetGame();
-
- running=true;
- lastTime=performance.now();
- requestAnimationFrame(loop);
-}
-
-function jump(){
- if(running&&player.grounded){
-  player.vy=-590;
-  player.grounded=false;
- }
-}
-
-function loop(time){
- if(!running)return;
-
- const dt=Math.min((time-lastTime)/1000,.035);
- lastTime=time;
-
- update(dt);
- draw();
-
- if(running)requestAnimationFrame(loop);
-}
-
-function hitHazard(h){
- const px=player.x+4;
- const pr=player.x+player.w-4;
- const py=player.y+player.h-3;
-
- return pr>h.x&&px<h.x+h.w&&py>GROUND-h.h;
-}
-
-function update(dt){
- let movement=0;
-
- if(keys.left)movement-=1;
- if(keys.right)movement+=1;
-
- player.x+=movement*player.speed*dt;
-
- if(movement!==0)player.direction=movement;
-
- player.x=Math.max(0,Math.min(WORLD-player.w,player.x));
-
- player.vy+=1550*dt;
- player.y+=player.vy*dt;
-
- if(player.y+player.h>=GROUND){
-  player.y=GROUND-player.h;
-  player.vy=0;
-  player.grounded=true;
- }
-
- if(player.invulnerable>0){
-  player.invulnerable-=dt;
- }
-
- camera=Math.max(0,Math.min(WORLD-W,player.x-W*.35));
-
- // Recolher as três lembranças.
- items.forEach(item=>{
-  if(item.found)return;
-
-  const dx=player.x+player.w/2-item.x;
-  const dy=player.y+player.h/2-item.y;
-
-  if(Math.hypot(dx,dy)<48){
-   item.found=true;
-   collected++;
-
-   updateHUD();
-
-   const messages=[
-    "Boa! Uma lembrança encontrada!",
-    "Mais uma! Fique de olho nos obstáculos!",
-    "Última lembrança! Amanda está esperando!"
-   ];
-
-   say(messages[collected-1]);
-  }
- });
-
- // Colisão com obstáculos.
- for(const h of hazards){
-  if(player.invulnerable<=0&&hitHazard(h)){
-
-   // O jogador recua, mas não perde as lembranças.
-   player.x=Math.max(35,player.x-75);
-   player.vy=-260;
-   player.grounded=false;
-   player.invulnerable=1.1;
-
-   say("Ops! Cuidado com os obstáculos. Tente pular por cima!");
-   break;
-  }
- }
-
- // Amanda só pode ser alcançada com as três lembranças.
- if(player.x>1690&&collected<3){
-  say("Amanda está por perto! Ainda faltam "+
-      (3-collected)+" lembrança(s).");
-
-  player.x=1680;
- }
-
- if(player.x>1730&&collected===3&&!completed){
-  win();
- }
-}
+const $=id=>document.getElementById(id);
 
 function rect(x,y,w,h,color){
  ctx.fillStyle=color;
  ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
 
-function text(value,x,y,size,color){
- ctx.font="bold "+size+"px Arial";
+function circle(x,y,r,color){
  ctx.fillStyle=color;
- ctx.textAlign="center";
- ctx.textBaseline="alphabetic";
- ctx.fillText(value,x,y);
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();
 }
 
-function drawSky(){
- const gradient=ctx.createLinearGradient(0,0,0,H);
+function label(t,x,y,size,color){
+ ctx.font="bold "+size+"px Arial";
+ ctx.textAlign="center";
+ ctx.fillStyle=color;
+ ctx.fillText(t,x,y);
+}
 
- gradient.addColorStop(0,"#172644");
- gradient.addColorStop(1,"#526d83");
-
- ctx.fillStyle=gradient;
+function background(top="#172b49",bottom="#52748a"){
+ const g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,top);
+ g.addColorStop(1,bottom);
+ ctx.fillStyle=g;
  ctx.fillRect(0,0,W,H);
+}
 
- for(let i=0;i<55;i++){
-  const x=((i*137)%WORLD)-camera*.25;
-  const y=25+(i*47)%145;
-
-  if(x>-5&&x<W+5){
-   rect(x,y,3,3,"#dce2e9");
-  }
+function stars(){
+ for(let i=0;i<65;i++){
+  const x=(i*137)%W;
+  const y=(i*59)%240;
+  rect(x,y,3,3,"#e9d9ae");
  }
+}
 
- ctx.fillStyle="#eacb8a";
- ctx.beginPath();
- ctx.arc(650-camera*.1,100,36,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle="#293d50";
- ctx.beginPath();
- ctx.moveTo(0,300);
-
- for(let x=0;x<=W;x+=80){
-  ctx.lineTo(
-   x,
-   220+Math.sin((x+camera*.2)*.012)*45
-  );
+function drawPlane(){
+ background("#14243e","#7294a2");
+ for(let i=0;i<7;i++){
+  const x=((i*145+animationFrame*1.5)%950)-100;
+  const y=80+(i%3)*65;
+  circle(x,y,25,"#d7e1e6");
+  circle(x+22,y+5,31,"#d7e1e6");
+  circle(x+45,y,22,"#d7e1e6");
  }
-
- ctx.lineTo(W,345);
- ctx.lineTo(0,345);
- ctx.fill();
-
- rect(0,305,W,40,"#35677c");
-
- for(let i=0;i<20;i++){
-  let x=(i*91-camera*.5)%W;
-
-  if(x<0)x+=W;
-
-  rect(x,320+(i%3)*6,27,2,"#9cc3c2");
+ // Avião em pixel art
+ const x=300+Math.sin(animationFrame*.025)*10;
+ const y=180+Math.sin(animationFrame*.04)*5;
+ rect(x,y,190,24,"#e8e9e4");
+ rect(x+145,y-9,40,13,"#d8dcd9");
+ rect(x+55,y-42,65,43,"#c7d1d5");
+ rect(x+65,y+20,54,30,"#c7d1d5");
+ rect(x+180,y-15,24,39,"#c7d1d5");
+ rect(x+25,y+8,18,5,"#e8c77e");
+ for(let i=0;i<5;i++){
+  circle(x+55+i*24,y+10,3,"#334b62");
  }
+ label("LIMA  →  RIO DE JANEIRO",400,350,23,"#fff0c5");
 }
 
 function drawCity(){
- for(let i=0;i<28;i++){
-  const wx=40+i*72;
-  const sx=wx-camera*.65;
-  const height=55+(i*31%85);
-
-  if(sx>-70&&sx<W+70){
-   rect(sx,345-height,45,height,"#27344a");
-
-   for(let j=0;j<4;j++){
-    rect(
-     sx+8+(j%2)*18,
-     265-height+j*19,
-     6,8,"#d9bd7b"
-    );
-   }
+ background("#142744","#3c6074");
+ circle(660,85,40,"#e9c77e");
+ // Montanhas
+ ctx.fillStyle="#243b50";
+ ctx.beginPath();
+ ctx.moveTo(0,290);
+ ctx.lineTo(170,180);
+ ctx.lineTo(310,280);
+ ctx.lineTo(500,155);
+ ctx.lineTo(800,290);
+ ctx.lineTo(800,450);
+ ctx.lineTo(0,450);
+ ctx.fill();
+ // prédios
+ for(let i=0;i<12;i++){
+  const x=i*75-10;
+  const h=70+(i*37%120);
+  rect(x,340-h,55,h,"#263750");
+  for(let j=0;j<3;j++){
+   rect(x+10+j%2*22,350-h+j*24,7,9,"#e5c77f");
   }
  }
-
- rect(0,GROUND,W,H-GROUND,"#263348");
- rect(0,GROUND,W,8,"#d4b36e");
- rect(0,GROUND+8,W,4,"#8e7953");
-
- for(let i=0;i<24;i++){
-  const sx=i*100-camera%100;
-  rect(sx,380,42,3,"#43536b");
- }
+ rect(0,340,800,110,"#25364d");
+ rect(0,340,800,9,"#dcb96e");
 }
 
-function drawItem(item){
- if(item.found)return;
-
- const x=item.x-camera;
- const bob=Math.sin(performance.now()/260+item.x)*5;
-
- if(x<-30||x>W+30)return;
-
- ctx.save();
- ctx.shadowColor="#f5d17b";
- ctx.shadowBlur=14;
-
- text(item.icon,x,item.y+bob,30,"#ffffff");
-
- ctx.restore();
+function drawFlag(){
+ // Bandeira peruana: três faixas verticais
+ rect(0,0,24,15,"#d63d45");
+ rect(8,0,8,15,"#f1eee4");
 }
 
-function drawHazard(h){
- const x=h.x-camera;
-
- if(x<-70||x>W+70)return;
-
- // Barricada em pixel art.
- rect(x,GROUND-h.h,h.w,h.h,"#b95f58");
- rect(x+5,GROUND-h.h+5,h.w-10,5,"#f0d18a");
-
- for(let k=0;k<3;k++){
-  rect(x+8+k*14,GROUND-h.h+13,7,7,"#263348");
- }
-
- rect(x-4,GROUND-5,h.w+8,5,"#1a2234");
-}
-
-function drawBenjhy(){
- const x=player.x-camera;
- const y=player.y;
-
- if(
-  player.invulnerable>0&&
-  Math.floor(performance.now()/90)%2===0
- )return;
-
- ctx.save();
-
- ctx.translate(x+player.w/2,y);
- ctx.scale(player.direction,1);
-
- rect(-13,2,26,15,"#20202b");
- rect(-11,-2,22,8,"#20202b");
-
- rect(-11,10,22,20,"#e7b88f");
- rect(-8,18,3,3,"#29202a");
- rect(5,18,3,3,"#29202a");
-
- rect(-14,30,28,17,"#d8b66d");
- rect(-16,34,5,13,"#d8b66d");
- rect(11,34,5,13,"#d8b66d");
-
- rect(-12,47,10,7,"#253653");
- rect(2,47,10,7,"#253653");
-
- rect(-14,52,12,5,"#1a1b27");
- rect(2,52,12,5,"#1a1b27");
-
- ctx.restore();
-
- text("BENJHY",x+15,y-13,19,"#fff0c5");
-}
-
-function drawAmanda(){
- const x=1780-camera;
- const y=GROUND-56;
-
- if(x<-60||x>W+60)return;
-
+function drawBenjhy(x,y,scale=1){
  ctx.save();
  ctx.translate(x,y);
-
- rect(-15,2,30,31,"#29212a");
- rect(-11,8,22,24,"#e8b992");
-
- rect(-7,17,3,3,"#38252a");
- rect(5,17,3,3,"#38252a");
- rect(-4,26,8,2,"#9a4d4d");
-
- rect(-13,32,26,17,"#b66d86");
- rect(-10,49,8,7,"#27344a");
- rect(2,49,8,7,"#27344a");
-
+ ctx.scale(scale,scale);
+ // cabelo
+ rect(10,0,43,14,"#25232b");
+ rect(6,9,8,17,"#25232b");
+ // rosto
+ rect(12,12,40,38,"#e8b98e");
+ // olhos
+ rect(21,27,5,5,"#30242a");
+ rect(40,27,5,5,"#30242a");
+ // sorriso
+ rect(26,41,14,3,"#9a5650");
+ // camiseta
+ rect(8,51,49,38,"#d8b66d");
+ rect(1,56,8,25,"#d8b66d");
+ rect(56,56,8,25,"#d8b66d");
+ // pantalones
+ rect(13,89,16,24,"#263650");
+ rect(37,89,16,24,"#263650");
+ rect(9,110,21,7,"#171c29");
+ rect(35,110,21,7,"#171c29");
  ctx.restore();
-
- text("AMANDA",x,y-13,19,"#fff0c5");
-
- if(collected<3){
-  text("???",x,y-35,17,"#f5dfad");
- }
 }
 
-function draw(){
+function drawAmanda(x,y,scale=1){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(scale,scale);
+ // cabelo
+ rect(5,0,55,70,"#29232b");
+ rect(0,18,8,43,"#29232b");
+ rect(57,18,8,43,"#29232b");
+ // rosto
+ rect(11,10,43,49,"#e8b990");
+ // olhos
+ rect(20,28,5,5,"#30242a");
+ rect(42,28,5,5,"#30242a");
+ // óculos
+ ctx.strokeStyle="#282c3c";
+ ctx.lineWidth=3;
+ ctx.strokeRect(15,23,17,14);
+ ctx.strokeRect(36,23,17,14);
+ ctx.beginPath();
+ ctx.moveTo(32,29);
+ ctx.lineTo(36,29);
+ ctx.stroke();
+ // sorriso
+ rect(27,46,12,3,"#a15b55");
+ // roupa
+ rect(7,61,53,39,"#b86e8a");
+ rect(12,100,15,13,"#273650");
+ rect(40,100,15,13,"#273650");
+ ctx.restore();
+}
+
+function drawAirport(){
+ background("#17263f","#425d72");
+ // ventanas
+ for(let i=0;i<8;i++){
+  rect(20+i*100,55,80,190,"#34536b");
+  rect(25+i*100,60,70,180,"#9ab7bd");
+ }
+ rect(0,255,800,195,"#263348");
+ rect(0,255,800,8,"#d8b66d");
+ // letrero
+ rect(220,25,360,55,"#17233a");
+ label("RIO DE JANEIRO  ·  GIG",400,61,25,"#f0d99e");
+ // personajes
+ drawBenjhy(260,260,1.05);
+ drawAmanda(510,260,1.05);
+ // pancarta
+ rect(445,150,220,70,"#eee8d5");
+ rect(445,150,220,6,"#dcb96e");
+ label("BEM-VINDO",555,179,23,"#25344b");
+ label("BENZINHO!",555,205,23,"#c13c48");
+ rect(450,220,5,38,"#8d7450");
+ rect(655,220,5,38,"#8d7450");
+ // bandera
+ ctx.save();
+ ctx.translate(675,160);
+ drawFlag();
+ ctx.restore();
+ label("AMANDA",540,250,19,"#fff0c5");
+ label("BENJHY",285,250,19,"#fff0c5");
+}
+
+function drawSamba(){
+ background("#142744","#526c78");
+ circle(650,85,38,"#e9c77e");
+ // fundo urbano festivo
+ for(let i=0;i<9;i++){
+  rect(i*95,260,65,110,"#263c54");
+ }
+ rect(0,370,800,80,"#27364b");
+ rect(0,365,800,7,"#d8b66d");
+ // luzes
+ for(let i=0;i<12;i++){
+  circle(i*70+25,45+(i%2)*20,5,
+   i%2?"#e8c77e":"#75d6a4");
+ }
+ drawBenjhy(260,250,1.15);
+ drawAmanda(530,250,1.15);
+ // notas
+ label("♪",350,190,38,"#f2d58d");
+ label("♫",440,145,34,"#f2d58d");
+ label("♪",500,200,30,"#f2d58d");
+}
+
+function drawFinal(){
+ background("#182c49","#db9c70");
+ circle(650,90,44,"#f4d39a");
+ // horizonte
+ rect(0,280,800,170,"#315b70");
+ rect(0,330,800,120,"#d4a879");
+ // mar
+ for(let i=0;i<7;i++){
+  rect(i*125,315+(i%2)*15,70,3,"#a7c8c1");
+ }
+ drawBenjhy(300,260,1.1);
+ drawAmanda(430,260,1.1);
+ label("RIO DE JANEIRO",400,80,30,"#fff1d1");
+ label("CONTINUA...",400,410,24,"#fff1d1");
+}
+
+function render(){
  ctx.clearRect(0,0,W,H);
 
- drawSky();
- drawCity();
-
- for(let i=0;i<8;i++){
-  const x=180+i*250-camera;
-
-  if(x>-20&&x<W+20){
-   rect(x,320,5,25,"#4a594d");
-   rect(x-12,313,29,7,"#587b62");
-   rect(x-8,304,20,8,"#587b62");
-  }
- }
-
- hazards.forEach(drawHazard);
- items.forEach(drawItem);
-
- drawAmanda();
- drawBenjhy();
-
- if(collected===3){
-  const x=1730-camera;
-
-  if(x>0&&x<W){
-   text("DESTINO →",x,265,19,"#fff0c5");
-  }
+ if(scene==="intro"||scene==="flight"){
+  drawPlane();
+ }else if(scene==="airport"||scene==="reply"){
+  drawAirport();
+ }else if(scene==="samba"){
+  drawSamba();
+ }else{
+  drawFinal();
  }
 }
 
-function win(){
- completed=true;
- running=false;
-
- document.getElementById("endScreen").classList.remove("hidden");
+function setText(speaker,message){
+ $("speaker").textContent=speaker;
+ $("message").textContent=message;
 }
 
-function bindHold(id,key){
- const button=document.getElementById(id);
-
- button.addEventListener("pointerdown",event=>{
-  event.preventDefault();
-  keys[key]=true;
-  button.setPointerCapture(event.pointerId);
- });
-
- const release=event=>{
-  event.preventDefault();
-  keys[key]=false;
- };
-
- button.addEventListener("pointerup",release);
- button.addEventListener("pointercancel",release);
-
- button.addEventListener("lostpointercapture",()=>{
-  keys[key]=false;
+function setButtons(buttons){
+ const area=$("actions");
+ area.innerHTML="";
+ buttons.forEach(b=>{
+  const btn=document.createElement("button");
+  btn.textContent=b.label;
+  if(b.secondary)btn.classList.add("secondary");
+  btn.addEventListener("click",b.action);
+  area.appendChild(btn);
  });
 }
 
-bindHold("left","left");
-bindHold("right","right");
-
-document.getElementById("jump").addEventListener("pointerdown",event=>{
- event.preventDefault();
- jump();
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="ArrowLeft"||event.key.toLowerCase()==="a"){
-  keys.left=true;
-  event.preventDefault();
- }
-
- if(event.key==="ArrowRight"||event.key.toLowerCase()==="d"){
-  keys.right=true;
-  event.preventDefault();
- }
-
- if(event.key===" "||event.key==="ArrowUp"){
-  jump();
-  event.preventDefault();
- }
-});
-
-document.addEventListener("keyup",event=>{
- if(event.key==="ArrowLeft"||event.key.toLowerCase()==="a"){
-  keys.left=false;
- }
-
- if(event.key==="ArrowRight"||event.key.toLowerCase()==="d"){
-  keys.right=false;
- }
-});
-
-document.getElementById("startButton").addEventListener("click",startGame);
-
-function retry(){
- document.getElementById("endScreen").classList.add("hidden");
- document.getElementById("gameOverScreen").classList.add("hidden");
- startGame();
+function updateHeader(chapter,progress){
+ $("chapter").textContent=chapter;
+ $("progress").textContent=progress;
 }
 
-document.getElementById("restartButton").addEventListener("click",retry);
-document.getElementById("retryButton").addEventListener("click",retry);
+function showIntro(){
+ scene="intro";
+ updateHeader("MISSION: THE JOURNEY","01 / 05");
+ render();
+ setText("25 DE JANEIRO DE 2027",
+ "06:25 da manhã. Aeroporto de Lima, Peru. Benjhy está prestes a embarcar rumo ao Rio de Janeiro. Mas alguém já está preparando uma surpresa...");
+ setButtons([
+  {label:"INICIAR VIAGEM ✈",action:showFlight}
+ ]);
+}
 
-resetGame();
+function showFlight(){
+ scene="flight";
+ updateHeader("DESTINATION: BRAZIL","02 / 05");
+ render();
+ setText("A BORDO",
+ "Enquanto o avião cruza o céu, uma pessoa no Rio já está preparando a recepção...");
+ setButtons([
+  {label:"CONTINUAR VIAGEM",action:showAirport}
+ ]);
+}
+
+function showAirport(){
+ scene="airport";
+ updateHeader("MISSION: ARRIVAL AT GIG","03 / 05");
+ render();
+ setText("AMANDA",
+ "Até que enfim, Benzinho! Bem-vindo ao Rio! 🇧🇷🇵🇪");
+ setButtons([
+  {label:"RESPONDER À AMANDA",action:showReply}
+ ]);
+}
+
+function showReply(){
+ scene="reply";
+ render();
+ updateHeader("MISSION: FIRST CONTACT","03 / 05");
+ setText("BENJHY",
+ "O que Benjhy vai responder?");
+ setButtons([
+  {
+   label:"Obrigado, bonita!",
+   action:()=>{
+    setText("BENJHY","Obrigado, bonita! 😄");
+    setButtons([
+     {label:"CONTINUAR",action:showSambaIntro}
+    ]);
+   }
+  },
+  {
+   label:"Finalmente cheguei!",
+   secondary:true,
+   action:()=>{
+    setText("BENJHY","Finalmente cheguei! 😎");
+    setButtons([
+     {label:"CONTINUAR",action:showSambaIntro}
+    ]);
+   }
+  },
+  {
+   label:"Adorei a recepção! 😂",
+   secondary:true,
+   action:()=>{
+    setText("BENJHY","Adorei a recepção! 😂");
+    setButtons([
+     {label:"CONTINUAR",action:showSambaIntro}
+    ]);
+   }
+  }
+ ]);
+}
+
+function showSambaIntro(){
+ scene="samba";
+ updateHeader("MISSION: SAMBA CHALLENGE","04 / 05");
+ render();
+ setText("AMANDA",
+ "Então... você não tinha prometido me mostrar seu samba? 😂");
+ setButtons([
+  {label:"CLARO! OLHA SÓ... 💃",action:startRhythm}
+ ]);
+}
+
+function startRhythm(){
+ rhythmIndex=0;
+ rhythmMistakes=0;
+ rhythmFinished=false;
+ showRhythm();
+}
+
+function showRhythm(){
+ scene="samba";
+ render();
+
+ setText("DESAFIO DO SAMBA",
+ "Siga a sequência de movimentos! Acerte as seis direções para completar o desafio.");
+
+ const area=$("actions");
+ area.innerHTML="";
+
+ const status=document.createElement("div");
+ status.id="rhythmStatus";
+ status.textContent="MOVIMENTO "+(rhythmIndex+1)+" / "+rhythmSequence.length;
+ area.appendChild(status);
+
+ const row=document.createElement("div");
+ row.className="rhythm";
+
+ [
+  ["left","◀"],
+  ["right","▶"],
+  ["jump","⬆"]
+ ].forEach(([key,icon])=>{
+  const btn=document.createElement("button");
+  btn.className="secondary";
+  btn.textContent=icon;
+  btn.addEventListener("click",()=>rhythmInput(key));
+  row.appendChild(btn);
+ });
+
+ area.appendChild(row);
+
+ const hint=document.createElement("div");
+ hint.id="rhythmStatus";
+ hint.textContent="Use as setas na ordem indicada abaixo.";
+ area.appendChild(hint);
+
+ const sequence=document.createElement("div");
+ sequence.className="rhythm";
+
+ rhythmSequence.forEach((key,i)=>{
+  const b=document.createElement("button");
+  b.disabled=true;
+  b.style.minHeight="40px";
+  b.style.width="40px";
+  b.style.fontSize="18px";
+  b.textContent=key==="left"?"←":key==="right"?"→":"↑";
+  if(i<rhythmIndex){
+   b.style.background="#6dbb91";
+   b.style.color="#102034";
+  }else if(i===rhythmIndex){
+   b.style.background="#e8c77e";
+   b.style.color="#102034";
+  }
+  sequence.appendChild(b);
+ });
+
+ area.appendChild(sequence);
+}
+
+function rhythmInput(key){
+ if(rhythmFinished)return;
+
+ if(key===rhythmSequence[rhythmIndex]){
+  rhythmIndex++;
+
+  if(rhythmIndex>=rhythmSequence.length){
+   rhythmFinished=true;
+   render();
+   setText("BENJHY",
+    "Ufa! Acho que mandei bem nessa! 😎");
+   setButtons([
+    {label:"VER REAÇÃO DA AMANDA",action:showSambaResult}
+   ]);
+   return;
+  }
+
+  showRhythm();
+ }else{
+  rhythmMistakes++;
+  $("message").textContent=
+   "Quase! Tente novamente. Você consegue!";
+
+  if(rhythmMistakes%3===0){
+   $("message").textContent=
+    "Hahaha! Mais uma tentativa, Benjhy!";
+  }
+ }
+}
+
+function showSambaResult(){
+ scene="samba";
+ render();
+ setText("AMANDA",
+ "Hahaha! Gostei da apresentação! 😂");
+ setButtons([
+  {label:"E AGORA?",action:showFinal}
+ ]);
+}
+
+function showFinal(){
+ scene="final";
+ updateHeader("MISSION COMPLETED","05 / 05");
+ render();
+ setText("JANUARY.exe",
+ "Benjhy finalmente chegou ao Rio. Amanda cumpriu sua promessa. E essa aventura está só começando!");
+ setButtons([
+  {label:"JOGAR NOVAMENTE ↻",action:showIntro}
+ ]);
+}
+
+function animate(){
+ animationFrame++;
+ if(scene==="intro"||scene==="flight"){
+  render();
+ }
+ requestAnimationFrame(animate);
+}
+
+showIntro();
+animate();
 </script>
 </body>
 </html>
