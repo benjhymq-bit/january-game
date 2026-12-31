@@ -179,6 +179,14 @@ button:disabled {
   display: none !important;
 }
 
+.dance-key {
+  background: linear-gradient(180deg, #8c4de8, #6427bd) !important;
+  border: 2px solid #d9c0ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #40177f, 0 0 14px rgba(153,94,235,.35);
+}
+.dance-key:active { transform: translateY(2px); }
+
 @media (max-width: 480px) {
   body {
     padding: 8px;
@@ -234,9 +242,9 @@ button:disabled {
   </div>
 
   <div id="danceControls" class="controls hidden">
-    <button class="dark" id="danceLeft">←</button>
-    <button class="dark" id="danceJump">↑</button>
-    <button class="dark" id="danceRight">→</button>
+    <button class="dance-key" id="danceLeft">←</button>
+    <button class="dance-key" id="danceJump">↑</button>
+    <button class="dance-key" id="danceRight">→</button>
   </div>
 
   <div class="panel">
@@ -277,6 +285,7 @@ let lastTime = 0;
 let planeX = -160;
 let danceIndex = 0;
 let danceCelebration = false;
+let quizCorrect = false;
 
 const keys = {
   left: false,
@@ -319,8 +328,16 @@ function drawPickup(item) {
   const x=item.x, y=item.y;
   ctx.save();
   ctx.lineWidth=2.2; ctx.strokeStyle="#4c3828"; ctx.lineJoin="round";
-  ctx.fillStyle="rgba(255,231,150,.22)";
-  ctx.beginPath(); ctx.arc(x,y,25+Math.sin(animationFrame*.08)*2,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(255,231,150,.34)";
+  ctx.shadowColor="#fff1a8"; ctx.shadowBlur=22;
+  ctx.beginPath(); ctx.arc(x,y,29+Math.sin(animationFrame*.08)*3,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  for(let k=0;k<4;k++){
+    const a=animationFrame*.035+k*Math.PI/2;
+    const sx=x+Math.cos(a)*31, sy=y+Math.sin(a)*31;
+    ctx.fillStyle="rgba(255,247,190,.9)";
+    ctx.beginPath(); ctx.arc(sx,sy,2.3,0,Math.PI*2); ctx.fill();
+  }
 
   if (item.id==="drink") {
     // Copo de limonada gaseificada, sem álcool.
@@ -333,28 +350,64 @@ function drawPickup(item) {
     ctx.fillStyle="#a9ce68"; ctx.beginPath(); ctx.ellipse(x,y,9,15,-.25,0,Math.PI*2); ctx.fill();
     ctx.fillStyle="#8a542e"; ctx.beginPath(); ctx.arc(x+1,y+6,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
   } else {
-    // Lhama alpaca fofa: lã creme ondulada, focinho branco e patinhas curtas.
-    ctx.fillStyle="#f3e4c8"; ctx.strokeStyle="#4c3828"; ctx.lineWidth=2.4;
-    ctx.beginPath(); ctx.ellipse(x-1,y+8,15,11,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.roundRect(x-11,y-7,9,27,5); ctx.fill(); ctx.stroke();
-    // Cabeça grande e macia.
-    ctx.beginPath(); ctx.ellipse(x-6,y-17,12,13,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    // Ondulações de lã no topo.
-    for (let k=0;k<5;k++) {
-      ctx.beginPath(); ctx.arc(x-15+k*4.5,y-27+(k%2)*2,5.2,Math.PI,Math.PI*2); ctx.fill(); ctx.stroke();
-    }
-    // Orelhas.
-    ctx.beginPath(); ctx.moveTo(x-15,y-24); ctx.quadraticCurveTo(x-21,y-40,x-11,y-31); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x-3,y-26); ctx.quadraticCurveTo(x+2,y-43,x+3,y-29); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Focinho claro, ojos y sonrisa.
-    ctx.fillStyle="#fffaf0"; ctx.beginPath(); ctx.ellipse(x-4,y-14,7,6,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle="#382d27"; ctx.beginPath(); ctx.arc(x-9,y-19,1.4,0,Math.PI*2); ctx.arc(x-2,y-19,1.4,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x-6,y-14); ctx.lineTo(x-4,y-12); ctx.lineTo(x-2,y-14); ctx.stroke();
-    // Patas curtas.
-    ctx.strokeStyle="#4c3828"; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.moveTo(x-10,y+16); ctx.lineTo(x-11,y+24); ctx.moveTo(x+5,y+16); ctx.lineTo(x+6,y+24); ctx.stroke();
-    // Cauda redondinha.
-    ctx.fillStyle="#f3e4c8"; ctx.beginPath(); ctx.arc(x+14,y+2,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    // Lhama em silhueta branca com contorno preto grosso, baseada na imagem enviada.
+    ctx.save();
+    ctx.translate(x-2, y-2);
+    ctx.scale(.78,.78);
+    ctx.lineJoin="round"; ctx.lineCap="round";
+    ctx.strokeStyle="#111111"; ctx.lineWidth=7;
+    ctx.fillStyle="#fff";
+    // Pernas e corpo em uma única silhueta ondulada.
+    ctx.beginPath();
+    ctx.moveTo(-27,13);
+    ctx.lineTo(-25,48); ctx.lineTo(-18,48); ctx.lineTo(-14,17);
+    ctx.quadraticCurveTo(-7,24,1,18);
+    ctx.lineTo(5,48); ctx.lineTo(13,48); ctx.lineTo(16,15);
+    ctx.quadraticCurveTo(29,13,30,2);
+    ctx.quadraticCurveTo(36,-5,34,-16);
+    ctx.lineTo(34,-40);
+    ctx.quadraticCurveTo(34,-47,40,-48);
+    ctx.quadraticCurveTo(48,-49,54,-43);
+    ctx.quadraticCurveTo(66,-38,66,-29);
+    ctx.quadraticCurveTo(67,-21,57,-20);
+    ctx.lineTo(42,-20);
+    ctx.quadraticCurveTo(39,-14,40,-5);
+    ctx.lineTo(40,7);
+    ctx.quadraticCurveTo(39,19,28,22);
+    ctx.quadraticCurveTo(21,31,11,27);
+    ctx.quadraticCurveTo(2,34,-7,27);
+    ctx.quadraticCurveTo(-17,35,-25,26);
+    ctx.quadraticCurveTo(-39,29,-43,17);
+    ctx.quadraticCurveTo(-47,5,-37,-1);
+    ctx.quadraticCurveTo(-32,-9,-21,-5);
+    ctx.quadraticCurveTo(-12,-10,-4,-4);
+    ctx.quadraticCurveTo(5,-11,13,-4);
+    ctx.quadraticCurveTo(20,-10,28,-4);
+    ctx.lineTo(30,-17);
+    ctx.quadraticCurveTo(22,-25,29,-32);
+    ctx.quadraticCurveTo(24,-41,32,-47);
+    ctx.lineTo(32,-67);
+    ctx.quadraticCurveTo(32,-81,39,-86);
+    ctx.quadraticCurveTo(45,-90,44,-78);
+    ctx.lineTo(42,-54);
+    ctx.quadraticCurveTo(49,-65,53,-83);
+    ctx.quadraticCurveTo(57,-93,61,-84);
+    ctx.lineTo(57,-53);
+    ctx.quadraticCurveTo(67,-50,75,-41);
+    ctx.quadraticCurveTo(87,-34,88,-25);
+    ctx.quadraticCurveTo(89,-16,78,-16);
+    ctx.lineTo(59,-17);
+    ctx.quadraticCurveTo(56,-5,56,10);
+    ctx.quadraticCurveTo(57,24,45,29);
+    ctx.quadraticCurveTo(38,36,28,32);
+    ctx.lineTo(25,49); ctx.lineTo(33,49);
+    ctx.fill(); ctx.stroke();
+    // Ojo, nariz y boca simples, como no desenho de referência.
+    ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(59,-39,3.6,0,Math.PI*2); ctx.fill();
+    ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(82,-25); ctx.quadraticCurveTo(86,-22,81,-20); ctx.stroke();
+    // Reforço das duas pernas visíveis.
+    ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(-22,25); ctx.lineTo(-24,50); ctx.moveTo(14,25); ctx.lineTo(16,50); ctx.stroke();
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -541,19 +594,19 @@ function drawPlane(x, y, scale = 1) {
   ctx.scale(scale, scale);
 
   // Fuselagem.
-  rect(0, 15, 150, 24, "#f5f5f0");
-  rect(15, 10, 110, 8, "#d9e0e4");
+  rect(0, 15, 150, 24, "#8d969f");
+  rect(15, 10, 110, 8, "#68737e");
 
   // Nariz.
-  rect(150, 20, 18, 14, "#f5f5f0");
+  rect(150, 20, 18, 14, "#8d969f");
 
   // Asas.
-  rect(48, 0, 55, 18, "#d3dce2");
-  rect(55, 39, 50, 15, "#c3cdd4");
+  rect(48, 0, 55, 18, "#77828d");
+  rect(55, 39, 50, 15, "#65717c");
 
   // Cauda.
-  rect(10, 3, 20, 20, "#dcb96e");
-  rect(10, 0, 15, 18, "#e8c77e");
+  rect(10, 3, 20, 20, "#5c6874");
+  rect(10, 0, 15, 18, "#89939d");
 
   // Janelas.
   for (let i = 0; i < 7; i++) {
@@ -647,9 +700,12 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
     ctx.fillStyle="#0e4f91"; ctx.fillRect(12,44,5,27); ctx.fillRect(23,44,5,27); ctx.fillRect(32,44,4,27); ctx.restore();
     ctx.fillStyle="#1769b0";
   } else {
+    // Amanda usa uma camiseta rosa uniforme, sem áreas marrons.
     ctx.save(); ctx.beginPath(); ctx.roundRect(9,45,26,24,5); ctx.clip();
-    ctx.fillStyle="#17191e"; ctx.fillRect(8,53,28,5); ctx.fillStyle="#c52d38"; ctx.fillRect(8,60,28,4); ctx.restore();
-    ctx.fillStyle="#17191e";
+    ctx.fillStyle="#f28fbd"; ctx.fillRect(8,44,30,28);
+    ctx.fillStyle="#ffb4d2"; ctx.fillRect(10,46,5,20);
+    ctx.restore();
+    ctx.fillStyle="#f28fbd";
   }
   ctx.beginPath(); ctx.roundRect(4,48,8,15,3); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.roundRect(32,48,8,15,3); ctx.fill(); ctx.stroke();
@@ -681,9 +737,9 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.fillStyle="#292c35"; ctx.beginPath(); ctx.arc(17,30,1.7,0,Math.PI*2); ctx.arc(28,30,1.7,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle="#9b5e4c"; ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(21,35); ctx.lineTo(24,35); ctx.stroke();
   if (ben) {
-    // Benjhy não usa óculos: apenas barba e olhos sem armação.
-    ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(12,36); ctx.quadraticCurveTo(22,42,33,35); ctx.lineTo(31,43); ctx.quadraticCurveTo(22,49,14,42); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(22,39,4,0,Math.PI); ctx.fill();
+    // Benjhy sem barba e sem óculos: rosto limpo e olhos simples.
+    ctx.strokeStyle="#9b5e4c"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(16,39); ctx.quadraticCurveTo(22,43,28,39); ctx.stroke();
   } else {
     // óculos grandes castanho-claros e translúcidos, como na nova referência.
     ctx.strokeStyle="#8a604c"; ctx.lineWidth=2.1; ctx.fillStyle="rgba(224,190,163,.28)";
@@ -731,9 +787,12 @@ function drawAmandaGame1Original(x, y, kind, dancing = false, sitting = false) {
     ctx.fillStyle="#0e4f91"; ctx.fillRect(12,44,5,27); ctx.fillRect(23,44,5,27); ctx.fillRect(32,44,4,27); ctx.restore();
     ctx.fillStyle="#1769b0";
   } else {
+    // Amanda usa uma camiseta rosa uniforme, sem áreas marrons.
     ctx.save(); ctx.beginPath(); ctx.roundRect(9,45,26,24,5); ctx.clip();
-    ctx.fillStyle="#17191e"; ctx.fillRect(8,53,28,5); ctx.fillStyle="#c52d38"; ctx.fillRect(8,60,28,4); ctx.restore();
-    ctx.fillStyle="#17191e";
+    ctx.fillStyle="#f28fbd"; ctx.fillRect(8,44,30,28);
+    ctx.fillStyle="#ffb4d2"; ctx.fillRect(10,46,5,20);
+    ctx.restore();
+    ctx.fillStyle="#f28fbd";
   }
   ctx.beginPath(); ctx.roundRect(4,48,8,15,3); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.roundRect(32,48,8,15,3); ctx.fill(); ctx.stroke();
@@ -758,9 +817,9 @@ function drawAmandaGame1Original(x, y, kind, dancing = false, sitting = false) {
   ctx.fillStyle="#292c35"; ctx.beginPath(); ctx.arc(17,30,1.7,0,Math.PI*2); ctx.arc(28,30,1.7,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle="#9b5e4c"; ctx.beginPath(); ctx.moveTo(22,30); ctx.lineTo(21,35); ctx.lineTo(24,35); ctx.stroke();
   if (ben) {
-    // Benjhy não usa óculos: apenas barba e olhos sem armação.
-    ctx.fillStyle="#49343a"; ctx.beginPath(); ctx.moveTo(12,36); ctx.quadraticCurveTo(22,42,33,35); ctx.lineTo(31,43); ctx.quadraticCurveTo(22,49,14,42); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(22,39,4,0,Math.PI); ctx.fill();
+    // Benjhy sem barba e sem óculos: rosto limpo e olhos simples.
+    ctx.strokeStyle="#9b5e4c"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(16,39); ctx.quadraticCurveTo(22,43,28,39); ctx.stroke();
   } else {
     // lentes grandes, rasgo distintivo
     ctx.strokeStyle="#17191e"; ctx.lineWidth=2.4; ctx.fillStyle="rgba(220,242,250,.30)";
@@ -830,7 +889,9 @@ function drawPlatform() {
   drawFloor();
 
   obstacles.forEach((o, i) => {
-    ctx.lineWidth=3; ctx.strokeStyle="#263846";
+    ctx.save();
+    ctx.globalAlpha = 0.38;
+    ctx.lineWidth=2; ctx.strokeStyle="#52616b";
     if (o.type==="suitcase") {
       ctx.fillStyle="#bd7358"; ctx.beginPath(); ctx.roundRect(o.x,o.y-7,o.w,o.h+7,8); ctx.fill(); ctx.stroke();
       ctx.strokeStyle="#f4d59c"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(o.x+15,o.y-7); ctx.lineTo(o.x+15,o.y-13); ctx.lineTo(o.x+31,o.y-13); ctx.lineTo(o.x+31,o.y-7); ctx.stroke();
@@ -849,6 +910,7 @@ function drawPlatform() {
       ctx.fillStyle="#e4a94f"; ctx.beginPath(); ctx.moveTo(o.x+o.w/2,o.y-8); ctx.lineTo(o.x+o.w,o.y+o.h); ctx.lineTo(o.x,o.y+o.h); ctx.closePath(); ctx.fill(); ctx.stroke();
       rect(o.x+8,o.y+o.h-8,o.w-16,4,"#fff1ce");
     }
+    ctx.restore();
   });
 
   pickups.forEach(drawPickup);
@@ -879,18 +941,25 @@ function drawAirportWelcome() {
   const quizMotion = scene === "quiz" ? Math.sin(animationFrame*.12)*5 : 0;
   drawVNAmanda(445, 145 + quizMotion, 1.05, "smile");
 
-  if (scene === "quiz") {
-    // Pequenos corações flutuam ao lado de Amanda após a resposta correta.
+  if (scene === "quiz" && !quizCorrect) {
+    // Amanda pensa na resposta: interrogações em vez de corações.
     for (let i=0;i<3;i++) {
-      const hx=520+i*17;
-      const hy=210 - ((animationFrame*0.8+i*17)%55);
-      ctx.fillStyle = i===1 ? "#f18aaa" : "#ef6f91";
-      ctx.font = "bold 20px Arial";
-      ctx.textAlign = "center";
-      ctx.fillText("♥",hx,hy);
+      const hx=520+i*19;
+      const hy=210 - ((animationFrame*0.55+i*17)%48);
+      ctx.fillStyle="#fff4d8";
+      ctx.font="bold 24px Arial"; ctx.textAlign="center";
+      ctx.fillText("?",hx,hy);
     }
-    ctx.fillStyle="rgba(255,245,226,.85)";
-    ctx.beginPath(); ctx.arc(445+quizMotion,260,4+Math.sin(animationFrame*.2)*1.5,0,Math.PI*2); ctx.fill();
+  } else if (scene === "quiz" && quizCorrect) {
+    // Confetes celebram a resposta certa.
+    const confettiColors=["#ffd166","#ef476f","#06d6a0","#70d6ff","#c77dff"];
+    for(let i=0;i<34;i++){
+      const x=(i*67+animationFrame*(.7+(i%4)*.18))%800;
+      const y=(i*37+animationFrame*(1.1+(i%3)*.2))%270;
+      ctx.save(); ctx.translate(x,y); ctx.rotate(animationFrame*.04+i);
+      ctx.fillStyle=confettiColors[i%confettiColors.length];
+      ctx.fillRect(-3,-5,6,10); ctx.restore();
+    }
   }
 
   vnRound(245, 105, 310, 42, 12, "rgba(28,35,53,.82)", "#f0d99e", 2);
@@ -1014,19 +1083,21 @@ function drawDance() {
     return;
   }
 
-  text("MOSTRE SEU SAMBA!",400,42,27,"#ffe6a7");
-  text("SIGA A SEQUÊNCIA",400,72,12,"#fff");
+  text("MOSTRE SEU SAMBA!",400,38,25,"#ffe6a7");
+  text("SIGA A SEQUÊNCIA",400,64,11,"#fff");
+  text(`PASSOS: ${danceIndex} / ${danceSequence.length}`,400,267,13,"#ffe6a7");
+  // Personagens ficam na faixa central; a sequência visual passa para a parte inferior.
+  drawBenjhy(300,175); drawAmanda(455,175);
   const boxWidth=62,gap=12,totalWidth=danceArrows.length*boxWidth+(danceArrows.length-1)*gap,startX=(W-totalWidth)/2;
   danceArrows.forEach((arrow,i)=>{
-    const x=startX+i*(boxWidth+gap),y=100;
-    let fill="#354762",border="#e8c77e",arrowColor="#fff";
-    if(i<danceIndex){fill="#4c966f";border="#a9f1b9";}
-    else if(i===danceIndex&&danceIndex<danceSequence.length){fill="#f0d99e";border="#fff";arrowColor="#202b3b";}
-    rect(x,y,boxWidth,65,fill); ctx.strokeStyle=border; ctx.lineWidth=3; ctx.strokeRect(x,y,boxWidth,65);
-    text(arrow,x+boxWidth/2,y+44,36,arrowColor); text(danceLabels[i],x+boxWidth/2,y+81,9,"#fff");
+    const x=startX+i*(boxWidth+gap),y=286;
+    let fill="#38275b",border="#c9a8ff",arrowColor="#fff";
+    if(i<danceIndex){fill="#6c42a5";border="#e4d4ff";}
+    else if(i===danceIndex&&danceIndex<danceSequence.length){fill="#8c4de8";border="#ffffff";}
+    rect(x,y,boxWidth,54,fill); ctx.strokeStyle=border; ctx.lineWidth=2.5; ctx.strokeRect(x,y,boxWidth,54);
+    text(arrow,x+boxWidth/2,y+38,32,arrowColor);
+    text(danceLabels[i],x+boxWidth/2,y+68,9,"#fff");
   });
-  text(`PASSOS: ${danceIndex} / ${danceSequence.length}`,400,220,15,"#ffe6a7");
-  drawBenjhy(300,270); drawAmanda(455,270);
 }
 
 
@@ -1074,33 +1145,80 @@ function drawFinal() {
   ctx.lineWidth=6;
   for(let i=0;i<6;i++){const a=-2.8+i*.58;ctx.beginPath();ctx.moveTo(730,188);ctx.quadraticCurveTo(730+Math.cos(a)*42,155+Math.sin(a)*25,730+Math.cos(a)*82,175+Math.sin(a)*45);ctx.stroke();}
 
-  // Dois copos de limonada com limão, sem álcool: brinde visual.
-  const clink=Math.sin(animationFrame*.09)*5;
+  // Brinde com duas mãos detalhadas segurando bebidas cítricas sem álcool.
+  const clink=Math.sin(animationFrame*.09)*4;
   ctx.save();
   ctx.translate(0,clink);
-  // Braço esquerdo e mão.
-  ctx.strokeStyle="#d99a76"; ctx.lineWidth=18; ctx.lineCap="round";
-  ctx.beginPath(); ctx.moveTo(65,380); ctx.quadraticCurveTo(160,340,325,300); ctx.stroke();
-  // Braço direito e mão.
-  ctx.strokeStyle="#efb99b"; ctx.beginPath(); ctx.moveTo(735,380); ctx.quadraticCurveTo(640,340,475,300); ctx.stroke();
 
-  // Copo esquerdo.
+  // Antebraço esquerdo, palma e dedos envolvendo o copo.
+  ctx.fillStyle="#d99a76"; ctx.strokeStyle="#8e5948"; ctx.lineWidth=3; ctx.lineJoin="round";
+  ctx.beginPath();
+  ctx.moveTo(18,424); ctx.quadraticCurveTo(65,385,185,344);
+  ctx.quadraticCurveTo(245,320,294,286);
+  ctx.lineTo(316,298); ctx.quadraticCurveTo(279,337,220,365);
+  ctx.lineTo(91,431); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Polegar e dedos visíveis na lateral do copo.
+  ctx.beginPath();
+  ctx.moveTo(280,301); ctx.quadraticCurveTo(293,278,312,277);
+  ctx.quadraticCurveTo(327,279,326,292);
+  ctx.quadraticCurveTo(319,302,307,301);
+  ctx.quadraticCurveTo(322,303,319,316);
+  ctx.quadraticCurveTo(313,326,300,317);
+  ctx.lineTo(283,312); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(294,316); ctx.quadraticCurveTo(309,322,305,334);
+  ctx.quadraticCurveTo(297,342,284,330); ctx.stroke();
+
+  // Antebraço direito, palma e dedos.
+  ctx.fillStyle="#efb99b"; ctx.strokeStyle="#a46f5b";
+  ctx.beginPath();
+  ctx.moveTo(782,424); ctx.quadraticCurveTo(735,385,615,344);
+  ctx.quadraticCurveTo(555,320,506,286);
+  ctx.lineTo(484,298); ctx.quadraticCurveTo(521,337,580,365);
+  ctx.lineTo(709,431); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(520,301); ctx.quadraticCurveTo(507,278,488,277);
+  ctx.quadraticCurveTo(473,279,474,292);
+  ctx.quadraticCurveTo(481,302,493,301);
+  ctx.quadraticCurveTo(478,303,481,316);
+  ctx.quadraticCurveTo(487,326,500,317);
+  ctx.lineTo(517,312); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(506,316); ctx.quadraticCurveTo(491,322,495,334);
+  ctx.quadraticCurveTo(503,342,516,330); ctx.stroke();
+  // Linhas sutis das juntas dos dedos e pregas das palmas.
+  ctx.lineWidth=2; ctx.strokeStyle="rgba(104,61,49,.62)";
+  ctx.beginPath();
+  ctx.moveTo(290,294); ctx.quadraticCurveTo(299,299,307,296);
+  ctx.moveTo(286,305); ctx.quadraticCurveTo(296,312,304,308);
+  ctx.moveTo(510,294); ctx.quadraticCurveTo(501,299,493,296);
+  ctx.moveTo(514,305); ctx.quadraticCurveTo(504,312,496,308);
+  ctx.stroke();
+
+  // Copas de vidro com bebida cítrica, gelo e rodelas de limão.
   ctx.save(); ctx.translate(326,270); ctx.rotate(-.20+Math.sin(animationFrame*.09)*.025);
-  ctx.fillStyle="rgba(255,255,255,.42)"; ctx.strokeStyle="#fff5df"; ctx.lineWidth=3;
+  ctx.fillStyle="rgba(255,255,255,.52)"; ctx.strokeStyle="#fff5df"; ctx.lineWidth=3;
   ctx.beginPath(); ctx.moveTo(-22,-36); ctx.lineTo(22,-36); ctx.lineTo(15,22); ctx.lineTo(-15,22); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#d9d96c"; ctx.fillRect(-17,-10,34,28);
   ctx.fillStyle="#c5e47c"; ctx.beginPath(); ctx.arc(15,-37,10,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fillRect(-10,-3,7,7); ctx.fillRect(2,5,6,6);
   ctx.restore();
 
-  // Copo direito.
   ctx.save(); ctx.translate(474,270); ctx.rotate(.20-Math.sin(animationFrame*.09)*.025);
-  ctx.fillStyle="rgba(255,255,255,.42)"; ctx.strokeStyle="#fff5df"; ctx.lineWidth=3;
+  ctx.fillStyle="rgba(255,255,255,.52)"; ctx.strokeStyle="#fff5df"; ctx.lineWidth=3;
   ctx.beginPath(); ctx.moveTo(-22,-36); ctx.lineTo(22,-36); ctx.lineTo(15,22); ctx.lineTo(-15,22); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#d9d96c"; ctx.fillRect(-17,-10,34,28);
   ctx.fillStyle="#c5e47c"; ctx.beginPath(); ctx.arc(-15,-37,10,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fillRect(-10,-3,7,7); ctx.fillRect(2,5,6,6);
   ctx.restore();
-  // Pequeno brilho no encontro dos copos.
-  ctx.fillStyle="#fff1ba"; ctx.font="bold 24px Arial"; ctx.textAlign="center"; ctx.fillText("✦",400,229+Math.sin(animationFrame*.1)*5);
+
+  // Dedos de agarre superpuestos sobre el vidro para que las manos se lean claramente.
+  ctx.strokeStyle="#8e5948"; ctx.lineWidth=8; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(301,285); ctx.quadraticCurveTo(309,291,318,288);
+  ctx.moveTo(499,285); ctx.quadraticCurveTo(491,291,482,288); ctx.stroke();
+  // Chispa en el choque de las copas.
+  ctx.fillStyle="#fff1ba"; ctx.font="bold 25px Arial"; ctx.textAlign="center";
+  ctx.fillText("✦",400,229+Math.sin(animationFrame*.1)*5);
   ctx.restore();
 
   vnRound(295,25,210,42,12,"rgba(43,48,67,.72)","#ffe2a4",2);
@@ -1162,9 +1280,8 @@ function drawIntro() {
   rect(83, 93, 634, 4, "#e8c77e");
   rect(83, 333, 634, 4, "#e8c77e");
 
-  text("JANUARY.exe", 400, 175, 45, "#f0d99e");
   text("A VISUAL NOVEL ADVENTURE", 400, 215, 18, "#fff");
-  text("LIMA  →  RIO DE JANEIRO", 400, 270, 22, "#f0d99e");
+  text("PERU  →  BRASIL", 400, 270, 24, "#f0d99e");
   text("24 JAN 2027 · 23:10", 400, 310, 17, "#fff");
 
   drawPlane(planeX, 370, 0.65);
@@ -1180,8 +1297,8 @@ function showIntro() {
   clearControls();
 
   setPanel(
-    "JANUARY.exe",
-    "24 de janeiro de 2027 · 23:10 · Lima. Uma nova aventura está prestes a começar.",
+    "",
+    "24 de janeiro de 2027 · 23:10. Uma nova aventura está prestes a começar.",
     [
       { text: "INICIAR VIAGEM ✈", action: showFlight }
     ]
@@ -1312,6 +1429,7 @@ function updatePlatform() {
 
 function showQuiz() {
   scene = "quiz";
+  quizCorrect = false;
 
   setPanel(
     "UMA PALAVRA ESPECIAL...",
@@ -1352,6 +1470,7 @@ function wrongAnswer() {
 }
 
 function correctAnswer() {
+  quizCorrect = true;
   setPanel(
     "ACERTOU!",
     "Obrigado, bonita! 😄",
@@ -1493,7 +1612,7 @@ function showFinal() {
         action: showIntro
       }
     ],
-    "JANUARY.exe · 2027"
+    "2027"
   );
 
   render();
