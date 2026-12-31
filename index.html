@@ -12,20 +12,48 @@
   padding: 0;
 }
 
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   background: #101522;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 12px;
+  align-items: flex-start;
+  padding: 0;
 }
 
 .game {
   width: min(100%, 900px);
   text-align: center;
+}
+
+.screen {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .game { width: 100vw; max-width: none; }
+  header { padding: 8px 12px 0; margin-bottom: 7px; }
+  .screen {
+    width: 100vw;
+    margin-left: calc((min(100vw, 900px) - 100vw) / 2);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+  canvas {
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 800 / 450;
+  }
+  .panel { margin-left: 8px; margin-right: 8px; }
 }
 
 header {
@@ -282,7 +310,7 @@ const H = 450;
 let scene = "intro";
 let animationFrame = 0;
 let lastTime = 0;
-let planeX = -160;
+let planeX = -180;
 let danceIndex = 0;
 let danceCelebration = false;
 let quizCorrect = false;
@@ -305,19 +333,19 @@ const player = {
 };
 
 const obstacles = [
-  { x: 190, y: 382, w: 46, h: 28, type: "suitcase" },
-  { x: 330, y: 365, w: 54, h: 45, type: "trolley" },
-  { x: 475, y: 377, w: 42, h: 33, type: "plant" },
-  { x: 615, y: 385, w: 32, h: 25, type: "cone" }
+  { x: 215, y: 382, w: 46, h: 28, type: "suitcase" },
+  { x: 385, y: 365, w: 54, h: 45, type: "trolley" },
+  { x: 535, y: 377, w: 42, h: 33, type: "plant" },
+  { x: 675, y: 385, w: 32, h: 25, type: "cone" }
 ];
 
 // Itens colecionáveis do primeiro jogo. A bebida é um mocktail sem álcool.
 const pickups = [
   { id: "drink", x: 155, y: 345, collected: false },
   { id: "avocado", x: 345, y: 345, collected: false },
-  { id: "llama", x: 505, y: 342, collected: false }
+  { id: "feijoada", x: 505, y: 342, collected: false }
 ];
-const pickupNames = { drink: "BEBIDA CÍTRICA", avocado: "PALTA", llama: "LHAMA" };
+const pickupNames = { drink: "BEBIDA CÍTRICA", avocado: "PALTA", feijoada: "FEIJOADA" };
 
 function resetPickups() {
   pickups.forEach(item => item.collected = false);
@@ -350,63 +378,32 @@ function drawPickup(item) {
     ctx.fillStyle="#a9ce68"; ctx.beginPath(); ctx.ellipse(x,y,9,15,-.25,0,Math.PI*2); ctx.fill();
     ctx.fillStyle="#8a542e"; ctx.beginPath(); ctx.arc(x+1,y+6,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
   } else {
-    // Lhama em silhueta branca com contorno preto grosso, baseada na imagem enviada.
+    // Tigela de feijoada brasileira: feijão escuro, carnes e acompanhamentos.
     ctx.save();
-    ctx.translate(x-2, y-2);
-    ctx.scale(.78,.78);
-    ctx.lineJoin="round"; ctx.lineCap="round";
-    ctx.strokeStyle="#111111"; ctx.lineWidth=7;
-    ctx.fillStyle="#fff";
-    // Pernas e corpo em uma única silhueta ondulada.
+    ctx.translate(x, y + 1);
+    // Base e borda da tigela.
+    ctx.fillStyle = "#f3eee4";
+    ctx.strokeStyle = "#4a3025";
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(-27,13);
-    ctx.lineTo(-25,48); ctx.lineTo(-18,48); ctx.lineTo(-14,17);
-    ctx.quadraticCurveTo(-7,24,1,18);
-    ctx.lineTo(5,48); ctx.lineTo(13,48); ctx.lineTo(16,15);
-    ctx.quadraticCurveTo(29,13,30,2);
-    ctx.quadraticCurveTo(36,-5,34,-16);
-    ctx.lineTo(34,-40);
-    ctx.quadraticCurveTo(34,-47,40,-48);
-    ctx.quadraticCurveTo(48,-49,54,-43);
-    ctx.quadraticCurveTo(66,-38,66,-29);
-    ctx.quadraticCurveTo(67,-21,57,-20);
-    ctx.lineTo(42,-20);
-    ctx.quadraticCurveTo(39,-14,40,-5);
-    ctx.lineTo(40,7);
-    ctx.quadraticCurveTo(39,19,28,22);
-    ctx.quadraticCurveTo(21,31,11,27);
-    ctx.quadraticCurveTo(2,34,-7,27);
-    ctx.quadraticCurveTo(-17,35,-25,26);
-    ctx.quadraticCurveTo(-39,29,-43,17);
-    ctx.quadraticCurveTo(-47,5,-37,-1);
-    ctx.quadraticCurveTo(-32,-9,-21,-5);
-    ctx.quadraticCurveTo(-12,-10,-4,-4);
-    ctx.quadraticCurveTo(5,-11,13,-4);
-    ctx.quadraticCurveTo(20,-10,28,-4);
-    ctx.lineTo(30,-17);
-    ctx.quadraticCurveTo(22,-25,29,-32);
-    ctx.quadraticCurveTo(24,-41,32,-47);
-    ctx.lineTo(32,-67);
-    ctx.quadraticCurveTo(32,-81,39,-86);
-    ctx.quadraticCurveTo(45,-90,44,-78);
-    ctx.lineTo(42,-54);
-    ctx.quadraticCurveTo(49,-65,53,-83);
-    ctx.quadraticCurveTo(57,-93,61,-84);
-    ctx.lineTo(57,-53);
-    ctx.quadraticCurveTo(67,-50,75,-41);
-    ctx.quadraticCurveTo(87,-34,88,-25);
-    ctx.quadraticCurveTo(89,-16,78,-16);
-    ctx.lineTo(59,-17);
-    ctx.quadraticCurveTo(56,-5,56,10);
-    ctx.quadraticCurveTo(57,24,45,29);
-    ctx.quadraticCurveTo(38,36,28,32);
-    ctx.lineTo(25,49); ctx.lineTo(33,49);
-    ctx.fill(); ctx.stroke();
-    // Ojo, nariz y boca simples, como no desenho de referência.
-    ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(59,-39,3.6,0,Math.PI*2); ctx.fill();
-    ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(82,-25); ctx.quadraticCurveTo(86,-22,81,-20); ctx.stroke();
-    // Reforço das duas pernas visíveis.
-    ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(-22,25); ctx.lineTo(-24,50); ctx.moveTo(14,25); ctx.lineTo(16,50); ctx.stroke();
+    ctx.moveTo(-23, -8);
+    ctx.quadraticCurveTo(-20, 20, 0, 21);
+    ctx.quadraticCurveTo(20, 20, 23, -8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#5b2d20";
+    ctx.beginPath(); ctx.ellipse(0, -8, 23, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Feijões e pedaços de carne visíveis.
+    const beans = [[-13,-9],[-4,-13],[7,-8],[14,-12],[-7,-3],[5,-2]];
+    beans.forEach((b,i)=>{
+      ctx.fillStyle = i%2 ? "#241711" : "#351d15";
+      ctx.beginPath(); ctx.ellipse(b[0],b[1],4.2,3.1,.25,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = "#a95d35";
+    ctx.fillRect(-12,-17,8,5); ctx.fillRect(5,-17,9,5);
+    ctx.fillStyle = "#6c9a42";
+    ctx.beginPath(); ctx.ellipse(-20,-20,6,3,-.4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#f4d36d";
+    ctx.beginPath(); ctx.arc(19,-22,5,0,Math.PI*2); ctx.fill();
     ctx.restore();
   }
   ctx.restore();
@@ -573,15 +570,52 @@ function drawWavingPeruFlag(x, y, w, h) {
   ctx.stroke();
 }
 
+function drawWavingBrazilFlag(x, y, w, h) {
+  // Bandeira brasileira em tecido ondulante, desenhada em pequenas faixas verticais.
+  ctx.save();
+  for (let i = 0; i < 14; i++) {
+    const px = x + i * (w / 14);
+    const wave = Math.sin(animationFrame * 0.12 + i * 0.48) * (2 + i * 0.18);
+    ctx.fillStyle = "#168447";
+    ctx.fillRect(px, y + wave, w / 14 + 1, h - wave * 0.2);
+  }
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i <= 14; i++) {
+    const px = x + i * (w / 14);
+    const wave = Math.sin(animationFrame * 0.12 + i * 0.48) * (2 + i * 0.18);
+    if (i === 0) ctx.moveTo(px, y + h * .5 + wave);
+    else ctx.lineTo(px, y + h * .5 + wave);
+  }
+  for (let i = 14; i >= 0; i--) {
+    const px = x + i * (w / 14);
+    const wave = Math.sin(animationFrame * 0.12 + i * 0.48) * (2 + i * 0.18);
+    ctx.lineTo(px, y + h * .5 + wave);
+  }
+  ctx.closePath(); ctx.clip();
+  ctx.fillStyle = "#f6d447";
+  ctx.beginPath(); ctx.moveTo(x+w*.5,y+h*.13); ctx.lineTo(x+w*.91,y+h*.5); ctx.lineTo(x+w*.5,y+h*.87); ctx.lineTo(x+w*.09,y+h*.5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#2458a6"; ctx.beginPath(); ctx.arc(x+w*.5,y+h*.5,w*.14,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(25,35,35,.55)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w,y); ctx.stroke();
+  ctx.restore();
+}
+
 function drawWelcomeSign() {
+  // A faixa balança suavemente para parecer segurada e movimentada no aeroporto.
+  const bob = Math.sin(animationFrame * 0.075) * 3;
+  ctx.save();
+  ctx.translate(0, bob);
+  ctx.rotate(Math.sin(animationFrame * 0.055) * 0.012);
   rect(515, 155, 225, 78, "#f8e8bd");
   rect(525, 165, 205, 58, "#a62f43");
-
   text("BEM-VINDO", 627, 190, 19, "#fff");
   text("BENZINHO!", 627, 213, 20, "#fff");
+  ctx.restore();
 
-  // Bandeira peruana tremulando suavemente.
-  drawWavingPeruFlag(744, 168, 42, 55);
+  // Bandeira peruana tremulando ao lado da faixa.
+  drawWavingPeruFlag(744, 168 + bob, 42, 55);
 }
 
 // --------------------------------------------------
@@ -592,27 +626,52 @@ function drawPlane(x, y, scale = 1) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
 
-  // Fuselagem.
-  rect(0, 15, 150, 24, "#8d969f");
-  rect(15, 10, 110, 8, "#68737e");
+  // Silhueta aerodinâmica, com fuselagem celeste e contorno branco.
+  ctx.fillStyle = "#76c7eb";
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(4, 27);
+  ctx.quadraticCurveTo(12, 17, 34, 17);
+  ctx.lineTo(133, 17);
+  ctx.quadraticCurveTo(151, 17, 165, 27);
+  ctx.quadraticCurveTo(151, 37, 133, 37);
+  ctx.lineTo(34, 37);
+  ctx.quadraticCurveTo(12, 37, 4, 27);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Nariz.
-  rect(150, 20, 18, 14, "#8d969f");
+  // Asa principal com pontas suavizadas.
+  ctx.fillStyle = "#58add8";
+  ctx.beginPath();
+  ctx.moveTo(66, 22); ctx.lineTo(91, -4);
+  ctx.quadraticCurveTo(96, -9, 104, -7);
+  ctx.lineTo(91, 24); ctx.lineTo(91, 31);
+  ctx.lineTo(108, 57); ctx.quadraticCurveTo(101, 61, 94, 55);
+  ctx.lineTo(66, 34); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Asas.
-  rect(48, 0, 55, 18, "#77828d");
-  rect(55, 39, 50, 15, "#65717c");
+  // Estabilizador traseiro e deriva vertical.
+  ctx.beginPath();
+  ctx.moveTo(20, 23); ctx.lineTo(5, 7);
+  ctx.quadraticCurveTo(2, 3, 8, 3);
+  ctx.lineTo(36, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(24, 20); ctx.lineTo(18, 3);
+  ctx.quadraticCurveTo(17, -1, 23, 0);
+  ctx.lineTo(40, 21); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Cauda.
-  rect(10, 3, 20, 20, "#5c6874");
-  rect(10, 0, 15, 18, "#89939d");
-
-  // Janelas.
+  // Janelas e cabine do piloto.
+  ctx.fillStyle = "#eaf8ff";
+  ctx.strokeStyle = "#397fa8";
+  ctx.lineWidth = 1.2;
   for (let i = 0; i < 7; i++) {
-    rect(45 + i * 13, 21, 6, 6, "#6ca2c2");
+    ctx.beginPath(); ctx.roundRect(48 + i * 12, 22, 7, 5, 2); ctx.fill(); ctx.stroke();
   }
-
+  ctx.fillStyle = "#dff5ff";
+  ctx.beginPath(); ctx.moveTo(140, 21); ctx.quadraticCurveTo(151, 22, 158, 27);
+  ctx.quadraticCurveTo(151, 32, 140, 33); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
 
@@ -890,7 +949,7 @@ function drawPlatform() {
 
   obstacles.forEach((o, i) => {
     ctx.save();
-    ctx.globalAlpha = 0.38;
+    ctx.globalAlpha = 0.58;
     ctx.lineWidth=2; ctx.strokeStyle="#52616b";
     if (o.type==="suitcase") {
       ctx.fillStyle="#bd7358"; ctx.beginPath(); ctx.roundRect(o.x,o.y-7,o.w,o.h+7,8); ctx.fill(); ctx.stroke();
@@ -916,9 +975,7 @@ function drawPlatform() {
   pickups.forEach(drawPickup);
   const found = pickups.filter(item => item.collected).length;
   text(`ITENS: ${found}/3`, 690, 78, 12, "#ffe6a7");
-  text("BEBIDA · PALTA · LHAMA", 400, 78, 10, "#fff");
-
-  drawWelcomeSign();
+  text("BEBIDA · PALTA · FEIJOADA", 400, 78, 10, "#fff");
 
   // Benjhy espera al otro lado.
   drawBenjhy(710, 330);
@@ -1274,17 +1331,19 @@ function drawIntro() {
   backgroundGradient("#4d6077", "#28364e");
   drawStars();
 
-  rect(75, 85, 650, 260, "#354762");
-  rect(83, 93, 634, 244, "#263a53");
+  // Duas bandeiras tremulando no topo da composição.
+  drawWavingPeruFlag(270, 88, 92, 58);
+  drawWavingBrazilFlag(438, 88, 92, 58);
 
-  rect(83, 93, 634, 4, "#e8c77e");
-  rect(83, 333, 634, 4, "#e8c77e");
+  // Composição central ampliada; o nome JANUARY.exe permanece apenas no cabeçalho.
+  rect(75, 175, 650, 190, "#354762");
+  rect(83, 183, 634, 174, "#263a53");
+  rect(83, 183, 634, 4, "#e8c77e");
+  rect(83, 353, 634, 4, "#e8c77e");
 
-  text("A VISUAL NOVEL ADVENTURE", 400, 215, 18, "#fff");
-  text("PERU  →  BRASIL", 400, 270, 24, "#f0d99e");
-  text("24 JAN 2027 · 23:10", 400, 310, 17, "#fff");
-
-  drawPlane(planeX, 370, 0.65);
+  text("PERU  →  BRASIL", 400, 265, 36, "#f0d99e");
+  text("24 JAN 2027 · 23:10", 400, 315, 19, "#fff");
+  drawPlane(planeX, 385, 0.72);
 }
 
 // --------------------------------------------------
@@ -1293,7 +1352,7 @@ function drawIntro() {
 
 function showIntro() {
   scene = "intro";
-  planeX = -160;
+  planeX = -180;
   clearControls();
 
   setPanel(
@@ -1309,7 +1368,7 @@ function showIntro() {
 
 function showFlight() {
   scene = "flight";
-  planeX = -160;
+  planeX = -180;
 
   setPanel(
     "MODO DE VOO",
