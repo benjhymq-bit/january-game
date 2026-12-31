@@ -3,465 +3,674 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080d1c">
-
-<title>JANUARY.exe</title>
+<title>JANUARY.exe | The Rio Mission</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
+  background: #080d1c;
+  color: #f4dfad;
+  font-family: Arial, sans-serif;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 20px;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #f5f1e8;
-  background:
-    radial-gradient(circle at 50% 35%, #172544 0%, transparent 48%),
-    linear-gradient(145deg, #080d1c, #10182b 55%, #080d1c);
-  overflow-x: hidden;
+  align-items: center;
+  padding: 16px;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .25;
-  background-image:
-    radial-gradient(#ffffff 1px, transparent 1px);
-  background-size: 38px 38px;
-}
-
-.container {
+.game {
   width: 100%;
-  max-width: 440px;
-  position: relative;
-  z-index: 1;
+  max-width: 850px;
 }
 
-.topbar {
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
-  padding: 0 5px;
-  color: #aab6cb;
-  font-size: 11px;
+  margin-bottom: 12px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
-.logo {
-  color: #e9c77c;
-  font-weight: bold;
+.logo { color: #e8c77e; font-weight: bold; }
+.status { color: #79d6a2; }
+
+.panel {
+  border: 1px solid #776b50;
+  background: #101a30;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 15px 50px #0008;
 }
 
-.status {
+.hud {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
+  padding: 5px 3px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #c5c9d4;
 }
 
-.dot {
-  width: 7px;
-  height: 7px;
-  background: #77d6a0;
-  border-radius: 50%;
-  box-shadow: 0 0 9px #77d6a0;
-}
+#counter { color: #e8c77e; font-weight: bold; }
 
-.card {
-  background: rgba(14, 22, 41, .94);
-  border: 1px solid rgba(218, 187, 119, .35);
-  border-radius: 20px;
-  padding: 30px 24px 26px;
-  text-align: center;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, .4);
+.canvas-wrap {
+  position: relative;
   overflow: hidden;
+  border-radius: 8px;
+  background: #16213b;
+  border: 1px solid #34425c;
 }
 
-.eyebrow {
-  color: #d7b66e;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 24px;
-}
-
-.art {
-  min-height: 125px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: clamp(36px, 9vw, 52px);
-  white-space: nowrap;
-  margin-bottom: 18px;
-  animation: float 3s ease-in-out infinite;
-}
-
-h1 {
-  color: #f3dfb0;
-  font-size: 25px;
-  font-weight: 600;
-  margin-bottom: 13px;
-  letter-spacing: .3px;
-}
-
-.description {
-  color: #b7c1d2;
-  font-size: 14px;
-  line-height: 1.8;
-  min-height: 76px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.separator {
-  width: 55px;
-  height: 1px;
-  background: #b89b5e;
-  margin: 22px auto;
-  opacity: .7;
-}
-
-button {
+canvas {
+  display: block;
   width: 100%;
-  min-height: 52px;
-  border: 1px solid #d8b96f;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #e8cc8b, #c4a45e);
-  color: #10182a;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1.3px;
-  cursor: pointer;
-  padding: 14px;
-  transition: transform .2s, filter .2s;
-  -webkit-tap-highlight-color: transparent;
+  height: auto;
+  image-rendering: pixelated;
 }
 
-button:active {
-  transform: scale(.97);
-}
-
-button:hover {
-  filter: brightness(1.1);
-}
-
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  margin-top: 20px;
-}
-
-.options button {
-  color: #e8d9b7;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(216,185,111,.45);
+.message {
+  min-height: 42px;
+  text-align: center;
+  padding: 13px 4px 3px;
   font-size: 13px;
-  letter-spacing: .2px;
-  font-weight: 500;
+  line-height: 1.5;
+  color: #c2cada;
 }
 
-.options button:hover {
-  background: rgba(216,185,111,.13);
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px 3px;
+  gap: 12px;
+  touch-action: none;
+  user-select: none;
 }
 
-.hidden {
-  display: none !important;
+.direction {
+  display: flex;
+  gap: 10px;
 }
+
+.control {
+  width: 62px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid #a78c56;
+  background: #202e48;
+  color: #f3d99e;
+  font-size: 24px;
+  font-weight: bold;
+  touch-action: none;
+  user-select: none;
+}
+
+.control.jump {
+  width: 90px;
+  background: #d9b96e;
+  color: #10182a;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.control:active {
+  transform: scale(.95);
+  background: #354968;
+}
+
+.control.jump:active { background: #f0d38d; }
 
 .footer {
   text-align: center;
-  margin-top: 20px;
-  color: #71809a;
+  color: #65748c;
   font-size: 10px;
   letter-spacing: 2px;
+  margin-top: 15px;
 }
 
-.progress {
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-top: 20px;
+  padding: 22px;
+  background: #050a16dd;
 }
 
-.progress span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #39465d;
-  transition: background .3s;
+.overlay.hidden { display: none; }
+
+.dialog {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px 22px;
+  text-align: center;
+  border: 1px solid #b99b5e;
+  border-radius: 17px;
+  background: #111c32;
+  box-shadow: 0 20px 80px #0009;
 }
 
-.progress span.active {
-  background: #d8b96f;
-  box-shadow: 0 0 7px #d8b96f;
+.dialog .big { font-size: 55px; margin-bottom: 15px; }
+
+.dialog h1 {
+  font-size: 22px;
+  color: #efd69c;
 }
 
-.fade {
-  animation: appear .45s ease both;
+.dialog p {
+  color: #bdc8d8;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 18px 0 22px;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.dialog button {
+  width: 100%;
+  padding: 15px;
+  background: #dfbf77;
+  border: 0;
+  border-radius: 9px;
+  color: #11192a;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@media (max-width: 380px) {
-  .card {
-    padding: 25px 18px;
-  }
-
-  .art {
-    font-size: 65px;
-    min-height: 105px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+@media (max-width: 420px) {
+  body { padding: 10px; }
+  .control { width: 56px; height: 54px; }
+  .control.jump { width: 82px; }
+  .panel { padding: 9px; }
 }
 </style>
 </head>
 
 <body>
 
-<main class="container">
+<main class="game">
 
-  <header class="topbar">
+  <header class="header">
     <span class="logo">JANUARY.exe</span>
-    <span class="status">
-      <span class="dot"></span>
-      SYSTEM ONLINE
-    </span>
+    <span class="status">● SYSTEM ONLINE</span>
   </header>
 
-  <section class="card">
+  <section class="panel">
 
-    <div class="eyebrow" id="eyebrow">
-      A NEW ADVENTURE IS LOADING...
+    <div class="hud">
+      <span>MISSION: FIND AMANDA</span>
+      <span id="counter">MEMÓRIAS: 0 / 3</span>
     </div>
 
-    <div class="art" id="art">✈️</div>
+    <div class="canvas-wrap">
+      <canvas id="game" width="800" height="420"></canvas>
+    </div>
 
-    <h1 id="title">JANUARY.exe</h1>
+    <div class="message" id="message">
+      Encontre as três lembranças pelo caminho!
+    </div>
 
-    <p class="description" id="description">
-      Uma pequena surpresa está esperando por você.
-    </p>
+    <div class="controls">
+      <div class="direction">
+        <button class="control" id="left" aria-label="Esquerda">◀</button>
+        <button class="control" id="right" aria-label="Direita">▶</button>
+      </div>
 
-    <div class="separator"></div>
-
-    <button id="next" type="button">
-      COMEÇAR
-    </button>
-
-    <div id="options" class="options hidden"></div>
-
-    <div class="progress" id="progress">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+      <button class="control jump" id="jump">PULAR ↑</button>
     </div>
 
   </section>
 
   <footer class="footer">
-    MADE FOR A LITTLE JANUARY ADVENTURE · 2027
+    PLAYER 01: BENJHY · DESTINATION: RIO DE JANEIRO
   </footer>
 
 </main>
 
+<div class="overlay" id="startScreen">
+  <div class="dialog">
+    <div class="big">✈️</div>
+    <h1>THE RIO MISSION</h1>
+    <p>
+      Benjhy acabou de chegar ao Rio de Janeiro.
+      Mas ainda falta uma coisa: encontrar Amanda!
+      <br><br>
+      Colete as três lembranças e complete sua missão.
+    </p>
+    <button id="startButton">INICIAR MISSÃO</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endScreen">
+  <div class="dialog">
+    <div class="big">🎉</div>
+    <h1>MISSÃO CONCLUÍDA!</h1>
+    <p>
+      Benjhy encontrou Amanda!
+      <br><br>
+      Amanda: "Até que enfim! Achei que você não vinha!"
+      <br><br>
+      Próxima fase: viver essa aventura de verdade. 🇧🇷
+    </p>
+    <button id="restartButton">JOGAR NOVAMENTE</button>
+  </div>
+</div>
+
 <script>
-const scenes = [
-  {
-    art: "✈️",
-    title: "Modo de voo",
-    description:
-      "Em algum lugar sobre o Brasil... uma nova aventura está prestes a começar.",
-    button: "POUSAR AVIÃO"
-  },
-  {
-    art: "🛬",
-    title: "Chegamos!",
-    description:
-      "Rio de Janeiro! Uma cidade nova, novas experiências... e finalmente, ele chegou.",
-    button: "CONTINUAR"
-  },
-  {
-    art: "🧳",
-    title: "A chegada",
-    description:
-      "Um cara, uma mala e nenhuma ideia do que vem pela frente.",
-    button: "VER QUEM ESTÁ AQUI"
-  },
-  {
-    art: "👦🏻 🤝 👩🏻",
-    title: "Encontro inesperado",
-    description:
-      "— Então... você finalmente chegou!",
-    button: "E AGORA?"
-  }
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const W = 800;
+const H = 420;
+const WORLD = 1900;
+const GROUND = 345;
+
+let player;
+let camera = 0;
+let collected;
+let running = false;
+let completed = false;
+let lastTime = 0;
+
+const keys = {
+  left: false,
+  right: false
+};
+
+const items = [
+  { x: 390, y: 290, icon: "⭐", found: false },
+  { x: 900, y: 290, icon: "💌", found: false },
+  { x: 1370, y: 290, icon: "🌴", found: false }
 ];
 
-let current = -1;
+function resetGame() {
+  player = {
+    x: 65,
+    y: GROUND - 54,
+    w: 30,
+    h: 54,
+    vy: 0,
+    speed: 245,
+    grounded: true,
+    direction: 1
+  };
 
-const art = document.getElementById("art");
-const title = document.getElementById("title");
-const description = document.getElementById("description");
-const next = document.getElementById("next");
-const options = document.getElementById("options");
-const eyebrow = document.getElementById("eyebrow");
+  camera = 0;
+  collected = 0;
+  completed = false;
 
-function updateProgress(index) {
-  document.querySelectorAll("#progress span").forEach((dot, i) => {
-    dot.classList.toggle("active", i <= index);
-  });
+  items.forEach(item => item.found = false);
+
+  updateHUD();
+  draw();
 }
 
-function animateCard() {
-  const card = document.querySelector(".card");
-  card.classList.remove("fade");
-  void card.offsetWidth;
-  card.classList.add("fade");
+function updateHUD() {
+  document.getElementById("counter").textContent =
+    "MEMÓRIAS: " + collected + " / 3";
 }
 
-function showScene(scene) {
-  art.textContent = scene.art;
-  title.textContent = scene.title;
-  description.textContent = scene.description;
-  next.textContent = scene.button;
-
-  eyebrow.textContent = "MISSION IN PROGRESS";
-
-  options.classList.add("hidden");
-  next.classList.remove("hidden");
-
-  updateProgress(current);
-  animateCard();
+function say(text) {
+  document.getElementById("message").textContent = text;
 }
 
-function advance() {
-  current++;
+function startGame() {
+  document.getElementById("startScreen").classList.add("hidden");
+  resetGame();
+  running = true;
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+}
 
-  if (current < scenes.length) {
-    showScene(scenes[current]);
-  } else {
-    showChoices();
+function jump() {
+  if (running && player.grounded) {
+    player.vy = -570;
+    player.grounded = false;
   }
 }
 
-function showChoices() {
-  art.textContent = "🇧🇷";
-  title.textContent = "E agora?";
-  description.textContent =
-    "Qual vai ser a próxima aventura desses dois?";
+function loop(time) {
+  if (!running) return;
 
-  eyebrow.textContent = "CHOOSE YOUR NEXT ADVENTURE";
+  const dt = Math.min((time - lastTime) / 1000, 0.035);
+  lastTime = time;
 
-  next.classList.add("hidden");
-  options.classList.remove("hidden");
-  options.innerHTML = "";
+  update(dt);
+  draw();
 
-  updateProgress(4);
+  if (running) requestAnimationFrame(loop);
+}
 
-  [
-    ["☕", "Conversar um pouco"],
-    ["🎶", "Dançar um pouquinho"],
-    ["🌆", "Explorar a cidade"]
-  ].forEach(([emoji, label]) => {
-    const button = document.createElement("button");
+function update(dt) {
+  let movement = 0;
 
-    button.type = "button";
-    button.textContent = emoji + "  " + label;
+  if (keys.left) movement -= 1;
+  if (keys.right) movement += 1;
 
-    button.addEventListener("click", () => finish(label));
+  player.x += movement * player.speed * dt;
 
-    options.appendChild(button);
+  if (movement !== 0) player.direction = movement;
+
+  player.x = Math.max(0, Math.min(WORLD - player.w, player.x));
+
+  player.vy += 1500 * dt;
+  player.y += player.vy * dt;
+
+  if (player.y + player.h >= GROUND) {
+    player.y = GROUND - player.h;
+    player.vy = 0;
+    player.grounded = true;
+  }
+
+  camera = Math.max(0, Math.min(WORLD - W, player.x - W * 0.35));
+
+  items.forEach(item => {
+    if (item.found) return;
+
+    const dx = (player.x + player.w / 2) - item.x;
+    const dy = (player.y + player.h / 2) - item.y;
+
+    if (Math.hypot(dx, dy) < 48) {
+      item.found = true;
+      collected++;
+      updateHUD();
+
+      const messages = [
+        "Boa! Uma lembrança encontrada!",
+        "Mais uma! Continue explorando!",
+        "Última lembrança encontrada! Amanda está esperando!"
+      ];
+
+      say(messages[collected - 1]);
+    }
   });
 
-  animateCard();
+  if (player.x > 1690 && collected < 3) {
+    say("Amanda está por perto! Ainda faltam " +
+      (3 - collected) + " lembrança(s).");
+    player.x = 1680;
+  }
+
+  if (player.x > 1730 && collected === 3 && !completed) {
+    win();
+  }
 }
 
-function finish(choice) {
-  art.textContent = "✨";
-
-  title.textContent = "Conquista desbloqueada!";
-
-  description.textContent =
-    "Finalmente cheguei ao Brasil! " +
-    "Próximo capítulo: janeiro de 2027. " +
-    "Aventura escolhida: " + choice + ".";
-
-  eyebrow.textContent = "MISSION COMPLETED";
-
-  options.classList.add("hidden");
-  next.classList.remove("hidden");
-
-  next.textContent = "JOGAR NOVAMENTE";
-
-  updateProgress(4);
-  animateCard();
-
-  next.onclick = restart;
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), w, h);
 }
 
-function restart() {
-  current = -1;
-
-  next.onclick = advance;
-
-  art.textContent = "✈️";
-  title.textContent = "JANUARY.exe";
-  description.textContent =
-    "Uma pequena surpresa está esperando por você.";
-
-  eyebrow.textContent = "A NEW ADVENTURE IS LOADING...";
-
-  options.classList.add("hidden");
-  next.classList.remove("hidden");
-  next.textContent = "COMEÇAR";
-
-  updateProgress(-1);
-  animateCard();
+function text(value, x, y, size, color) {
+  ctx.font = size + "px Arial";
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.fillText(value, x, y);
 }
 
-next.addEventListener("click", advance);
+function drawSky() {
+  const gradient = ctx.createLinearGradient(0, 0, 0, H);
+  gradient.addColorStop(0, "#172644");
+  gradient.addColorStop(1, "#526d83");
 
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+
+  // Estrelas
+  for (let i = 0; i < 55; i++) {
+    const x = ((i * 137) % WORLD) - camera * 0.25;
+    const y = 25 + (i * 47) % 145;
+
+    if (x > -5 && x < W + 5) {
+      rect(x, y, 2, 2, "#dce2e9");
+    }
+  }
+
+  // Sol
+  ctx.fillStyle = "#eacb8a";
+  ctx.beginPath();
+  ctx.arc(650 - camera * 0.1, 100, 36, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Montanhas
+  ctx.fillStyle = "#293d50";
+  ctx.beginPath();
+  ctx.moveTo(0, 300);
+  for (let x = 0; x <= W; x += 80) {
+    ctx.lineTo(x, 220 + Math.sin((x + camera * 0.2) * 0.012) * 45);
+  }
+  ctx.lineTo(W, 345);
+  ctx.lineTo(0, 345);
+  ctx.fill();
+
+  // Mar
+  rect(0, 305, W, 40, "#35677c");
+
+  for (let i = 0; i < 20; i++) {
+    let x = (i * 91 - camera * 0.5) % W;
+    if (x < 0) x += W;
+    rect(x, 320 + (i % 3) * 6, 27, 2, "#9cc3c2");
+  }
+}
+
+function drawCity() {
+  // Prédios ao fundo
+  for (let i = 0; i < 28; i++) {
+    const wx = 40 + i * 72;
+    const sx = wx - camera * 0.65;
+    const height = 55 + (i * 31 % 85);
+
+    if (sx > -70 && sx < W + 70) {
+      rect(sx, 345 - height, 45, height, "#27344a");
+
+      for (let j = 0; j < 4; j++) {
+        rect(sx + 8 + (j % 2) * 18,
+          265 - height + j * 19,
+          6, 8, "#d9bd7b");
+      }
+    }
+  }
+
+  // Chão
+  rect(0, GROUND, W, H - GROUND, "#263348");
+  rect(0, GROUND, W, 8, "#d4b36e");
+  rect(0, GROUND + 8, W, 4, "#8e7953");
+
+  for (let i = 0; i < 24; i++) {
+    const sx = i * 100 - camera % 100;
+    rect(sx, 380, 42, 3, "#43536b");
+  }
+}
+
+function drawItem(item) {
+  if (item.found) return;
+
+  const x = item.x - camera;
+  const bob = Math.sin(performance.now() / 260 + item.x) * 5;
+
+  if (x < -30 || x > W + 30) return;
+
+  ctx.save();
+  ctx.shadowColor = "#f5d17b";
+  ctx.shadowBlur = 14;
+  text(item.icon, x, item.y + bob, 27, "#ffffff");
+  ctx.restore();
+}
+
+function drawBenjhy() {
+  const x = player.x - camera;
+  const y = player.y;
+
+  ctx.save();
+  ctx.translate(x + player.w / 2, y);
+  ctx.scale(player.direction, 1);
+
+  // Cabelo
+  rect(-13, 2, 26, 15, "#20202b");
+  rect(-11, -2, 22, 8, "#20202b");
+
+  // Rosto
+  rect(-11, 10, 22, 20, "#e7b88f");
+  rect(-8, 18, 3, 3, "#29202a");
+  rect(5, 18, 3, 3, "#29202a");
+
+  // Camisa
+  rect(-14, 30, 28, 17, "#d8b66d");
+  rect(-16, 34, 5, 13, "#d8b66d");
+  rect(11, 34, 5, 13, "#d8b66d");
+
+  // Calça e pernas
+  rect(-12, 47, 10, 7, "#253653");
+  rect(2, 47, 10, 7, "#253653");
+
+  // Sapatos
+  rect(-14, 52, 12, 5, "#1a1b27");
+  rect(2, 52, 12, 5, "#1a1b27");
+
+  ctx.restore();
+
+  text("BENJHY", x + 15, y - 10, 11, "#f5dfad");
+}
+
+function drawAmanda() {
+  const x = 1780 - camera;
+  const y = GROUND - 56;
+
+  if (x < -50 || x > W + 50) return;
+
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Cabelo
+  rect(-15, 2, 30, 31, "#29212a");
+
+  // Rosto
+  rect(-11, 8, 22, 24, "#e8b992");
+  rect(-7, 17, 3, 3, "#38252a");
+  rect(5, 17, 3, 3, "#38252a");
+
+  // Sorriso
+  rect(-4, 26, 8, 2, "#9a4d4d");
+
+  // Roupa
+  rect(-13, 32, 26, 17, "#b66d86");
+  rect(-10, 49, 8, 7, "#27344a");
+  rect(2, 49, 8, 7, "#27344a");
+
+  ctx.restore();
+
+  text("AMANDA", x, y - 10, 11, "#f5dfad");
+
+  if (collected < 3) {
+    text("???", x, y - 30, 17, "#f5dfad");
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  drawSky();
+  drawCity();
+
+  // Pequenos elementos de cenário
+  for (let i = 0; i < 8; i++) {
+    const x = 180 + i * 250 - camera;
+    if (x > -20 && x < W + 20) {
+      rect(x, 320, 5, 25, "#4a594d");
+      rect(x - 12, 313, 29, 7, "#587b62");
+      rect(x - 8, 304, 20, 8, "#587b62");
+    }
+  }
+
+  items.forEach(drawItem);
+  drawAmanda();
+  drawBenjhy();
+
+  // Indicador de destino
+  if (collected === 3) {
+    const x = 1730 - camera;
+    if (x > 0 && x < W) {
+      text("DESTINO →", x, 265, 13, "#f5dfad");
+    }
+  }
+}
+
+function win() {
+  completed = true;
+  running = false;
+
+  document.getElementById("endScreen").classList.remove("hidden");
+}
+
+function bindHold(id, key) {
+  const button = document.getElementById(id);
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys[key] = true;
+    button.setPointerCapture(event.pointerId);
+  });
+
+  const release = event => {
+    event.preventDefault();
+    keys[key] = false;
+  };
+
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("lostpointercapture", () => {
+    keys[key] = false;
+  });
+}
+
+bindHold("left", "left");
+bindHold("right", "right");
+
+document.getElementById("jump").addEventListener("pointerdown", event => {
+  event.preventDefault();
+  jump();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "a") {
+    keys.left = true;
+    event.preventDefault();
+  }
+
+  if (event.key === "ArrowRight" || event.key === "d") {
+    keys.right = true;
+    event.preventDefault();
+  }
+
+  if (event.key === " " || event.key === "ArrowUp") {
+    jump();
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("keyup", event => {
+  if (event.key === "ArrowLeft" || event.key === "a") keys.left = false;
+  if (event.key === "ArrowRight" || event.key === "d") keys.right = false;
+});
+
+document.getElementById("startButton").addEventListener("click", startGame);
+
+document.getElementById("restartButton").addEventListener("click", () => {
+  document.getElementById("endScreen").classList.add("hidden");
+  resetGame();
+  running = true;
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+});
+
+resetGame();
 </script>
 
 </body>
