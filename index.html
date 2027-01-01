@@ -26,9 +26,9 @@ body {
   justify-content: center;
   align-items: center;
   padding: 18px 14px;
-  background-color: #2c7da0;
+  background-color: #0d2233;
   background-image:
-    linear-gradient(180deg, rgba(16, 36, 58, 0.22) 0%, rgba(16, 36, 58, 0.12) 45%, rgba(16, 28, 44, 0.34) 100%),
+    linear-gradient(180deg, rgba(4, 10, 24, 0.66) 0%, rgba(4, 10, 24, 0.55) 45%, rgba(3, 8, 18, 0.76) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%232978b5'/%3E%3Cstop offset='42%25' stop-color='%2363b4d1'/%3E%3Cstop offset='72%25' stop-color='%23f6c28b'/%3E%3Cstop offset='100%25' stop-color='%23fde2a7'/%3E%3C/linearGradient%3E%3ClinearGradient id='sea' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23167996'/%3E%3Cstop offset='55%25' stop-color='%232aa6b8'/%3E%3Cstop offset='100%25' stop-color='%236fd8cf'/%3E%3C/linearGradient%3E%3ClinearGradient id='sand' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f2d6a2'/%3E%3Cstop offset='100%25' stop-color='%23d4a76a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1060' cy='250' r='135' fill='%23fff2bf' opacity='0.24'/%3E%3Ccircle cx='1060' cy='250' r='76' fill='%23ffe69c' opacity='0.85'/%3E%3Cpath d='M0 500 Q120 390 220 435 Q300 280 390 420 Q470 445 560 495 L0 520 Z' fill='%233d6b82' opacity='0.78'/%3E%3Cpath d='M860 510 Q1010 385 1130 440 Q1250 325 1350 430 Q1400 455 1440 475 L1440 525 L860 525 Z' fill='%23335a70' opacity='0.82'/%3E%3Crect x='1245' y='348' width='6' height='26' fill='%23284659'/%3E%3Crect x='1232' y='354' width='32' height='4' fill='%23284659'/%3E%3Ccircle cx='1248' cy='344' r='4' fill='%23284659'/%3E%3Crect x='0' y='490' width='1440' height='220' fill='url(%23sea)'/%3E%3Cpath d='M0 645 Q280 615 560 655 T1120 650 T1440 665 L1440 900 L0 900 Z' fill='url(%23sand)'/%3E%3Cpath d='M0 645 Q280 615 560 655 T1120 650 T1440 665' fill='none' stroke='%23ffffff' stroke-width='10' opacity='0.58'/%3E%3Cpath d='M0 662 Q280 632 560 672 T1120 667 T1440 682' fill='none' stroke='%23ffffff' stroke-width='4' opacity='0.35'/%3E%3Cg stroke='%231e3a4c' stroke-linecap='round' fill='none' opacity='0.55'%3E%3Cpath d='M55 900 Q30 670 115 470' stroke-width='18'/%3E%3Cpath d='M115 470 Q40 430 -10 475' stroke-width='10'/%3E%3Cpath d='M115 470 Q65 395 15 405' stroke-width='10'/%3E%3Cpath d='M115 470 Q155 400 225 430' stroke-width='10'/%3E%3Cpath d='M115 470 Q180 445 235 495' stroke-width='10'/%3E%3Cpath d='M1395 900 Q1415 660 1335 465' stroke-width='18'/%3E%3Cpath d='M1335 465 Q1410 425 1455 470' stroke-width='10'/%3E%3Cpath d='M1335 465 Q1385 390 1435 400' stroke-width='10'/%3E%3Cpath d='M1335 465 Q1290 395 1225 428' stroke-width='10'/%3E%3Cpath d='M1335 465 Q1265 445 1215 495' stroke-width='10'/%3E%3C/g%3E%3C/svg%3E");
   background-size: cover;
   background-position: center;
@@ -65,6 +65,7 @@ header {
 }
 
 .screen {
+  position: relative;
   width: 100%;
   overflow: hidden;
   border: 3px solid #dcb96e;
@@ -79,6 +80,16 @@ canvas {
   height: auto;
   aspect-ratio: 800 / 450;
   image-rendering: auto;
+}
+
+#fadeLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .panel {
@@ -181,19 +192,6 @@ button:disabled {
   display: none !important;
 }
 
-/* Botones del minijuego de dança en tono lila claro */
-.dance-key {
-  background: linear-gradient(180deg, #e7dcff, #cbb4ff) !important;
-  border: 2px solid #f6f1ff !important;
-  color: #2f1a57 !important;
-  box-shadow: 0 4px 0 #8a6dc9, 0 0 14px rgba(203, 180, 255, .45);
-}
-
-.dance-key:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #8a6dc9;
-}
-
 @media (max-width: 600px) {
   body {
     padding: 10px 8px;
@@ -252,12 +250,13 @@ button:disabled {
 
   <div class="screen">
     <canvas id="gameCanvas" width="800" height="450"></canvas>
+    <canvas id="fadeLayer" width="800" height="450"></canvas>
   </div>
 
   <div id="danceControls" class="controls hidden">
-    <button class="dance-key" id="danceLeft">←</button>
-    <button class="dance-key" id="danceJump">↑</button>
-    <button class="dance-key" id="danceRight">→</button>
+    <button class="dark" id="danceLeft">◀</button>
+    <button class="dark jump-button" id="danceJump">▲</button>
+    <button class="dark" id="danceRight">▶</button>
   </div>
 
   <div class="panel">
@@ -330,9 +329,9 @@ const obstacles = [
 
 // Itens colecionáveis do primeiro jogo. A bebida é um mocktail sem álcool.
 const pickups = [
-  { id: "drink", x: 155, y: 345, collected: false },
+  { id: "feijoada", x: 155, y: 345, collected: false },
   { id: "avocado", x: 345, y: 345, collected: false },
-  { id: "feijoada", x: 505, y: 342, collected: false }
+  { id: "drink", x: 505, y: 342, collected: false }
 ];
 const pickupNames = { drink: "CAIPIRINHA", avocado: "PALTA", feijoada: "FEIJOADA" };
 
@@ -411,7 +410,57 @@ const danceLabels = ["ESQ", "DIR", "ESQ", "PULAR", "DIR", "ESQ"];
 // INTERFACE
 // --------------------------------------------------
 
+// --------------------------------------------------
+// TRANSICIÓN DE DESVANECIMIENTO ENTRE SECCIONES
+// --------------------------------------------------
+
+const fadeLayer = document.getElementById("fadeLayer");
+let lastSection = null;
+let unlockFrame = null; // cuadro en el que se habilitan los botones bloqueados
+let unlockStatus = "";
+let partyStartFrame = 0; // inicio de la fiesta, para la lista de canciones
+let toastFrame = null; // momento en que empieza el brindis
+
+function playTransition() {
+  const section = scene + (scene === "dance" && danceCelebration ? "-fiesta" : "");
+  const changed = lastSection !== null && lastSection !== section;
+  lastSection = section;
+  if (!changed || !fadeLayer.animate) return;
+
+  // Se copia la imagen anterior (aún visible) y se disuelve sobre la nueva.
+  const f = fadeLayer.getContext("2d");
+  f.clearRect(0, 0, W, H);
+  f.drawImage(canvas, 0, 0);
+
+  // Fundido suave: sin zoom, desenfoque ni oscurecimiento.
+  fadeLayer.animate([
+    { opacity: 1 },
+    { opacity: 0 }
+  ], { duration: 700, easing: "ease-in-out" });
+
+  document.querySelector(".panel").animate([
+    { opacity: 0.4 },
+    { opacity: 1 }
+  ], { duration: 700, easing: "ease-in-out" });
+}
+
+// Bloquea los botones hasta que termine la conversación.
+function lockButtons(frames, readyStatus) {
+  unlockFrame = animationFrame + frames;
+  unlockStatus = readyStatus;
+  buttonsEl.querySelectorAll("button").forEach(btn => btn.disabled = true);
+}
+
+function checkUnlock() {
+  if (unlockFrame === null || animationFrame < unlockFrame) return;
+  unlockFrame = null;
+  buttonsEl.querySelectorAll("button").forEach(btn => btn.disabled = false);
+  statusEl.textContent = unlockStatus;
+}
+
 function setPanel(title, description, buttons = [], status = "") {
+  playTransition();
+  unlockFrame = null;
   titleEl.textContent = title;
   descEl.textContent = description;
   buttonsEl.innerHTML = "";
@@ -722,7 +771,7 @@ function drawWavingBrazilFlag(x, y, w, h) {
 
 // Pancarta (letrero blanco con mango) que Amanda sostiene con una mano.
 function drawWelcomeSign(motion = 0) {
-  const px = 586, hy = 326 + motion;
+  const px = 538, hy = 326 + motion;
 
   ctx.save();
   ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -736,18 +785,20 @@ function drawWelcomeSign(motion = 0) {
   ctx.beginPath(); ctx.moveTo(0, -35); ctx.lineTo(0, 34); ctx.stroke();
   ctx.strokeStyle = "#c18a5d"; ctx.lineWidth = 8; ctx.stroke();
 
+  // El letrero va un poco hacia la derecha para no tapar la cara de Amanda.
+  ctx.translate(30, 0);
   ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
-  vnRound(-72, -124, 144, 94, 6, "#ffffff");
+  vnRound(-66, -124, 132, 94, 6, "#ffffff");
   ctx.shadowColor = "transparent";
-  vnRound(-72, -124, 144, 94, 6, "#ffffff", "#4a3025", 4);
+  vnRound(-66, -124, 132, 94, 6, "#ffffff", "#4a3025", 4);
 
-  text("BEM-VINDO", 0, -99, 19, "#1f3b63");
-  text("BENZINHO!", 0, -76, 20, "#1f3b63");
+  text("BEM-VINDO", 0, -99, 18, "#1f3b63");
+  text("BENJHY!", 0, -76, 20, "#1f3b63");
   drawWavingPeruFlag(-17, -65, 34, 22);
 
   // Tachuelas
   ctx.fillStyle = "#8a8f99";
-  for (const [tx, ty] of [[-63, -115], [63, -115], [-63, -39], [63, -39]]) {
+  for (const [tx, ty] of [[-57, -115], [57, -115], [-57, -39], [57, -39]]) {
     ctx.beginPath(); ctx.arc(tx, ty, 3, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
@@ -755,7 +806,7 @@ function drawWelcomeSign(motion = 0) {
   // El brazo de Amanda que sujeta el mango
   const sx = 488, sy = 304 + motion;
   ctx.beginPath(); ctx.moveTo(sx, sy);
-  ctx.quadraticCurveTo(sx + 36, hy + 24, px - 5, hy);
+  ctx.quadraticCurveTo(sx + 14, hy + 10, px - 5, hy);
   ctx.strokeStyle = "#171717"; ctx.lineWidth = 24; ctx.stroke();
   ctx.strokeStyle = "#f28fbd"; ctx.lineWidth = 17; ctx.stroke();
   ctx.fillStyle = "#efb99b"; ctx.strokeStyle = "#171717"; ctx.lineWidth = 4;
@@ -1019,9 +1070,12 @@ function drawPaperAvatar(x, y, kind, dancing = false, sitting = false) {
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
   ctx.strokeStyle = stroke; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(13, 25); ctx.lineTo(19, 24); ctx.moveTo(26, 24); ctx.lineTo(32, 25); ctx.stroke();
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(16, 29, 3.2, 4, 0, 0, Math.PI * 2); ctx.ellipse(29, 29, 3.2, 4, 0, 0, Math.PI * 2); ctx.fill();
-  if (!ben) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
-  ctx.fillStyle = "#292c35"; ctx.beginPath(); ctx.arc(17, 30, 1.7, 0, Math.PI * 2); ctx.arc(28, 30, 1.7, 0, Math.PI * 2); ctx.fill();
+  // Ojos: Amanda los tiene centrados en cada lente, con las pupilas iguales.
+  const eyes = ben ? [[16, 17], [29, 28]] : [[16, 16], [30, 30]]; // [ojo, pupila]
+  eyes.forEach(([eyeX, pupilX]) => {
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(eyeX, 29, 3.2, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#292c35"; ctx.beginPath(); ctx.arc(pupilX, 30, ben ? 1.7 : 2, 0, Math.PI * 2); ctx.fill();
+  });
   ctx.strokeStyle = "#9b5e4c"; ctx.beginPath(); ctx.moveTo(22, 30); ctx.lineTo(21, 35); ctx.lineTo(24, 35); ctx.stroke();
   if (ben) {
     ctx.strokeStyle = "#9b5e4c"; ctx.lineWidth = 1.5;
@@ -1373,10 +1427,14 @@ function drawConversation() {
   rect(398, 276, 4, 10, "#5c9b70");
 
   const t = animationFrame - dateStartFrame;
-  drawSpeechBubble(175, 82, 170, 42, 285, "Oi, bonita!", t - 15);
-  drawSpeechBubble(455, 82, 190, 42, 515, "Oi, Benzinho!", t - 75);
+  if (t < 230) {
+    drawSpeechBubble(175, 82, 170, 42, 285, "Oi, bonita!", t - 15);
+    drawSpeechBubble(455, 82, 190, 42, 515, "Oi, Benzinho!", t - 80);
+  } else {
+    drawSpeechBubble(95, 80, 320, 58, 285, "É um encontro? Então você está\npronta para se divertir muito?", t - 230);
+    drawSpeechBubble(455, 82, 190, 42, 515, "Siiiiiiiiiim!", t - 390);
+  }
 
-  text("♥", 400, 245 + Math.sin(animationFrame * 0.06) * 4, 19, "#f1a6ad");
 
   text("RIO DE JANEIRO · À NOITE", 400, 42, 22, "#f0d99e");
   text("UM ENCONTRO ESPECIAL", 400, 70, 16, "#fff");
@@ -1387,6 +1445,34 @@ function drawConversation() {
 // --------------------------------------------------
 
 // Fiesta: discoteca, pista de luces y los dos bailando juntos.
+// Lista de canciones: cada artista entra deslizándose después del anterior.
+const playlist = ["J BALVIN", "THE WEEKND", "GRUPO 5"];
+const songFrames = 150; // unos 2,5 segundos por artista
+
+function drawArtist(name, offsetY, alpha) {
+  const peru = name === "GRUPO 5";
+  const cx = peru ? 378 : 392;
+  ctx.globalAlpha = alpha;
+  text(`♫ ${name} ♫`, cx, 432 + offsetY, 17, "#ffe066");
+  if (peru) drawWavingPeruFlag(435, 419 + offsetY, 24, 15);
+  ctx.globalAlpha = 1;
+}
+
+function drawPlaylist(age) {
+  const index = Math.floor(age / songFrames) % playlist.length;
+  const inSong = age % songFrames;
+  const p = age >= songFrames ? Math.min(1, inSong / 24) : 1;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(296, 416, 190, 22); ctx.clip();
+  if (p < 1) {
+    const previous = playlist[(index + playlist.length - 1) % playlist.length];
+    drawArtist(previous, -22 * p, 1 - p);
+  }
+  drawArtist(playlist[index], 22 * (1 - p), p);
+  ctx.restore();
+}
+
 function drawParty() {
   const t = animationFrame;
   const colors = ["#ff5fa2", "#5ee7ff", "#ffe066", "#8dff8a", "#c79bff"];
@@ -1464,7 +1550,6 @@ function drawParty() {
   ctx.save(); ctx.translate(389 + sway, 225 - hop); ctx.scale(2.05, 2.05); drawAmanda(0, 0); ctx.restore();
   ctx.fillStyle = "#efb99b"; ctx.strokeStyle = "#171717"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.arc(400 + sway, 356 - hop, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  text("♥", 400 + sway, 213 - hop + Math.sin(t * 0.1) * 4, 26, "#ff8fb3");
 
   text("♫", 215, 250 + Math.sin(t * .1) * 12, 38, "#f3c2d5");
   text("♪", 590, 235 + Math.cos(t * .1) * 12, 38, "#b7e8ed");
@@ -1476,6 +1561,21 @@ function drawParty() {
     ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.05 + i);
     rect(-3, -4, 5, 9, colors[i % 5]);
     ctx.restore();
+  }
+
+  // Cartel de la canción que suena: pista sobre J Balvin
+  vnRound(250, 398, 300, 42, 21, "rgba(16,12,30,.92)", colors[Math.floor(t / 20) % 5], 3);
+  ctx.save();
+  ctx.translate(274, 419); ctx.rotate(t * 0.08);
+  ctx.fillStyle = "#08080d"; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+  rect(-1, -14, 2, 7, "#fff");
+  ctx.restore();
+  text("TOCANDO AGORA", 392, 413, 9, "#b7e8ed");
+  drawPlaylist(t - partyStartFrame);
+  for (let i = 0; i < 6; i++) {
+    const h = 6 + Math.abs(Math.sin(t * 0.2 + i * 1.4)) * 20;
+    rect(493 + i * 7, 431 - h, 5, h, colors[i % 5]);
   }
 
   text("VOCÊ CONSEGUIU! 🎉", 400, 43, 25, "#ffe6a7");
@@ -1608,11 +1708,12 @@ function drawWalk() {
     drawCaipirinha(630, 310);
     drawCaipirinha(680, 310);
   } else {
-    // Cada uno toma su caipirinha y brindan
-    const clink = Math.abs(Math.sin(t * 0.07)) * 9;
-    drawCaipirinha(bx + 77 + clink, 345, 0.18);
-    drawCaipirinha(ax + 17 - clink, 345, -0.18);
-    text("✦", bx + 92, 310, 14 + clink, "#fff1ba");
+    // Cada uno sujeta su caipirinha, sin chocar las copas
+    for (const [hx, skin] of [[bx + 74, "#ecba98"], [ax + 16, "#efb99b"]]) {
+      drawCaipirinha(hx, 348);
+      ctx.fillStyle = skin; ctx.strokeStyle = "#171717"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(hx, 359, 10, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
     drawSpeechBubble(bx - 170, 150, 250, 58, bx + 46, "Vamos provar o melhor:\numa de maracujá!", t - 265);
     drawSpeechBubble(ax + 12, 165, 150, 42, ax + 46, "Que delícia!", t - 320);
   }
@@ -1736,35 +1837,14 @@ function drawPalm(baseX, baseY, topX, topY, bend) {
   ctx.restore();
 }
 
-function drawFinal() {
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, "#f28b72"); sky.addColorStop(.42, "#f7bd83"); sky.addColorStop(.72, "#795c78"); sky.addColorStop(1, "#263f59");
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-
-  const sunX = 185, sunY = 195;
-  ctx.fillStyle = "rgba(255,220,157,.18)"; ctx.beginPath(); ctx.arc(sunX, sunY, 95, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#ffe1a2"; ctx.beginPath(); ctx.arc(sunX, sunY, 52, 0, Math.PI * 2); ctx.fill();
-
-  drawCloud((animationFrame * .22 + 80) % 980 - 90, 95, 1);
-  drawCloud((animationFrame * .15 + 490) % 1000 - 100, 145, .75);
-
-  ctx.fillStyle = "#4d526c";
-  ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(125, 205, 245, 280); ctx.quadraticCurveTo(355, 185, 470, 280); ctx.quadraticCurveTo(590, 215, 800, 270); ctx.lineTo(800, 355); ctx.lineTo(0, 355); ctx.closePath(); ctx.fill();
-
-  drawCorcovado();
-
-  rect(0, 315, W, 135, "#355b70");
-  for (let i = 0; i < 22; i++) { const x = (i * 53 + animationFrame * (.4 + (i % 3) * .12)) % W, y = 333 + (i * 17) % 100; rect(x, y, 18 + (i % 4) * 7, 2, "rgba(255,224,169,.55)"); }
-
-  rect(0, 420, W, 30, "#27384a"); rect(0, 418, W, 3, "#e8c77e");
-  drawPalm(42, 432, 82, 180, -30);
-  drawPalm(766, 432, 728, 188, 30);
-
-  const clink = Math.sin(animationFrame * .09) * 4;
+// Brazo con su vaso. El derecho es el reflejo del izquierdo.
+function drawToastArm(mirror, skin, edge, lean, lift) {
   ctx.save();
-  ctx.translate(0, clink);
+  if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+  // La base del brazo queda fija y la mano se desplaza hacia el centro.
+  ctx.transform(1, 0, -lean, 1, lean * 430, lift);
 
-  ctx.fillStyle = "#ecba98"; ctx.strokeStyle = "#8e5948"; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.fillStyle = skin; ctx.strokeStyle = edge; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(18, 424); ctx.quadraticCurveTo(65, 385, 185, 344);
   ctx.quadraticCurveTo(245, 320, 294, 286);
@@ -1782,58 +1862,125 @@ function drawFinal() {
   ctx.moveTo(294, 316); ctx.quadraticCurveTo(309, 322, 305, 334);
   ctx.quadraticCurveTo(297, 342, 284, 330); ctx.stroke();
 
-  ctx.fillStyle = "#efb99b"; ctx.strokeStyle = "#a46f5b";
-  ctx.beginPath();
-  ctx.moveTo(782, 424); ctx.quadraticCurveTo(735, 385, 615, 344);
-  ctx.quadraticCurveTo(555, 320, 506, 286);
-  ctx.lineTo(484, 298); ctx.quadraticCurveTo(521, 337, 580, 365);
-  ctx.lineTo(709, 431); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(520, 301); ctx.quadraticCurveTo(507, 278, 488, 277);
-  ctx.quadraticCurveTo(473, 279, 474, 292);
-  ctx.quadraticCurveTo(481, 302, 493, 301);
-  ctx.quadraticCurveTo(478, 303, 481, 316);
-  ctx.quadraticCurveTo(487, 326, 500, 317);
-  ctx.lineTo(517, 312); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(506, 316); ctx.quadraticCurveTo(491, 322, 495, 334);
-  ctx.quadraticCurveTo(503, 342, 516, 330); ctx.stroke();
-
-  ctx.lineWidth = 2; ctx.strokeStyle = "rgba(104,61,49,.62)";
-  ctx.beginPath();
-  ctx.moveTo(290, 294); ctx.quadraticCurveTo(299, 299, 307, 296);
-  ctx.moveTo(286, 305); ctx.quadraticCurveTo(296, 312, 304, 308);
-  ctx.moveTo(510, 294); ctx.quadraticCurveTo(501, 299, 493, 296);
-  ctx.moveTo(514, 305); ctx.quadraticCurveTo(504, 312, 496, 308);
-  ctx.stroke();
-
-  ctx.save(); ctx.translate(326, 270); ctx.rotate(-.20 + Math.sin(animationFrame * .09) * .025);
-  ctx.fillStyle = "rgba(255,255,255,.52)"; ctx.strokeStyle = "#fff5df"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(-22, -36); ctx.lineTo(22, -36); ctx.lineTo(15, 22); ctx.lineTo(-15, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#d9d96c"; ctx.fillRect(-17, -10, 34, 28);
-  ctx.fillStyle = "#c5e47c"; ctx.beginPath(); ctx.arc(15, -37, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(-10, -3, 7, 7); ctx.fillRect(2, 5, 6, 6);
+  // La misma caipirinha de maracuyá del paseo, en tamaño grande.
+  ctx.save(); ctx.translate(326, 263); ctx.scale(1.75, 1.75);
+  drawCaipirinha(0, 0, -.20 + Math.sin(animationFrame * .09) * .025);
   ctx.restore();
 
-  ctx.save(); ctx.translate(474, 270); ctx.rotate(.20 - Math.sin(animationFrame * .09) * .025);
-  ctx.fillStyle = "rgba(255,255,255,.52)"; ctx.strokeStyle = "#fff5df"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(-22, -36); ctx.lineTo(22, -36); ctx.lineTo(15, 22); ctx.lineTo(-15, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#d9d96c"; ctx.fillRect(-17, -10, 34, 28);
-  ctx.fillStyle = "#c5e47c"; ctx.beginPath(); ctx.arc(-15, -37, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(-10, -3, 7, 7); ctx.fillRect(2, 5, 6, 6);
+  ctx.strokeStyle = edge; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(301, 285); ctx.quadraticCurveTo(309, 291, 318, 288); ctx.stroke();
   ctx.restore();
+}
 
-  ctx.strokeStyle = "#8e5948"; ctx.lineWidth = 8; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(301, 285); ctx.quadraticCurveTo(309, 291, 318, 288);
-  ctx.moveTo(499, 285); ctx.quadraticCurveTo(491, 291, 482, 288); ctx.stroke();
-
-  ctx.fillStyle = "#fff1ba"; ctx.font = "bold 25px Arial"; ctx.textAlign = "center";
-  ctx.fillText("✦", 400, 229 + Math.sin(animationFrame * .1) * 5);
+// Destello y salpicaduras del choque de vasos.
+function drawClinkBurst(x, y, age) {
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, 1 - age / 60);
+  ctx.strokeStyle = "#fff6c4"; ctx.lineWidth = 4; ctx.lineCap = "round";
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5;
+    const r1 = 16 + age * 1.3, r2 = r1 + 18;
+    ctx.beginPath();
+    ctx.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+    ctx.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#ffc23d";
+  for (let i = 0; i < 9; i++) {
+    const vx = (i - 4) * 1.3;
+    ctx.beginPath(); ctx.arc(x + vx * age, y - age * (2.6 - Math.abs(i - 4) * .25) + age * age * .055, 4, 0, Math.PI * 2); ctx.fill();
+  }
   ctx.restore();
+  if (age < 70) text("TIM-TIM!", x, 175 - Math.min(age, 20), 30, "#fff8e7");
+}
 
-  vnRound(295, 25, 210, 42, 12, "rgba(43,48,67,.72)", "#ffe2a4", 2);
-  text("SAÚDE! 🥂", 400, 54, 24, "#fff8e7");
-  text("UMA NOVA AVENTURA ESTÁ SÓ COMEÇANDO", 400, 88, 11, "#fff8e7");
+function doToast() {
+  if (scene !== "final" || toastFrame !== null) return;
+  toastFrame = animationFrame;
+  buttonsEl.querySelectorAll("button").forEach(btn => btn.disabled = true);
+}
+
+// Cuando termina el brindis, se pasa a la siguiente sección.
+function checkToast() {
+  if (scene === "final" && toastFrame !== null && animationFrame - toastFrame > 130) {
+    toastFrame = null;
+    showEnd();
+  }
+}
+
+// Dos manos que juntas forman un corazón.
+function drawHeartHands(x, y, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  for (const [side, skin] of [[1, "#ecba98"], [-1, "#efb99b"]]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    ctx.fillStyle = skin; ctx.strokeStyle = "#8e5948"; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-52, 4);
+    ctx.bezierCurveTo(-40, -2, -34, -20, -19, -24);
+    ctx.bezierCurveTo(-8, -27, 0, -20, 0, -12);      // dedos arriba
+    ctx.quadraticCurveTo(-1, -6, -6, -9);
+    ctx.bezierCurveTo(-12, -20, -27, -15, -24, -2);  // interior del corazón
+    ctx.bezierCurveTo(-22, 8, -10, 10, -1, 16);
+    ctx.quadraticCurveTo(2, 24, -6, 25);             // pulgar
+    ctx.bezierCurveTo(-18, 24, -24, 18, -32, 20);
+    ctx.quadraticCurveTo(-42, 25, -52, 27);
+    ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-22, -19); ctx.quadraticCurveTo(-11, -21, -4, -14);
+    ctx.moveTo(-28, -13); ctx.quadraticCurveTo(-24, -15, -21, -14);
+    ctx.moveTo(-12, 14); ctx.quadraticCurveTo(-10, 18, -11, 22);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawFinal() {
+  backgroundGradient("#1f2f55", "#8a5f7c");
+  drawStars();
+
+  // Luna
+  ctx.fillStyle = "rgba(245,229,179,.16)"; ctx.beginPath(); ctx.arc(185, 150, 70, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#f5e5b3"; ctx.beginPath(); ctx.arc(185, 150, 36, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#2b3553";
+  ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(125, 205, 245, 280); ctx.quadraticCurveTo(355, 185, 470, 280); ctx.quadraticCurveTo(590, 215, 800, 270); ctx.lineTo(800, 355); ctx.lineTo(0, 355); ctx.closePath(); ctx.fill();
+
+  drawCorcovado();
+
+  rect(0, 315, W, 135, "#23506a");
+  for (let i = 0; i < 22; i++) { const x = (i * 53 + animationFrame * (.4 + (i % 3) * .12)) % W, y = 333 + (i * 17) % 100; rect(x, y, 18 + (i % 4) * 7, 2, "rgba(245,229,179,.45)"); }
+
+  rect(0, 420, W, 30, "#1c2a44"); rect(0, 418, W, 3, "#e8c77e");
+  drawPalm(42, 432, 82, 180, -30);
+  drawPalm(766, 432, 728, 188, 30);
+
+  // Al pulsar "SAÚDE!", los brazos se inclinan hasta que los vasos chocan.
+  const age = toastFrame === null ? -1 : animationFrame - toastFrame;
+  const p = age < 0 ? 0 : Math.min(1, age / 36);
+  const ease = p * p * (3 - 2 * p);
+  const clink = p < 1 ? Math.sin(animationFrame * .09) * 4 * (1 - p) : 0;
+  const rebound = age > 36 && age < 66 ? Math.sin((age - 36) * .42) * 7 * (1 - (age - 36) / 30) : 0;
+  const lean = (ease * 52 - Math.abs(rebound)) / 160;
+
+  drawToastArm(false, "#ecba98", "#8e5948", lean, clink);
+  drawToastArm(true, "#efb99b", "#a46f5b", lean, clink);
+
+  if (age >= 36) drawClinkBurst(400, 248, age - 36);
+  else {
+    ctx.fillStyle = "#fff1ba"; ctx.font = "bold 25px Arial"; ctx.textAlign = "center";
+    ctx.fillText("✦", 400, 229 + Math.sin(animationFrame * .1) * 5);
+  }
+
+  vnRound(282, 25, 236, 46, 12, "rgba(43,48,67,.72)", "#ffe2a4", 2);
+  drawWavingPeruFlag(294, 33, 48, 30);
+  drawHeartHands(400, 47, .8);
+  drawWavingBrazilFlag(458, 33, 48, 30);
 }
 
 // --------------------------------------------------
@@ -1865,7 +2012,7 @@ function drawEnd() {
   ctx.save(); ctx.translate(308, 223); ctx.scale(2.05, 2.05); drawBenjhy(0, 0); ctx.restore();
   ctx.save(); ctx.translate(402, 223); ctx.scale(2.05, 2.05); drawAmanda(0, 0); ctx.restore();
 
-  text("A AVENTURA CONTINUA", 400, 85, 36, "#ffe6a7");
+  text("CONTINUA...", 400, 100, 48, "#ffe6a7");
 }
 
 // --------------------------------------------------
@@ -2179,8 +2326,9 @@ function showDate() {
         action: startDance
       }
     ],
-    "UMA RESPOSTA QUE ELE JÁ CONHECE..."
+    "LEIA A CONVERSA..."
   );
+  lockButtons(470, "UMA RESPOSTA QUE ELE JÁ CONHECE...");
 
   render();
 }
@@ -2237,12 +2385,13 @@ function danceInput(direction) {
 function finishDance() {
   scene = "dance";
   danceCelebration = true;
+  partyStartFrame = animationFrame;
 
   clearControls();
 
   setPanel(
     "VOCÊ CONSEGUIU! 🎉",
-    "Amanda adorou seus passos! Agora os dois podem dançar juntos...",
+    "Amanda adorou seus passos! Agora os dois podem dançar juntos ao som de J Balvin, The Weeknd e Grupo 5...",
     [
       {
         text: "CONTINUAR",
@@ -2273,8 +2422,9 @@ function showWalk() {
         action: showFinal
       }
     ],
-    "COPACABANA · RIO DE JANEIRO"
+    "LEIA A CONVERSA..."
   );
+  lockButtons(430, "COPACABANA · RIO DE JANEIRO");
 
   render();
 }
@@ -2285,6 +2435,7 @@ function showWalk() {
 
 function showFinal() {
   scene = "final";
+  toastFrame = null;
   clearControls();
 
   setPanel(
@@ -2292,8 +2443,8 @@ function showFinal() {
     "Benjhy cumpriu sua promessa: conhecer o Brasil e mostrar sua dança. E Amanda decidiu embarcar nessa aventura com ele. Essa história está só começando!",
     [
       {
-        text: "CONTINUAR",
-        action: showEnd
+        text: "SAÚDE! 🥂",
+        action: doToast
       }
     ],
     "2027"
@@ -2311,15 +2462,15 @@ function showEnd() {
   clearControls();
 
   setPanel(
-    "A AVENTURA CONTINUA",
-    "Obrigado por jogar! Em breve, novos capítulos.",
+    "",
+    "",
     [
       {
         text: "JOGAR NOVAMENTE",
         action: showIntro
       }
     ],
-    "ATÉ A PRÓXIMA ✈"
+    ""
   );
 
   render();
@@ -2431,6 +2582,8 @@ function animate(timestamp) {
   if (timestamp - lastTime > 16) {
     lastTime = timestamp;
     animationFrame++;
+    checkUnlock();
+    checkToast();
 
     if (scene === "flight") {
       planeX += 3;
